@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<metadata>
+        <layout title="COM_JOBSFACTORY_USER_VIEW_ADD_FUNDS_TITLE" option="COM_JOBSFACTORY_USER_VIEW_ADD_FUNDS_OPTION">
+                <message>
+                        <![CDATA[COM_JOBSFACTORY_USER_VIEW_ADD_FUNDS_DESC]]>
+                </message>
+        </layout>
+    <fields name="request">
+        <fieldset name="request" label="Basic Parameters">
+            <field name="task" type="hidden" default="balance.addfunds" />
+        </fieldset>
+    </fields>
+</metadata>

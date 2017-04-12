@@ -1,0 +1,20 @@
+.legend-table{
+	margin-top:20px;
+	font-size: 11px;
+}
+.legend-title{
+	background-color: lightgrey;
+	border-bottom:1px solid #999999;
+    font-size:22px;
+    font-weight:bold;
+    line-height:30px;
+    border-radius:3px;
+    padding:5px;
+}
+.legend-item-row:nth-child(even){
+	background-color:#f8f8f8;
+}
+
+.legend-item-row:hover{
+	background-color: #dce7f2;
+}

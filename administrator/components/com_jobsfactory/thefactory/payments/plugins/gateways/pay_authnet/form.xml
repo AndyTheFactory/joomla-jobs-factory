@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+	<fieldset>
+		<field name = "loginID" type = "text" label = "FACTORY_AUTHNET_LOGIN_ID" description = "FACTORY_AUTHNET_LOGIN_ID_DESC"
+		       class = "inputbox" size = "30" required = "true" default = "" />
+		<field name = "transactionKey" type = "text" label = "FACTORY_AUTHNET_TRANSACTION_KEY" description = "FACTORY_AUTHNET_TRANSACTION_KEY_DESC"
+		       class = "inputbox" size = "30" required = "true" default = "" />
+		<field name = "sandboxMode" type = "checkbox" value = "1" label = "FACTORY_AUTHNET_SANDBOX_MODE" description = "FACTORY_AUTHNET_SANDBOX_MODE_DESC"
+		       class = "inputbox" />
+		<field name = "header_html_payment_form" type = "text" label = "FACTORY_AUTHNET_HEADER_HTML_PAYMENT_FORM" description = "FACTORY_AUTHNET_HEADER_HTML_PAYMENT_FORM_DESC"
+		       class = "inputbox" size = "30" required = "true" default = "" />
+		<field name = "footer_html_payment_form" type = "text" label = "FACTORY_AUTHNET_FOOTER_HTML_PAYMENT_FORM" description = "FACTORY_AUTHNET_FOOTER_HTML_PAYMENT_FORM_DESC"
+		       class = "inputbox" size = "30" required = "true" default = "" />
+		<field name = "header2_html_payment_form" type = "text" label = "FACTORY_AUTHNET_HEADER2_HTML_PAYMENT_FORM" description = "FACTORY_AUTHNET_HEADER2_HTML_PAYMENT_FORM_DESC"
+		       class = "inputbox" size = "30" required = "true" default = "" />
+		<field name = "footer2_html_payment_form" type = "text" label = "FACTORY_AUTHNET_FOOTER2_HTML_PAYMENT_FORM" description = "FACTORY_AUTHNET_FOOTER2_HTML_PAYMENT_FORM_DESC"
+		       class = "inputbox" size = "30" required = "true" default = "" />
+		<field name = "color_background" type = "text" label = "FACTORY_AUTHNET_COLOR_BACKGROUND" description = "FACTORY_AUTHNET_COLOR_BACKGROUND_DESC"
+		       class = "inputbox" size = "30" required = "true" default = "" />
+		<field name = "color_link" type = "text" label = "FACTORY_AUTHNET_COLOR_LINK" description = "FACTORY_AUTHNET_COLOR_LINK_DESC"
+		       class = "inputbox" size = "30" required = "true" default = "" />
+		<field name = "color_text" type = "text" label = "FACTORY_AUTHNET_COLOR_TEXT" description = "FACTORY_AUTHNET_COLOR_TEXT_DESC"
+		       class = "inputbox" size = "30" required = "true" default = "" />
+		<field name = "logo_url" type = "text" label = "FACTORY_AUTHNET_LOGO_URL" description = "FACTORY_AUTHNET_LOGO_URL_DESC"
+		       class = "inputbox" size = "30" required = "true" default = "" />
+		<field name = "background_url" type = "text" label = "FACTORY_AUTHNET_BACKGROUND_URL" description = "FACTORY_AUTHNET_BACKGROUND_URL_DESC"
+		       class = "inputbox" size = "30" required = "true" default = "" />
+		<field name = "cancel_url_text" type = "text" label = "FACTORY_AUTHNET_CANCEL_URL_TEXT" description = "FACTORY_AUTHNET_CANCEL_URL_TEXT_DESC"
+		       class = "inputbox" size = "30" required = "true" default = "" />
+	</fieldset>
+</form>

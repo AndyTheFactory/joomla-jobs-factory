@@ -1,0 +1,12 @@
+#
+#<?php die('Forbidden.'); ?>
+#Date: 2016-03-02 08:57:02 UTC
+#Software: Joomla Platform 13.1.0 Stable [ Curiosity ] 24-Apr-2013 00:00 GMT
+
+#Fields: datetime	priority clientip	category	message
+2016-03-02T08:57:02+00:00	INFO ::1	controller	Holding edit ID com_modules.edit.module.161 Array (     [0] => 161 ) 
+2016-03-02T08:57:15+00:00	INFO ::1	controller	Releasing edit ID com_modules.edit.module.161 Array ( ) 
+2016-03-07T15:22:18+00:00	INFO ::1	controller	Holding edit ID com_modules.edit.module.177 Array (     [0] => 177 ) 
+2016-03-07T15:22:36+00:00	INFO ::1	controller	Releasing edit ID com_modules.edit.module.177 Array ( ) 
+2016-12-05T10:17:53+00:00	INFO ::1	controller	Holding edit ID com_menus.edit.item.519 Array (     [0] => 519 ) 
+2016-12-05T13:08:26+00:00	INFO ::1	controller	Releasing edit ID com_menus.edit.item.519 Array ( ) 

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<extension folder="pay_epay" type="gateway" method="upgrade"> 
+	<name>ePay Payment Gateway</name> 
+</extension>

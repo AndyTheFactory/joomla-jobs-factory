@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" version="3.0" client="site" method="upgrade">
+	<name>jobsFactory Category Tree Module</name>
+	<author>thePHPfactory</author>
+	<creationDate>December 2014</creationDate>
+	<copyright>SKEPSIS Consult SRL</copyright>
+	<license>http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL</license>
+	<authorEmail>contact@thephpfactory.com</authorEmail>
+	<authorUrl>http://www.thePHPfactory.com</authorUrl>
+	<version>1.5.0</version>
+	<description>Module for Jobs Categories</description>
+	<files>
+		<filename module="mod_jobsfactorytree">mod_jobsfactorytree.php</filename>
+		<filename>helper.php</filename>
+		<filename>index.html</filename>
+        <folder>tmpl</folder>
+        <folder>js</folder>
+	</files>
+
+	<config>
+		<fields name="params">
+            <fieldset name="basic">
+        		<field name="category_counter" type="radio" default="0" label="Enable Category Counter" description="Display no of jobs">
+        			<option value="0">No</option>
+        			<option value="1">Yes</option>
+            	</field>
+            	<field name="force_itemid" type="text" default="" label="Force this ItemId" description="Force the itemid for all the links in this module" />
+            </fieldset>
+            <fieldset name="advanced">
+    			<field
+    				name="moduleclass_sfx"
+    				type="text"
+    				label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"
+    				description="COM_MODULES_FIELD_MODULECLASS_SFX_DESC" />
+            </fieldset>
+        </fields>
+	</config>
+</extension>

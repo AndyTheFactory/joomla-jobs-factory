@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" version="3.0" client="site" method="upgrade">
+	<name>jobsFactory Search module</name>
+   <author>thePHPfactory</author>
+	<creationDate>December 2014</creationDate>
+	<copyright>SKEPSIS Consult SRL</copyright>
+	<license>http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL</license>
+	<authorEmail>contact@thephpfactory.com</authorEmail>
+	<authorUrl>http://www.thePHPfactory.com</authorUrl>
+	<version>1.5.0</version>
+   <description>Module for Jobs Factory</description>
+
+    <files>
+    	<filename module="mod_jobsfactory_search">mod_jobsfactory_search.php</filename>
+		<filename>index.html</filename>
+        <folder>tmpl</folder>
+    </files>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+            	<field name="force_itemid" type="text" default="" label="Force this ItemId" description="Force the itemid for all the links in this module" />
+            	<field name="search_in_description" type="checkbox" value="1" label="Search also in description" description="if checked, the search will look also in the job description" />
+            </fieldset>
+            <fieldset name="advanced">
+    			<field
+    				name="moduleclass_sfx"
+    				type="text"
+    				label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"
+    				description="COM_MODULES_FIELD_MODULECLASS_SFX_DESC" />
+                <field name="layout" type="modulelayout"
+					label="JFIELD_ALT_LAYOUT_LABEL"
+					description="JFIELD_ALT_MODULE_LAYOUT_DESC" />            
+            </fieldset>
+        </fields>
+    </config>
+</extension>

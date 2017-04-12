@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<metadata>
+        <layout title="COM_JOBSFACTORY_USER_VIEW_DEFAULT_TITLE" option="COM_JOBSFACTORY_USER_VIEW_DEFAULT_OPTION">
+                <message>
+                        <![CDATA[COM_JOBSFACTORY_USER_VIEW_DEFAULT_DESC]]>
+                </message>
+        </layout>
+
+    <fields name="request">
+        <fieldset name="request" label="Basic Parameters">
+            <field name="task" type="hidden" default="userdetails" />
+            <field name="controller" type="hidden" default="user" />
+            <field
+                    name="usergrouptype"
+                    type="list"
+                    label="Profile type"
+                    description="Candidate or Company"
+                    default="2"
+                    >
+                <option value="1">Company</option>
+                <option value="2">Candidate</option>
+                <option value="0">No default</option>
+            </field>
+        </fieldset>
+    </fields>
+</metadata>

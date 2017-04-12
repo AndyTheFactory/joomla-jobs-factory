@@ -1,0 +1,2 @@
+ALTER TABLE `#__jobsfactory_users` ADD COLUMN `cv_notified` INT(1) NULL DEFAULT '0' AFTER `useruniqueid`;
+ALTER TABLE `#__jobsfactory_users` ADD COLUMN `cv_date_notified` DATETIME NULL DEFAULT NULL AFTER `cv_notified`;

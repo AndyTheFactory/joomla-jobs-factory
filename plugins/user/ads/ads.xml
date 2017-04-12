@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="3.0" type="plugin" group="user"  method="upgrade">
+	<name>PLG_USER_ADS</name>
+	<creationDate>October 2015</creationDate>
+	<author>thePHPfactory</author>
+	<copyright>SKEPSIS Consult SRL</copyright>
+	<authorEmail>contact@thePHPfactory.com</authorEmail>
+	<authorUrl>http://www.thePHPfactory.com</authorUrl>
+	<license>http://www.gnu.org/licenseses/gpl-2.0.html GNU/GPL</license>
+	<version>1.0</version>
+	<description>Ads Factory - User Plugin</description>
+	<files>
+		<filename plugin="ads">ads.php</filename>
+		<filename>index.html</filename>
+	</files>
+	<config>
+    	<fields name="params">
+    		<fieldset name="basic">
+				<field
+					name="integrate"
+					type="radio"
+					default="0"
+					class="btn-group"
+					label="Integrate User Profile fields into Registration Form"
+					description="Integrate Reverse Auction User Profile Fields into the Site's Registration Form">
+					<option value="1">JYES</option>
+					<option value="0">JNO</option>
+				</field>
+				<field
+					name="showpaypalemail"
+					type="radio"
+					default="1"
+					class="btn-group"
+					label="Show Paypal email in Registration form"
+					description="Only if 'Integrate' is on then ">
+					<option value="1">JYES</option>
+					<option value="0">JNO</option>
+				</field>
+				<field
+					name="showcustomfields"
+					type="radio"
+					default="1"
+					class="btn-group"
+					label="Show Custom Fields in Registration form"
+					description="Only if 'Integrate' is on then ">
+					<option value="1">JYES</option>
+					<option value="0">JNO</option>
+				</field>
+				<field
+					name="showaboutme"
+					type="radio"
+					default="1"
+					class="btn-group"
+					label="Show About me Fields in Registration form"
+					description="Only if 'Integrate' is on then ">
+					<option value="1">JYES</option>
+					<option value="0">JNO</option>
+				</field>
+				<field
+					name="showaddressfields"
+					type="radio"
+					default="1"
+					class="btn-group"
+					label="Show Address Fields (Street, Zip, City)in Registration form"
+					description="Only if 'Integrate' is on then ">
+					<option value="1">JYES</option>
+					<option value="0">JNO</option>
+				</field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>

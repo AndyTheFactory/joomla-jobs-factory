@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<extension type="package" version="3.0" method="upgrade">
+	<name>JobsFactory</name>
+	<packagename>jobsfactory</packagename>
+	<author>thePHPfactory</author>
+	<creationDate>September 2016</creationDate>
+	<copyright>SKEPSIS Consult SRL</copyright>
+	<license>http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL</license>
+	<authorEmail>contact@thephpfactory.com</authorEmail>
+	<authorUrl>http://www.thePHPfactory.com</authorUrl>
+	<version>1.8.0</version>
+	<url>http://www.thePHPfactory.com</url>
+	<packager>thePHPfactory</packager>
+	<packagerurl></packagerurl>
+	<description>Jobs Factory Installer</description>
+    <scriptfile>install.package.php</scriptfile>
+	<files>
+		<file type="component" id="com_jobsfactory">jobsfactory_1.8.0.zip</file>
+		<file type="module" id="mod_jobsfactory_featured" client="site">mod_jobsfactory_featured.zip</file>
+		<file type="module" id="mod_jobsfactory_filters" client="site">mod_jobsfactory_filters.zip</file>
+		<file type="module" id="mod_jobsfactory_latest" client="site">mod_jobsfactory_latest.zip</file>
+		<file type="module" id="mod_jobsfactory_popular" client="site">mod_jobsfactory_popular.zip</file>
+		<file type="module" id="mod_jobsfactory_random" client="site">mod_jobsfactory_random.zip</file>
+		<file type="module" id="mod_jobsfactory_search" client="site">mod_jobsfactory_search.zip</file>
+		<file type="module" id="mod_jobsfactorycloud" client="site">mod_jobsfactorycloud.zip</file>
+		<file type="module" id="mod_jobsfactorytree" client="site">mod_jobsfactorytree.zip</file>
+		<file type="plugin" id="jobsfactory" client="site">jobsfactory.zip</file>
+		<file type="plugin" id="jobsfactory" client="site" group="user">plg_user_jobsfactory.zip</file>
+		<file type="plugin" id="thephpfactory" client="site" group="system">plg_system_factoryopengraph.zip</file>
+	</files>
+</extension>

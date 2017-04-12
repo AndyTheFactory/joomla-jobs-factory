@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" version="3.0" client="site" method="upgrade">
+	<name>jobsFactory Tag Cloud</name>
+	<author>thePHPfactory</author>
+	<creationDate>December 2014</creationDate>
+	<copyright>SKEPSIS Consult SRL</copyright>
+	<license>http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL</license>
+	<authorEmail>contact@thephpfactory.com</authorEmail>
+	<authorUrl>http://www.thePHPfactory.com</authorUrl>
+	<version>1.5.0</version>
+	<description>Jobs Tag Clouds generates a Cloud of the most ocurrences jobs tags</description>
+	<files>
+	<filename module="mod_jobsfactorycloud">mod_jobsfactorycloud.php</filename>
+        <filename>helper.php</filename>
+		<filename>index.html</filename>
+        <folder>tmpl</folder>
+	</files>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+        		<field name="max_tags" type="text" default="40" label="Maximum number of Tags to display" description="The maximum number of tags to display" />
+            	<field name="force_itemid" type="text" default="" label="Force this ItemId" description="Force the itemid for all the links in this module" />
+            	<field name="min_font_size" type="text" default="8" label="Font size for least used tag" description="Enter a font size for the least used tag" />
+            	<field name="max_font_size" type="text" default="20" label="Font size for most used tag" description="Enter a font size for the most used tag" />
+            	<field name="min_tag_lenght" type="text" default="4" label="Min string length for tag" description="Enter the minimum nr of chars a tag has to have for " />
+            	<field name="max_tag_lenght" type="text" default="15" label="Max string length for tag" description="Enter a font size for the most used tag" />
+            </fieldset>
+            <fieldset name="advanced">
+    			<field
+    				name="moduleclass_sfx"
+    				type="text"
+    				label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"
+    				description="COM_MODULES_FIELD_MODULECLASS_SFX_DESC" />
+            </fieldset>
+        </fields>
+    </config>
+</extension>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<metadata>
+	<layout title="COM_JOBSFACTORY_CANDIDATES_VIEW_DEFAULT_TITLE" option="COM_JOBSFACTORY_CANDIDATES_VIEW_DEFAULT_OPTION">
+		<help
+			key="JHELP_MENUS_MENU_ITEM_JOBSFACTORY_CANDIDATES"
+		/>
+		<message>
+			<![CDATA[COM_JOBSFACTORY_CANDIDATES_VIEW_DEFAULT_DESC]]>
+		</message>
+	</layout>
+
+	<fields name="request">
+		<fieldset name="request">
+			<field name="task" type="text" extension="com_jobsfactory" required="true" default="listcandidates" readonly="true" />
+		</fieldset>
+	</fields>
+</metadata>

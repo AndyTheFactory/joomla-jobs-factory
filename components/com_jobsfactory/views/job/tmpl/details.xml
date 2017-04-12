@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<metadata>
+        <layout title="COM_JOBSFACTORY_JOB_VIEW_DEFAULT_TITLE" option="COM_JOBSFACTORY_JOB_VIEW_DEFAULT_OPTION">
+                <message>
+                        <![CDATA[COM_JOBSFACTORY_JOB_VIEW_DEFAULT_DESC]]>
+                </message>
+        </layout>
+        <state>
+                <name>COM_JOBSFACTORY_JOB_VIEW_DISPLAY_JOB</name>
+                <description>COM_JOBSFACTORY_JOB_VIEW_JOB_DETAILS_PAGE</description>
+    		<url>
+    			<param name="id" key_field="id" value_field="title" type="sql" default="1" 
+                    label="COM_JOBSFACTORY_JOB_VIEW_SELECT_A_JOB"
+                    query="SELECT a.id,a.title FROM #__jobsfactory_jobs AS a WHERE a.published=1 and a.close_offer=0 AND a.close_by_admin=0 "
+                />
+                <param name="task" type="hidden" default="viewapplications"/>
+    		</url>
+        </state>
+    <fields name="request">
+        <fieldset name="request" label="Basic Parameters">
+            <field name="task" type="hidden" default="viewapplications" />
+            <field name="id" key_field="id" value_field="title" type="sql" default="1"
+                label="COM_JOBSFACTORY_JOB_VIEW_SELECT_A_JOB"
+                query="SELECT a.id,a.title FROM #__jobsfactory_jobs AS a WHERE a.published=1 and a.close_offer=0 AND a.close_by_admin=0 "
+            />
+        </fieldset>
+    </fields>
+</metadata>

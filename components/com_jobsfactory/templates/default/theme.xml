@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<factoryplugin version="1.0" type="theme" folder="default" priority="core">
+    <name>Default Theme</name>
+    <author>ThePHPFactory</author>
+    <creationDate>September 2014</creationDate>
+    <copyright>(C) 2007-2014 thePHPfactory.com</copyright>
+    <license>http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL</license>
+    <authorEmail>contact@thephpfactory.com</authorEmail>
+    <authorUrl>http://www.thePHPfactory.com</authorUrl>
+    <version>1.4.1</version>
+    <description>Default Jobs Factory Theme</description>
+
+    <pages>
+        <page name="listjobs" description="Main Job Listing" fieldpage="jobs" thumbnail="images/t_listjobs.jpg">
+            <positions>
+                <position name="cell-header"/>
+                <position name="cell-left"/>
+                <position name="cell-middle"/>
+                <position name="cell-right"/>
+                <position name="cell-footer"/>
+            </positions>
+        </page>
+        <page name="myjobs" description="My Job Listing" fieldpage="jobs" thumbnail="images/t_listjobs.jpg">
+            <positions>
+                <position name="cell-header"/>
+                <position name="cell-left"/>
+                <position name="cell-middle"/>
+                <position name="cell-right"/>
+                <position name="cell-footer"/>
+            </positions>
+        </page>
+        <page name="myapplications" description="My Applications Listing" fieldpage="jobs" thumbnail="images/t_listjobs.jpg">
+            <positions>
+                <position name="cell-header"/>
+                <position name="cell-left"/>
+                <position name="cell-middle"/>
+                <position name="cell-right"/>
+                <position name="cell-footer"/>
+            </positions>
+        </page>
+        <page name="mywatchlist" description="My Watchlist" fieldpage="jobs" thumbnail="images/t_listjobs.jpg">
+            <positions>
+                <position name="cell-header"/>
+                <position name="cell-left"/>
+                <position name="cell-middle"/>
+                <position name="cell-right"/>
+                <position name="cell-footer"/>
+            </positions>
+        </page>
+        <page name="searchresult" description="Search Jobs results Listing" fieldpage="jobs" thumbnail="images/t_listjobs.jpg">
+            <positions>
+                <position name="cell-header"/>
+                <position name="cell-left"/>
+                <position name="cell-middle"/>
+                <position name="cell-right"/>
+                <position name="cell-footer"/>
+            </positions>
+        </page>
+        <page name="jobdetails" description="Job Detail" fieldpage="jobs" thumbnail="images/t_jobdetails.jpg">
+            <positions>
+                <position name="header"/>
+                <position name="detail-left"/>
+                <position name="detail-right"/>
+                <position name="middle"/>
+                <position name="footer"/>
+
+            </positions>
+        </page>
+        <page name="showusers" description="Search Candidates results Listing" fieldpage="user_profile" thumbnail="images/t_showusers.jpg">
+            <positions>
+                <position name="header"/>
+                <position name="googlemaps"/>
+                <position name="details"/>
+            </positions>
+        </page>
+        <page name="userdetails" description="User Details Page" fieldpage="user_profile" thumbnail="images/t_userdetails.jpg">
+            <positions>
+                <position name="header"/>
+                <position name="bottom"/>
+            </positions>
+        </page>
+        <page name="companydetails" description="Company Details Page" fieldpage="company_profile" thumbnail="images/t_companydetails.jpg">
+            <positions>
+                <position name="header"/>
+                <position name="bottom"/>
+            </positions>
+        </page>
+		<page name="showcompanies" description="Search Companies results Listing" fieldpage="company_profile" thumbnail="images/t_showcompanies.jpg">
+            <positions>
+                <position name="header"/>
+                <position name="details"/>
+            </positions>
+        </page>
+
+    </pages>
+
+</factoryplugin>
