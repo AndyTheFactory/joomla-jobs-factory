@@ -872,21 +872,21 @@ class JJobsfactoryController extends JControllerLegacy
 
     function listlocations()
     {
-
         $format = $this->input->get('format');
         $task = $this->input->getCmd('task');
         $cfg = JTheFactoryHelper::getConfig();
 
         if ($cfg->enable_location_management) {
+			
 
             $filter_location = $this->input->getInt("location", 0);
             $depth_level = 1;
             $user = JFactory::getUser();
 
-			// This is hardcoded to the ADMIN location model.
-
+			// This is hardcoded to the ADMIN model, and it breaks frontend model loading.
             $locationModel = JobsHelperTools::getLocationModel();
 			JModelLegacy::addIncludePath(JPATH_COMPONENT.'/models/');
+			
             if (!$locationModel->getLocationCount($filter_location)) {
                 $this->setRedirect(JobsHelperRoute::getJobListRoute(array('location' => $filter_location)));
                 return;

@@ -313,7 +313,6 @@ INSERT INTO `#__jobsfactory_paysystems` (`paysystem`, `classname`, `enabled`, `o
 
 INSERT INTO `#__jobsfactory_pricing` VALUES ('1', 'featured', 'fixed', 'Featured Job', '33.00', 'USD', '0', 'price_powerseller=\"22\"\nprice_verified=\"11\"\ncategory_pricing_enabled=', '2');
 INSERT INTO `#__jobsfactory_pricing` VALUES ('2', 'listing', 'fixed', 'Pay per Listing', '10.00', 'USD', '0', 'price_powerseller=\"\"\nprice_verified=\"\"\ncategory_pricing_enabled=\nemail_text=\"Hello %SURNAME%,\nWe kindly remind you that you have an outstanding payment of %BALANCE% for the services provided by our site.\nLog in using your username \"%USERNAME%\" and follow this link in order to pay the fees:\n%LINK%\"', '1');
-INSERT INTO `#__jobsfactory_pricing` VALUES ('3', 'comission', 'percent', 'Earn Commission', '10.00', 'USD', '0', 'price_powerseller=\"5\"\nprice_verified=\"1\"\ncategory_pricing_enabled=\nemail_text=\"PHA+SGVsbG8gJVNVUk5BTUUlLGE8L3A+DQo8cD7CoDwvcD4NCjxwPmFkIC0gJUJBTEFOQ0UlPC9wPg0KPHA+YXMgLSAlTElOSyU8L3A+DQo8cD5kYTwvcD4NCjxwPnNkPC9wPg0KPHA+YXM8L3A+\"', '2');
 INSERT INTO `#__jobsfactory_pricing` VALUES ('4', 'contact', 'fixed', 'Pay per Contact', '44.00', 'USD', '0', 'price_powerseller=\"4\"\nprice_verified=\"2\"\ncategory_pricing_enabled=', '2');
 
 

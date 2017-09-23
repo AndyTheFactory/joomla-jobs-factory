@@ -31,7 +31,7 @@
 
 			$baseHelpingPath = 'http://wiki.thefactory.ro/doku.php?id=joomla30:' . 'jobsfactory' . ':';
 
-			$task        = JApplicationCms::getInstance()->input->getCmd('task', 'jobs');
+			$task        = JFactory::getApplication()->input->get('task', 'jobs');
 			$helpingPage = $baseHelpingPath . $task;
 			$curl        = JTheFactoryHelper::remote_read_url($helpingPage);
 

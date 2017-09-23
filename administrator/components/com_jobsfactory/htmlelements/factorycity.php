@@ -18,8 +18,7 @@ abstract class JHtmlFactoryCity
         JModelLegacy::addIncludePath(JPATH_ROOT.DS."administrator". DS . 'components' . DS . 'com_jobsfactory' . DS . 'models');
         //JModelLegacy::addIncludePath(JPATH_COMPONENT_ADMINISTRATOR . DS . 'thefactory' . DS . 'city' . DS . 'models');
 
-		// Why u do dis joomla.
-		if(!JModelLegacy::getInstance('City', 'JobsAdminModel'))
+        if(!JModelLegacy::getInstance('City', 'JobsAdminModel'))
 		{
 			require_once(JPATH_ROOT. '/administrator/components/com_jobsfactory/models/city.php');
 		}

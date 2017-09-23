@@ -1,0 +1,38 @@
+;#####################################################
+;#   File: cb.php
+;#####################################################
+
+FACTORY_COMMUNITY_BUILDER_INTEGRATION="Community Builder integration"
+FACTORY_INSTALL_CB_PLUGINS="Install CB plugins"
+FACTORY_NONE="None"
+FACTORY_SETTINGS_SAVED="Settings saved!"
+FACTORY_BACK="Back"
+FACTORY_SAVE="Save"
+FACTORY_CB_NOT_INSTALLED = "CB is not installed"
+;#####################################################
+;#   File: love.php
+;#####################################################
+
+FACTORY_LOVE_FACTORY_INTEGRATION="Love Factory integration"
+
+
+;#####################################################
+;#   File: social.php
+;#####################################################
+
+FACTORY_SOCIAL_FACTORY_INTEGRATION="Social Factory integration"
+
+
+;#####################################################
+;#   File: default.php
+;#####################################################
+
+FACTORY_CHOOSE_THE_FIELD_MAPPINGS="Choose the field mappings"
+
+
+;#####################################################
+;#   File: default_plugininstall.php
+;#####################################################
+
+FACTORY_INSTALLED_PLUGINS="Installed plugins"
+

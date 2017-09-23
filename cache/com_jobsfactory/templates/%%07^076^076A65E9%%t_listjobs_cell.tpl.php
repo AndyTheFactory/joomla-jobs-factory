@@ -1,4 +1,4 @@
-<?php /* Smarty version 2.6.28, created on 2016-12-15 15:16:30
+<?php /* Smarty version 2.6.28, created on 2017-09-24 00:18:44
          compiled from elements/lists/t_listjobs_cell.tpl */ ?>
 <?php require_once(SMARTY_CORE_DIR . 'core.load_plugins.php');
 smarty_core_load_plugins(array('plugins' => array(array('modifier', 'cat', 'elements/lists/t_listjobs_cell.tpl', 7, false),array('modifier', 'translate', 'elements/lists/t_listjobs_cell.tpl', 16, false),array('function', 'positions', 'elements/lists/t_listjobs_cell.tpl', 23, false),array('function', 'printdate', 'elements/lists/t_listjobs_cell.tpl', 103, false),)), $this); ?>

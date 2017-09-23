@@ -1,4 +1,4 @@
-<?php /* Smarty version 2.6.28, created on 2016-12-15 15:16:30
+<?php /* Smarty version 2.6.28, created on 2017-09-24 00:18:44
          compiled from elements/t_header_filter.tpl */ ?>
 <?php require_once(SMARTY_CORE_DIR . 'core.load_plugins.php');
 smarty_core_load_plugins(array('plugins' => array(array('modifier', 'count', 'elements/t_header_filter.tpl', 2, false),array('modifier', 'translate', 'elements/t_header_filter.tpl', 15, false),)), $this); ?>

@@ -113,13 +113,25 @@
 			}
 
             if ($job->id) {
-
                 // edit custom field prep
                 $old_job = JTable::getInstance('jobs', 'Table');
                 $old_job->load($job->id);
                 // do not edit these fields
-                //$job->start_date = $old_job->start_date;
-                $job->end_date = JFactory::getApplication()->input->post->get('end_date');
+                // $job->start_date = (JFactory::getApplication()->input->post->get('start_date')) ? JFactory::getApplication()->input->post->get('start_date') : $old_job->start_date;
+                // $job->end_date = (JFactory::getApplication()->input->post->get('end_date')) ? JFactory::getApplication()->input->post->get('end_date') : $old_job->end_date;
+
+                // new custom field prep
+                $end_hour = $app->input->get('end_hour', '00');
+                $end_minutes = $app->input->get('end_minutes', '00');
+
+                $job->end_date = JobsHelperDateTime::DateToIso($job->end_date);
+                if ($cfg->enable_hour == 1) {
+                    $job->end_date .= " $end_hour:$end_minutes";
+                }
+
+                $job->start_date = JobsHelperDateTime::DateToIso($job->start_date);
+                $job->start_date = JobsHelperDateTime::isoDateToUTC($job->start_date); //store all in UTC
+                $job->end_date = JobsHelperDateTime::isoDateToUTC($job->end_date); //store all in UTC
 
                 if ($job->file_name != "")
                     $this->file_name = $job->file_name;
@@ -159,7 +171,7 @@
                 $job->start_date = JobsHelperDateTime::isoDateToUTC($job->start_date); //store all in UTC
                 $job->end_date = JobsHelperDateTime::isoDateToUTC($job->end_date); //store all in UTC
                 $job->modified = $job->start_date;
-
+                
                 $user = JFactory::getUser();
                 $job->userid = $user->id;
 

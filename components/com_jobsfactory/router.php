@@ -14,6 +14,7 @@ defined('_JEXEC') or die('Restricted access');
 
     if (!defined('DS')) define('DS', DIRECTORY_SEPARATOR);
 
+	// TODO remove completely if nothing breaks.
 	//require_once( JPATH_ROOT.'/components/com_jobsfactory/defines.php' );
     require_once( JPATH_ROOT.'/components/com_jobsfactory/helpers/route.php' );
 

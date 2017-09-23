@@ -1,4 +1,4 @@
-<?php /* Smarty version 2.6.28, created on 2016-12-15 15:23:35
+<?php /* Smarty version 2.6.28, created on 2017-09-24 00:18:47
          compiled from elements/jobdetail/t_details_job_social.tpl */ ?>
 <?php require_once(SMARTY_CORE_DIR . 'core.load_plugins.php');
 smarty_core_load_plugins(array('plugins' => array(array('function', 'jtext', 'elements/jobdetail/t_details_job_social.tpl', 10, false),)), $this); ?>

@@ -1,4 +1,4 @@
-<?php /* Smarty version 2.6.28, created on 2016-12-15 15:16:29
+<?php /* Smarty version 2.6.28, created on 2017-09-24 00:18:44
          compiled from js/t_javascript_language.tpl */ ?>
 <?php require_once(SMARTY_CORE_DIR . 'core.load_plugins.php');
 smarty_core_load_plugins(array('plugins' => array(array('block', 'import_js_block', 'js/t_javascript_language.tpl', 1, false),array('modifier', 'translate', 'js/t_javascript_language.tpl', 3, false),array('modifier', 'default', 'js/t_javascript_language.tpl', 30, false),)), $this); ?>

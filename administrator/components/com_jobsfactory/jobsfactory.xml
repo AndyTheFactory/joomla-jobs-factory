@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <extension method="upgrade" type="component" version="3.0">
 	<name>JobsFactory</name>
-	<creationDate>05-09-2016</creationDate>
+	<creationDate>2017</creationDate>
 	<author>thePHPfactory</author>
 	<authorEmail>contact@thephpfactory.com</authorEmail>
 	<authorUrl>http://www.thePHPfactory.com</authorUrl>
 	<copyright>thePHPfactory</copyright>
 	<license>GNU General Public License version 2 or later; see	LICENSE.txt</license>
-	<version>1.8.0</version>
+	<version>2.0.2</version>
 	<build>${svn.revision}-156</build>
 	<description>Jobs Factory</description>
 	<install>
@@ -19,7 +19,10 @@
 		<sql>
 			<file charset="utf8" driver="mysql">uninstall.jobsfactory.mysql.utf8.sql</file>
 		</sql>
-	</uninstall>    
+	</uninstall>
+	<updateservers>
+		<server type="collection" name="The PHP Factory Extensions Update">http://thephpfactory.com/versions/update-c.xml</server>
+	</updateservers>    
 	<files folder="components/com_jobsfactory/">
 
 		<filename>controller.php</filename>

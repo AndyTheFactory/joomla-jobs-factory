@@ -17,7 +17,7 @@ abstract class JHTMLJobDate
     static function calendar($isodate, $name, $attr = array(), $idname)
     {
         $cfg = JTheFactoryHelper::getConfig();
-
+		JHtml::_('behavior.calendar');
         if ($name == 'start_date') {
             $result = JHtml::_('calendar', $isodate, $name, $name, JobsHelperDateTime::dateFormatConversion($cfg->date_format.' H:i:s'), $attr);
         }

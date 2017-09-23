@@ -84,7 +84,6 @@ class JobsACL
 
     function __construct()
     {
-    	require_once(JPATH_COMPONENT_SITE . '/options.php');
         $cfg = JTheFactoryHelper::getConfig();
         if ($cfg->allow_guest_messaging == 1) {
             array_push($this->publicTasks, "savemessage");

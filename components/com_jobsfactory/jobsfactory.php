@@ -13,7 +13,7 @@ com_jobsfactory - Jobs Factory 1.6.5
 defined('_JEXEC') or die('Restricted access');
 
 jimport('joomla.application.component.controller');
-//require_once('defines.php');
+require_once('defines.php');
 
 //Load Framework
 require_once (JPATH_COMPONENT_ADMINISTRATOR . DS . 'thefactory' . DS . 'application' . DS . 'application.class.php');
