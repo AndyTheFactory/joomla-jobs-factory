@@ -36,7 +36,7 @@ class jobsViewCompanies extends JobsSmartyView
         $this->htmlLabelFilters = JHTML::_('listJobs.htmlLabelFilters', $filters, false );
 
         $document = JFactory::getDocument();
-        $document->addScript(JUri::root().'components/com_jobsfactory/js/jobs.js',true);
+        $document->addScript(JUri::root().'components/com_jobsfactory/js/jobs.js');
 
 		parent::display($template);
 	}

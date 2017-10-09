@@ -75,7 +75,7 @@ class jobsViewjobs extends JobsSmartyView
 
         JHtml::_("behavior.modal");
         $document = JFactory::getDocument();
-        $document->addScript(JUri::root().'components/com_jobsfactory/js/jobs.js',true);
+        $document->addScript(JUri::root().'components/com_jobsfactory/js/jobs.js');
 
 		parent::display($template);
 	}

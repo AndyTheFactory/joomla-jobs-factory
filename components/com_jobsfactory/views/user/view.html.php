@@ -30,19 +30,19 @@ class jobsViewUser extends JobsSmartyView
                 JHtml::_('behavior.calendar');
                 JHtml::_('dropdown.init');
 
-                $document->addScript(JUri::root().'components/com_jobsfactory/js/job_edit.js',true);
-                $document->addScript(JUri::root().'components/com_jobsfactory/js/date.js',true);
-                $document->addScript(JUri::root().'components/com_jobsfactory/js/jobs.js',true);
+                $document->addScript(JUri::root().'components/com_jobsfactory/js/job_edit.js');
+                $document->addScript(JUri::root().'components/com_jobsfactory/js/date.js');
+                $document->addScript(JUri::root().'components/com_jobsfactory/js/jobs.js');
                 JHtml::_('behavior.framework',true);
-                $document->addScript(JUri::root().'components/com_jobsfactory/js/Stickman.MultiUpload.js',true);
+                $document->addScript(JUri::root().'components/com_jobsfactory/js/Stickman.MultiUpload.js');
                 break;
             case "t_myusereducation.tpl":
             case "t_myuserexperience.tpl":
             case "elements/resumedetail/t_editeducation.tpl":
                 JTheFactoryHelper::tableIncludePath('category');
-                $document->addScript(JUri::root().'components/com_jobsfactory/js/jobs.js',true);
-                $document->addScript(JUri::root().'components/com_jobsfactory/js/job_edit.js',true);
-                $document->addScript(JUri::root().'components/com_jobsfactory/js/date.js',true);
+                $document->addScript(JUri::root().'components/com_jobsfactory/js/jobs.js');
+                $document->addScript(JUri::root().'components/com_jobsfactory/js/job_edit.js');
+                $document->addScript(JUri::root().'components/com_jobsfactory/js/date.js');
                 break;
 			case "t_search_users.tpl":
                 JHtml::_("behavior.calendar");
@@ -52,8 +52,8 @@ class jobsViewUser extends JobsSmartyView
             case "t_mycompanydetails.tpl":
                 JHtml::_('behavior.formvalidation');
                 JHtml::_('behavior.framework', true);
-                $document->addScript(JUri::root().'components/com_jobsfactory/js/job_edit.js',true);
-                $document->addScript(JUri::root().'components/com_jobsfactory/js/Stickman.MultiUpload.js',true);
+                $document->addScript(JUri::root().'components/com_jobsfactory/js/job_edit.js');
+                $document->addScript(JUri::root().'components/com_jobsfactory/js/Stickman.MultiUpload.js');
                 break;
 		}
 

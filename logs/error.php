@@ -7,3 +7,4 @@
 2016-03-07T08:24:26+00:00	INFO ::1	joomlafailure	Empty password not allowed.
 2016-03-07T08:24:33+00:00	INFO ::1	joomlafailure	Username and password do not match or you do not have an account yet.
 2016-12-05T10:01:20+00:00	INFO ::1	joomlafailure	Username and password do not match or you do not have an account yet.
+2017-10-09T21:09:18+00:00	INFO 127.0.0.1	joomlafailure	Empty password not allowed.
