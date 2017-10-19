@@ -22,7 +22,7 @@ class JFormFieldFieldCategories extends JFormField
 		$fld=$this->form->getField('categoryfilter');
 		if ($this->form->field_id && $fld->value) {
 			$model    = JModelLegacy::getInstance('Fields', 'JTheFactoryModel');
-			$assigned = $model->getAssignedCats($field);
+			$assigned = $model->getAssignedCats($this->form->field_id);
 		} else { //select all by default
 			$assigned = "all";
 		}

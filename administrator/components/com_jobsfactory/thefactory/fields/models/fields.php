@@ -163,17 +163,21 @@
 		/**
 		 * getAssignedCats
 		 *
-		 * @param $field
+		 * @param $field JTheFactoryFieldsTable | integer Either the Custom Field object or the field id (integer)
 		 *
-		 * @return mixed
+		 * @return array Field id + category combination
 		 */
-		public function getAssignedCats(&$field)
+		public function getAssignedCats($field)
 		{
-			$db = $this->getDbo();
-			$db->setQuery("SELECT `cid` FROM `" . $this->_tablename_category . "` WHERE `fid`='{$field->id}'");
+			if (is_object($field)) $fieldid=$field->id;
+			else $fieldid=$field;
 
-			return $db->loadColumn();
+			$db = $this->getDbo();
+			$db->setQuery("SELECT `cid` FROM `" . $this->_tablename_category . "` WHERE `fid`='{$fieldid}'");
+			$res=$db->loadColumn();
+			return $res;
 		}
+
 
 		/**
 		 * setAssignedCats
