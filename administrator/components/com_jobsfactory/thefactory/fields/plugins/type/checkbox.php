@@ -167,14 +167,12 @@
 			$db     = JFactory::getDBO();
 			$filter = (array)$filter;
 
-			if ($tableAlias) 
-				$table_alias = $db->quoteName($tableAlias) . ".";
+			if ($tableAlias) $table_alias = $tableAlias . ".";
 			else
-				$table_alias = isset($cfg['aliases'][$field->own_table]) ? ($db->quoteName($cfg['aliases'][$field->own_table]) . ".") : "";
+				$table_alias = isset($cfg['aliases'][$field->own_table]) ? ($cfg['aliases'][$field->own_table] . ".") : "";
 			$sql = array();
 
-			foreach ($filter as $v) 
-				$sql[] = "(" . $table_alias . $db->quoteName($field->db_name) . " LIKE " . $db->quote('%' . $v . '%') . ")";
+			foreach ($filter as $v) $sql[] = "(" . $db->quote($table_alias) . $db->quote($field->db_name) . " LIKE " . $db->quote('%' . $v . '%') . ")";
 			$ret = implode(' OR ', $sql);
 
 			return ($ret) ? "($ret)" : $ret;

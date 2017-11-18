@@ -90,7 +90,7 @@
 			$my        = JFactory::getUser();
 			$session   = JFactory::getSession();
 			$namespace = APP_PREFIX . '_shopping_cart';
-			JModelLegacy::addIncludePath(JPATH_ADMINISTRATOR . DS . 'components' . DS . APP_EXTENSION . DS . 'thefactory' . DS . 'payments' . DS . 'models');
+			JModelLegacy::addIncludePath(JPATH_ADMINISTRATOR . '/components/' . APP_EXTENSION . '/thefactory/payments/models');
 			$modelCurrency = JModelLegacy::getInstance('Currency', 'JTheFactoryModel');
 
 			/* @var $modelOrders JTheFactoryModelOrders */

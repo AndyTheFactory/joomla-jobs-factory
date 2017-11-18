@@ -60,12 +60,19 @@ class Pay_Mollie extends TheFactoryPaymentGateway
 		// Set API key.
 		$key = $pp_params->get('api_key', null);
 
-		if (is_null($key)) {
+		if(is_null($key))
+		{
 			echo 'No API key defined for Mollie Payment Gateway';
 			return;
-		} else {
+		}
+		else
+		{
 			$this->mollie->setApiKey($key);
 		}
+
+		//$model  = JModelLegacy::getInstance('Gateways', 'JTheFactoryModel');
+		//$params = $model->loadGatewayParams($this->name);
+
 	}
 
 	/**
@@ -125,7 +132,8 @@ class Pay_Mollie extends TheFactoryPaymentGateway
 		}
 
 		// Check if currency is valid for Mollie
-		if ($order->order_currency != 'EUR') {
+		if($order->order_currency != 'EUR')
+		{
 			$app = JFactory::getApplication();
 			$app->redirect('index.php?option=' . APP_EXTENSION . '&Itemid=' . $Itemid, JText::_("FACTORY_CURRENCY_NOT_SUPPORTED"));
 
@@ -147,7 +155,8 @@ class Pay_Mollie extends TheFactoryPaymentGateway
 			"webhookUrl" => $ipn
 		));
 
-		if ($payment) {
+		if($payment)
+		{
 			// Build Payment Log(Payments) entry
 			$paylog               = JTable::getInstance('PaymentLogTable', 'JTheFactory');
 			$date                 = new JDate();
@@ -196,11 +205,18 @@ class Pay_Mollie extends TheFactoryPaymentGateway
 		$paylog = JTable::getInstance('PaymentLogTable', 'JTheFactory');
 		$paylog->load(array('refnumber' => $payment->id));
 
+
 		// Check if gateway payment is paid
-		if ($payment->isPaid()) {
+		if ($payment->isPaid())
+		{
 			$paylog->status = 'ok';
-		} elseif (!$payment->isOpen()) {
+
+		}
+		elseif (!$payment->isOpen())
+		{
+			// Cancel payment
 			$paylog->status = 'cancelled';
+
 		}
 
 		// Update component payment log

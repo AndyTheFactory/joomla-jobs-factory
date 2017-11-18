@@ -167,7 +167,7 @@
 		 *
 		 * @return null
 		 */
-        public function get($queryPart, $default = NULL)
+		public function get($queryPart, $default = NULL)
 		{
 			$queryParts = array('select', 'from', 'join', 'where', 'group', 'having', 'order');
 			if (in_array(strtolower($queryPart), $queryParts)) {

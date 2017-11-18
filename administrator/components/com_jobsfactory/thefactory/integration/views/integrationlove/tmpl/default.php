@@ -14,11 +14,11 @@
 	defined('_JEXEC') or die('Restricted access');
 
 	JHtml::_('formbehavior.chosen', 'select');
-
+    
     JTheFactoryAdminHelper::renderSidebar();
 ?>
 <div id="j-main-container" class="span10">
-<h2><?php echo JText::_('FACTORY_CHOOSE_THE_FIELD_MAPPINGS'); ?></h2>
+    <h2><?php echo JText::_('FACTORY_CHOOSE_THE_FIELD_MAPPINGS'); ?></h2>
     <?php if (!$this->love_detected):?>
         <div style="" id="system-message-container">
             <div class="alert alert-error">
@@ -35,8 +35,8 @@
             ")
         ?>
     <?php endif;?>
-<form action = "index.php" method = "post" name = "adminForm" id = "adminForm">
-	<input type = "hidden" name = "option" value = "<?php echo APP_EXTENSION; ?>">
+    <form action = "index.php" method = "post" name = "adminForm" id = "adminForm">
+    	<input type = "hidden" name = "option" value = "<?php echo APP_EXTENSION; ?>">
     	<input type = "hidden" name = "task" value = "integrationlove.save"/>
 		<?php foreach ($this->integrationFields as $k => $field): ?>
             <div class="row-fluid control-group">
@@ -44,13 +44,13 @@
                     <label for="<?php echo $field;?>"><?php echo defined(APP_PREFIX . "_cbfield_" . strtolower($field)) ? constant(APP_PREFIX . "_cbfield_" . strtolower($field)) : ucfirst($field); ?></label>
                 </div>
                 <div class="span10">
-					<?php
-						$selected = isset($this->integrationArray[$field]) ? ($this->integrationArray[$field]) : NULL;
-						$disabled = ($this->love_detected) ? "" : "disabled";
-						echo JHTML::_("select.genericlist", $this->lovefields, $field, "class='inputbox' $disabled", 'value', 'text', $selected);
-					?>
+    				<?php
+    					$selected = isset($this->integrationArray[$field]) ? ($this->integrationArray[$field]) : NULL;
+    					$disabled = ($this->love_detected) ? "" : "disabled";
+    					echo JHTML::_("select.genericlist", $this->lovefields, $field, "class='inputbox' $disabled", 'value', 'text', $selected);
+    				?>
                 </div>
             </div>
 		<?php endforeach; ?>
-</form>
+    </form>
 </div>

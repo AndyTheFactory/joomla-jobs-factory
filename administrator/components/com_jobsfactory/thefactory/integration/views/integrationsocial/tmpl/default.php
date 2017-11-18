@@ -17,8 +17,8 @@
     JTheFactoryAdminHelper::renderSidebar();
 ?>
 <div id="j-main-container" class="span10">
-
-<h2><?php echo JText::_('FACTORY_CHOOSE_THE_FIELD_MAPPINGS'); ?></h2>
+    
+    <h2><?php echo JText::_('FACTORY_CHOOSE_THE_FIELD_MAPPINGS'); ?></h2>
     <?php if (!$this->social_detected):?>
         <div style="" id="system-message-container">
             <div class="alert alert-error">
@@ -35,24 +35,24 @@
             ")
         ?>
     <?php endif;?>
-
-<form action = "index.php" method = "post" name = "adminForm" id = "adminForm">
-	<input type = "hidden" name = "option" value = "<?php echo APP_EXTENSION; ?>">
-	<input type = "hidden" name = "task" value = "integrationsocial.save">
-
-		<?php foreach ($this->integrationFields as $k => $field): ?>
+    
+    <form action = "index.php" method = "post" name = "adminForm" id = "adminForm">
+    	<input type = "hidden" name = "option" value = "<?php echo APP_EXTENSION; ?>">
+    	<input type = "hidden" name = "task" value = "integrationsocial.save">
+    
+    	<?php foreach ($this->integrationFields as $k => $field): ?>
             <div class="row-fluid control-group">
                 <div class="span2 control-label">
                     <label for="<?php echo $field;?>"><?php echo defined(APP_PREFIX . "_cbfield_" . strtolower($field)) ? constant(APP_PREFIX . "_cbfield_" . strtolower($field)) : ucfirst($field); ?></label>
                 </div>
                 <div class="span10">
-					<?php
-						$selected = isset($this->integrationArray[$field]) ? ($this->integrationArray[$field]) : NULL;
-						$disabled = ($this->social_detected) ? "" : "disabled";
-						echo JHTML::_("select.genericlist", $this->socialfields, $field, "class='inputbox' $disabled", 'value', 'text', $selected);
-					?>
+    				<?php
+    					$selected = isset($this->integrationArray[$field]) ? ($this->integrationArray[$field]) : NULL;
+    					$disabled = ($this->social_detected) ? "" : "disabled";
+    					echo JHTML::_("select.genericlist", $this->socialfields, $field, "class='inputbox' $disabled", 'value', 'text', $selected);
+    				?>
                 </div>
             </div>
-		<?php endforeach; ?>
-</form>
+    	<?php endforeach; ?>
+    </form>
 </div>

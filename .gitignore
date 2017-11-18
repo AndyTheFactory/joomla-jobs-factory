@@ -1,11 +1,11 @@
-# Created by .ignore support plugin (hsz.mobi)
-### SVN template
-.svn/
-### Example user template template
-### Example user template
-
-# IntelliJ project files
+.vscode
 .idea
-*.iml
-out
-gen
+
+cache/*
+logs/*
+tmp/*
+administrator/logs/*
+administrator/cache/*
+builds/
+configuration.php
+components/com_auctionfactory/templates-dist 

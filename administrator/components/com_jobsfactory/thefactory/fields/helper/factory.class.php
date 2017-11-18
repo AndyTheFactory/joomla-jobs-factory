@@ -280,9 +280,7 @@
 
 			$db = JFactory::getDbo();
 			$db->setQuery("SELECT * FROM #__" . APP_PREFIX . "_fields WHERE own_table = '{$table}' AND status = 1 ORDER BY ordering ");
-			$instances[$table] = $db->loadObjectList();
-
-            if (isset($instances[$table])) return $instances[$table];
+			return $instances[$table] = $db->loadObjectList();
 		}
 
 	} // End Class

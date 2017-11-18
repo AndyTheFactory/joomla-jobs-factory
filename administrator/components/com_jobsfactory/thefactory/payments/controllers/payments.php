@@ -154,7 +154,7 @@
 		 */
 		public function NewPayment()
 		{
-			$view = $this->getView('paylog');
+			$view = $this->getView('paylog');            
 			$currency = JModelLegacy::getInstance('currency', 'JTheFactoryModel');
             
             $view->default_currency=$currency->getDefault();

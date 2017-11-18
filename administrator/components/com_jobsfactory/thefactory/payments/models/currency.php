@@ -75,6 +75,19 @@
 		}
 
 		/**
+		 * @param $currencyname string
+		 * Get currency object by Name
+		 *
+		 * @return JTheFactoryCurrencyTable
+		 */
+		public function getCurrencyObject($currencyname)
+		{
+			$db = $this->getDbo();
+			$db->setQuery("SELECT * FROM `{$this->tablename}` where `name`='{$currencyname}'");
+			return $db->loadObject();
+		}
+
+		/**
 		 * getYahooCurrency
 		 *
 		 * @param $currency_from

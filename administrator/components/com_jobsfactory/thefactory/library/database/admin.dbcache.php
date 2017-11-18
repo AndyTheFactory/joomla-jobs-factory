@@ -137,7 +137,7 @@
 		 */
 		private function makeId($methodname, $args)
 		{
-			return md5(serialize(array($this->db->getQuery(),
+			return md5(serialize(array((string)$this->db->getQuery(),
 				$methodname,
 				$args
 			)));

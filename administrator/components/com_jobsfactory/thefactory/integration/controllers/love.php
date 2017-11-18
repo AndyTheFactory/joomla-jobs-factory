@@ -97,7 +97,7 @@
 
 			$db->setQuery('SHOW FIELDS FROM `#__lovefactory_profiles`');
             try{
-			$loveUserProfileColumns = $db->loadColumn();
+    			$loveUserProfileColumns = $db->loadColumn();
                 
             }catch(RuntimeException $e){
                 $loveUserProfileColumns=array();                

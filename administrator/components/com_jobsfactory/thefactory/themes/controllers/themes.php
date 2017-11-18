@@ -200,8 +200,7 @@
 		public function doupload()
 		{
 			// Get the uploaded file information
-			$files    = JFactory::getApplication()->input->files->getArray($_FILES);
-			$userfile = $files['theme'];
+			$userfile = JFactory::getApplication()->input->files->get('theme', null, 'raw');
 
 			// Make sure that file uploads are enabled in php
 			if (!(bool)ini_get('file_uploads')) {

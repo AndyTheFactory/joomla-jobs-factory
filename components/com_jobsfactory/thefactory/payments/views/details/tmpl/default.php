@@ -28,7 +28,7 @@
 		if ($this->order->status == 'P') {
 			echo JText::_("FACTORY_PENDING");
 			// For commission, cancel operation cannot be possible
-			if (!in_array('comission', JArrayHelper::getColumn($this->order_items, 'itemname'))) {
+			if (!in_array('comission', Joomla\Utilities\ArrayHelper::getColumn($this->order_items, 'itemname'))) {
 				echo '<span style="float:right;">' . JHtml::link('index.php?option=' . APP_EXTENSION . '&task=orderprocessor.cancel&orderid=' . $this->order->id . '&Itemid=' . $this->Itemid, JText::_('FACTORY_CANCEL'), array('class' => 'cancel_link_button')) . '</span>';
 			}
 		}

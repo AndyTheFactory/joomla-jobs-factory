@@ -63,7 +63,7 @@
 		 */
 		protected function _getMenuType_ID()
 		{
-				$menuType = JTableMenuType::getInstance('Menutype', 'JTable');
+            $menuType = JTableMenuType::getInstance('Menutype', 'JTable');
 			// Joomla 1.6 will fail this
 			$menuType->set("_tbl_key", "title");
 			$menuType->load($this->title);
@@ -92,7 +92,7 @@
 
 			$f = new JFilterInput();
 			$this->_getMenuType_ID();
-				$menuType = JTableMenuType::getInstance('Menutype', 'JTable');
+			$menuType = JTableMenuType::getInstance('Menutype', 'JTable');
 			$menuType->id    = $this->id;
 			$this->menutype  = $menuType->menutype = $f->clean($this->title, 'word');
 			$menuType->title = $this->title;

@@ -1,42 +1,42 @@
 <?php
-	/**------------------------------------------------------------------------
-	 * thefactory - The Factory Class Library - v 3.0.0
-	 * ------------------------------------------------------------------------
-	 *
-	 * @author    thePHPfactory
-	 * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
-	 * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
-	 *            Websites: http://www.thePHPfactory.com
-	 *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
-	 * @build     : 01/04/2012
-	 * @package   : thefactory
-	 * @subpackage: payments
-	 *            -------------------------------------------------------------------------*/
-	defined('_JEXEC') or die('Restricted access');
+/**------------------------------------------------------------------------
+ * thefactory - The Factory Class Library - v 3.0.0
+ * ------------------------------------------------------------------------
+ *
+ * @author    thePHPfactory
+ * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
+ * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
+ *            Websites: http://www.thePHPfactory.com
+ *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
+ * @build     : 01/04/2012
+ * @package   : thefactory
+ * @subpackage: payments
+ *            -------------------------------------------------------------------------*/
+defined('_JEXEC') or die('Restricted access');
 
 JTheFactoryAdminHelper::renderSidebar();
 ?>
 
 <div id="j-main-container" class="span10">   
-<form action = "index.php" method = "get" name = "adminForm" id = "adminForm">
-	<input type = "hidden" name = "option" value = "<?php echo APP_EXTENSION; ?>" />
-	<input type = "hidden" name = "task" value = "payments.listing" />
-	<input type = "hidden" name = "boxchecked" value = "0" />
-	<input type = "hidden" name = "filter_order" value = "<?php echo $this->sortColumn; ?>" />
-	<input type = "hidden" name = "filter_order_Dir" value = "<?php echo $this->sortDirection; ?>" />
-
+    <form action = "index.php" method = "get" name = "adminForm" id = "adminForm">
+    	<input type = "hidden" name = "option" value = "<?php echo APP_EXTENSION; ?>" />
+    	<input type = "hidden" name = "task" value = "payments.listing" />
+    	<input type = "hidden" name = "boxchecked" value = "0" />
+    	<input type = "hidden" name = "filter_order" value = "<?php echo $this->sortColumn; ?>" />
+    	<input type = "hidden" name = "filter_order_Dir" value = "<?php echo $this->sortDirection; ?>" />
+    
         <legend><?php echo JText::_('FACTORY_RECEIVED_PAYMENTS_LIST');?></legend>      
-	<div id = "filter-bar" class = "btn-toolbar">
-		<div class = "filter-search btn-group pull-left">
-			<input type = "text" name = "filter_username" id = "filter_username" size = "30"
-			       placeholder = "<?php echo JText::_('FACTORY_USERNAME_FILTER'); ?>"
-			       value = "<?php echo $this->filter_username; ?>" class = "text_area" style = "font-size: 12px;" />
-		</div>
-		<div class = "btn-group">
-			<button onclick = "this.form.submit();" class = "btn tip hasTooltip"><i class = "icon-search"></i></button>
-			<button onclick = "this.form.filter_username.value='';this.form.submit();" class = "btn tip hasTooltip"><i class = "icon-remove"></i></button>
-		</div>
-	</div>
+    	<div id = "filter-bar" class = "btn-toolbar">
+    		<div class = "filter-search btn-group pull-left">
+    			<input type = "text" name = "filter_username" id = "filter_username" size = "30"
+    			       placeholder = "<?php echo JText::_('FACTORY_USERNAME_FILTER'); ?>"
+    			       value = "<?php echo $this->filter_username; ?>" class = "text_area" style = "font-size: 12px;" />
+    		</div>
+    		<div class = "btn-group">
+    			<button onclick = "this.form.submit();" class = "btn tip hasTooltip"><i class = "icon-search"></i></button>
+    			<button onclick = "this.form.filter_username.value='';this.form.submit();" class = "btn tip hasTooltip"><i class = "icon-remove"></i></button>
+    		</div>
+    	</div>
         
     	<table class = "adminlist table table-condensed">
     	<caption>
@@ -101,6 +101,6 @@ JTheFactoryAdminHelper::renderSidebar();
 			</td>
 		</tr>
 		</tfoot>
-	</table>
-</form>
+    	</table>
+    </form>
 </div>

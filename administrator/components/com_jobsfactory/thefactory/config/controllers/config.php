@@ -62,7 +62,7 @@
 			jimport('joomla.form.form');
 			$form = JForm::getInstance('thefactory_component_config', $this->formxml);
 			$cfg  = JTheFactoryHelper::getConfig();
-			$data = JArrayHelper::fromObject($cfg);
+			$data = Joomla\Utilities\ArrayHelper::fromObject($cfg);
 			$form->bind($data);
 			$groups = JTheFactoryConfigHelper::getFieldGroups($this->formxml);
 			JTheFactoryEventsHelper::triggerEvent('onDisplaySettings', array($form, $groups, $data));

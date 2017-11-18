@@ -94,7 +94,7 @@
 		 */
 		public function getValue($field, $source_array)
 		{
-			return JArrayHelper::getValue($source_array, $field->db_name);
+			return Joomla\Utilities\ArrayHelper::getValue($source_array, $field->db_name);
 		}
 
 		/**

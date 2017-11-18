@@ -156,9 +156,9 @@
 				}
 
 				$ftype = CustomFieldsFactory::getFieldType($field->ftype ? $field->ftype : 'inputbox');
-				
+
 	       		$field_object->bind($field);
-				
+
 				$query->where($ftype->getSQLFilter($field_object, $searchValue, $tableAlias));
 			}
 

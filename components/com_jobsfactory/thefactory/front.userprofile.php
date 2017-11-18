@@ -59,7 +59,7 @@
 
 			// Switch off integration with other components in case they are not installed.
 			if (!$this->integrationObject->detectIntegration()) {
-				JLoader::register('JTheFactoryIntegrationComponent', $MyApp->app_path_admin . 'integration' . DS . 'component.php');
+				JLoader::register('JTheFactoryIntegrationComponent', $MyApp->app_path_admin . 'integration/component.php');
 				$this->integrationObject = new JTheFactoryIntegrationComponent();
 				$this->profile_mode      = 'component';
 			}

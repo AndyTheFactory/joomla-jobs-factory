@@ -20,6 +20,8 @@
 	jimport('joomla.filesystem.archive');
 	jimport('joomla.filesystem.path');
 
+	use Joomla\Utilities\ArrayHelper as JArrayHelper;
+
 	/**
 	 * Class TheFactoryInstaller
 	 */

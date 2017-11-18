@@ -80,12 +80,12 @@
 
 			if (!JFolder::exists($destinationFolder)) JFolder::create($destinationFolder);
 
-			$source_file      = $sourceFolder . DS . $pluginname . ".php";
-			$destination_file = $destinationFolder . DS . $pluginname . ".php";
+			$source_file      = $sourceFolder . '/' . $pluginname . ".php";
+			$destination_file = $destinationFolder . '/' . $pluginname . ".php";
 			JFile::copy($source_file, $destination_file);
 
-			$source_file      = $sourceFolder . DS . $pluginname . ".xml";
-			$destination_file = $destinationFolder . DS . $pluginname . ".xml";
+			$source_file      = $sourceFolder . '/' . $pluginname . ".xml";
+			$destination_file = $destinationFolder . '/' . $pluginname . ".xml";
 			JFile::copy($source_file, $destination_file);
 
 			return $plugintitle;

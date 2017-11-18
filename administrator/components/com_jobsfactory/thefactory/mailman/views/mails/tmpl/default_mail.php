@@ -29,8 +29,8 @@
 		<input type = "hidden" name = "task" value = "mailman.mails" />
         <div class="row-fluid">
             <div class="span12">
-		<?php echo $this->mailtype_select; ?>
-		<input type = 'checkbox' name = 'enabled' value = '1'
+    		<?php echo $this->mailtype_select; ?>
+        		<input type = 'checkbox' name = 'enabled' value = '1'
         		       onclick = 'toggleMail(this);' <?php echo ($this->current_mail->enabled) ? "checked" : ""; ?> />
         		<?php echo JText::_("FACTORY_ENABLED"); ?>
         		<?php echo ($this->current_mail->enabled) ? "" : ("<div class='alert alert-warning' style='margin-top:6px;'><h3>" . JText::_("FACTORY_CURRENT_MAILTYPE_NOT_ENABLED") . "</h3></div>"); ?>
@@ -50,8 +50,8 @@
 						<input name = "subject" class="input-xxlarge input-large-text"
                             type="text" 
                             value = "<?php echo $this->current_mail->subject; ?>"
-								       size = "80"
-								       style = "width: 99%;"
+						       size = "80"
+						       style = "width: 99%;"
 							<?php echo $this->current_mail->enabled ? "" : "disabled"; ?>/>                    
                     </div>
                 </div>

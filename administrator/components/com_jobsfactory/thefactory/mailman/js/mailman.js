@@ -9,7 +9,7 @@ function toggleMail(chk) {
 	if(jQuery(chk).prop('checked')){
 	   jQuery('#mailbody').show();
 	   jQuery('#mailsubject input').prop('disabled',false);
-	} else {
+	}else{
 	   jQuery('#mailbody').hide();
 	   jQuery('#mailsubject input').prop('disabled',true);
 	}

@@ -1,19 +1,19 @@
 <?php
-	/**------------------------------------------------------------------------
-	 * thefactory - The Factory Class Library - v 3.0.0
-	 * ------------------------------------------------------------------------
-	 * @author    thePHPfactory
-	 * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
-	 * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
-	 * Websites: http://www.thePHPfactory.com
-	 * Technical Support: Forum - http://www.thePHPfactory.com/forum/
-	 * @build     : 01/04/2012
-	 * @package   : thefactory
-	 * @subpackage: payments
-	 * -------------------------------------------------------------------------*/
-	defined('_JEXEC') or die('Restricted access');
+/**------------------------------------------------------------------------
+ * thefactory - The Factory Class Library - v 3.0.0
+ * ------------------------------------------------------------------------
+ * @author    thePHPfactory
+ * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
+ * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
+ * Websites: http://www.thePHPfactory.com
+ * Technical Support: Forum - http://www.thePHPfactory.com/forum/
+ * @build     : 01/04/2012
+ * @package   : thefactory
+ * @subpackage: payments
+ * -------------------------------------------------------------------------*/
+defined('_JEXEC') or die('Restricted access');
 
-	JHtml::_('formbehavior.chosen', 'select');
+JHtml::_('formbehavior.chosen', 'select');
 JTheFactoryAdminHelper::renderSidebar();
 ?>
 
@@ -45,7 +45,7 @@ JTheFactoryAdminHelper::renderSidebar();
                     <label for="refnumber"><?php echo JText::_('FACTORY_STATUS'); ?>: </label>
                 </div>
                 <div class="span6">
-						<?php echo JHtml::_("payments.statuslist"); ?>
+                    <?php echo JHtml::_("payments.statuslist"); ?>
                 </div>
             </div>
             <div class="row control-group">
@@ -53,7 +53,7 @@ JTheFactoryAdminHelper::renderSidebar();
                     <label for="refnumber"><?php echo JText::_('FACTORY_USER'); ?>: </label>
                 </div>
                 <div class="span6">
-						<?php echo JHtml::_("payments.userlist"); ?>
+                    <?php echo JHtml::_("payments.userlist"); ?>
                 </div>
             </div>
             <div class="row control-group">
@@ -72,5 +72,5 @@ JTheFactoryAdminHelper::renderSidebar();
 	</div>
 	<input type = "hidden" name = "option" value = "<?php echo APP_EXTENSION; ?>" />
 	<input type = "hidden" name = "task" value = "payments.savepayment" />
-</form>
+    </form>
  </div>

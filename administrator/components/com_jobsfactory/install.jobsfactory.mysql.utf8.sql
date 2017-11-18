@@ -77,6 +77,9 @@ CREATE TABLE IF NOT EXISTS  `#__jobsfactory_currency` (
   `ordering` int(11) DEFAULT NULL,
   `convert` decimal(15,5) DEFAULT NULL,
   `default` tinyint(1) DEFAULT NULL,
+  `symbol` varchar(20) DEFAULT NULL,
+  `picture` varchar(500) DEFAULT NULL,
+  `displayformat` varchar(250) DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
 

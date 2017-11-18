@@ -178,7 +178,6 @@
 			return $res;
 		}
 
-
 		/**
 		 * setAssignedCats
 		 *
@@ -199,6 +198,7 @@
 			foreach ($catids as $catid) {
 				$inserts[] = " ('{$field->id}', '{$catid}')";
 			}
+
 			if (count($inserts)) {
 				$sql = "INSERT INTO #__" . APP_PREFIX . "_fields_categories (`fid`,`cid`) VALUES " . implode(",", $inserts);
 				$db->setQuery($sql);

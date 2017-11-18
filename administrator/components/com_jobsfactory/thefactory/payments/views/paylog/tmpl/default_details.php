@@ -1,29 +1,29 @@
 <?php
-	/**------------------------------------------------------------------------
-	 * thefactory - The Factory Class Library - v 3.0.0
-	 * ------------------------------------------------------------------------
-	 *
-	 * @author    thePHPfactory
-	 * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
-	 * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
-	 *            Websites: http://www.thePHPfactory.com
-	 *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
-	 * @build     : 01/04/2012
-	 * @package   : thefactory
-	 * @subpackage: payments
-	 *            -------------------------------------------------------------------------*/
-	defined('_JEXEC') or die('Restricted access');
+/**------------------------------------------------------------------------
+ * thefactory - The Factory Class Library - v 3.0.0
+ * ------------------------------------------------------------------------
+ *
+ * @author    thePHPfactory
+ * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
+ * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
+ *            Websites: http://www.thePHPfactory.com
+ *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
+ * @build     : 01/04/2012
+ * @package   : thefactory
+ * @subpackage: payments
+ *            -------------------------------------------------------------------------*/
+defined('_JEXEC') or die('Restricted access');
 
 JTheFactoryAdminHelper::renderSidebar();
 ?>
 
 <div id="j-main-container" class="span10">   
-<form action = "index.php" method = "get" name = "adminForm" id = "adminForm">
+    <form action = "index.php" method = "get" name = "adminForm" id = "adminForm">
 	<input type = "hidden" name = "option" value = "<?php echo APP_EXTENSION; ?>" />
 	<input type = "hidden" name = "id" value = "<?php echo $this->paylog->id; ?>" />
 	<input type = "hidden" name = "task" value = "payments.listing" />
 	<input type = "hidden" name = "boxchecked" value = "0" />
-
+    
 	<legend><?php echo JText::_('FACTORY_PAYMENT_NUMBER'), ' <span>',$this->paylog->id,'</span>'; ?></legend>
     <div class="row-fluid">
         <div class="span2"><label><?php echo JText::_("FACTORY_PAYMENT_DATE"); ?></label></div>
@@ -44,10 +44,10 @@ JTheFactoryAdminHelper::renderSidebar();
     <div class="row-fluid">
         <div class="span2"><label><?php echo JText::_("FACTORY_ORDER_ID"); ?></label></div>
         <div class="span10 left">
-						<a href = "index.php?option=<?php echo APP_EXTENSION; ?>&task=orders.viewdetails&id=<?php echo $this->paylog->orderid; ?>">
-							<?php echo $this->paylog->orderid; ?>
-						</a>
-	</div>
+            <a href = "index.php?option=<?php echo APP_EXTENSION; ?>&task=orders.viewdetails&id=<?php echo $this->paylog->orderid; ?>">
+	           <?php echo $this->paylog->orderid; ?>
+	       </a>
+        </div>
     </div>
     <div class="row-fluid">
         <div class="span2"><label><?php echo JText::_("FACTORY_REF_NR"); ?></label></div>
@@ -67,5 +67,5 @@ JTheFactoryAdminHelper::renderSidebar();
 			<pre style = "padding-left: 20px;"><?php echo $this->paylog->ipn_response; ?></pre>
     	</div>
 	</div>
-</form>
+    </form>
 </div>

@@ -56,12 +56,11 @@
 			$namespace   = APP_PREFIX . '_shopping_cart';
 			$Itemid      = $input->getInt('Itemid', 0);
 			$view        = $this->getView('cart');
-            $returnToUrl = base64_decode($input->getString('returnToUrl'));
 			$cartSession = array();
 
 			$doc->addStyleSheet(JURI::root() . 'components/' . APP_EXTENSION . '/templates/' . $cfg->theme . '/' . APP_PREFIX . '_template.css');
 
-			JModelLegacy::addIncludePath(JPATH_ADMINISTRATOR . DS . 'components' . DS . APP_EXTENSION . DS . 'thefactory' . DS . 'payments' . DS . 'models');
+			JModelLegacy::addIncludePath(JPATH_ADMINISTRATOR . '/components/' . APP_EXTENSION . '/thefactory/payments/models');
 			$modelCurrency = JModelLegacy::getInstance('Currency', 'JTheFactoryModel');
 
 			$modelbalance = JTheFactoryPricingHelper::getModel('balance');
@@ -79,7 +78,6 @@
 			$view->cfg     = $cfg;
 			$view->balance = get_object_vars($balance);
 			$view->Itemid  = $Itemid;
-            $view->returnLink=$returnToUrl;
 
 			$view->display();
 
@@ -99,21 +97,13 @@
 
 			$cartSession = $session->get('cart_info', NULL, $namespace);
 			$my          = JFactory::getUser();
-            $app = JFactory::getApplication();
 
 			if (!$cartSession) {
 				return FALSE;
 			}
-            $balance_amount=$app->input->getFloat('balance_amount');
-            
-            $orderTotal=0;
-            if (count($cartSession->items))
-                foreach($cartSession->items as $item){
-                    $orderTotal+=$item->price*$item->quantity;
-                }
 
 			// If user paid from balance then add to order the balance order item
-			if ($balance_amount>0 && $orderTotal>0 && $balance['balance']>0) {
+			if (isset($cartSession->balanceAmount) && 0 < $cartSession->balanceAmount) {
 				$modelbalance = JTheFactoryPricingHelper::getModel('balance');
 				$balance      = get_object_vars($modelbalance->getUserBalance($my->id));
 
@@ -121,17 +111,24 @@
 				$item->itemname       = 'debitbalance';
 				$item->itemdetails    = JText::_(APP_EXTENSION . '_PAY_FOR_' . $item->itemname . '_DESC');
 				$item->iteminfo       = 0;
-				$item->price          = - ($balance_amount>(float)$balance['balance']?(float)$balance['balance']:$balance_amount);
+				$item->price          = -$cartSession->balanceAmount;
 				$item->currency       = $balance['currency'];
 				$item->quantity       = 1;
 				$item->params         = '';
 				$cartSession->items[] = $item;
 
-				$modelbalance->decreaseBalance(-$item->price, $my->id);
+				$modelbalance->decreaseBalance($cartSession->balanceAmount, $my->id);
+			}
+
+			// Get cart size and new total
+			$cartSession->quantity  = count($cartSession->items);
+			$cartSession->cartTotal = 0;
+			foreach ($cartSession->items as $item) {
+				$cartSession->cartTotal += $item->price * $item->quantity;
 			}
 
 			// Go to checkout after create an order for all cart items
-			JTheFactoryEventsHelper::triggerEvent('onDoCheckout', array($cartSession->items));
+			JTheFactoryEventsHelper::triggerEvent('onDoCheckout', array($cartSession->items, JTheFactoryFiltersHelper::trigger('filterPriceToSql', $cartSession->cartTotal)));
 		}
 
 		/**

@@ -10,3 +10,6 @@
 2016-03-07T15:22:36+00:00	INFO ::1	controller	Releasing edit ID com_modules.edit.module.177 Array ( ) 
 2016-12-05T10:17:53+00:00	INFO ::1	controller	Holding edit ID com_menus.edit.item.519 Array (     [0] => 519 ) 
 2016-12-05T13:08:26+00:00	INFO ::1	controller	Releasing edit ID com_menus.edit.item.519 Array ( ) 
+2017-10-24T16:05:32+00:00	INFO 127.0.0.1	controller	Holding edit ID com_users.edit.user.644 Array (     [0] => 644 ) 
+2017-10-24T16:05:33+00:00	INFO 127.0.0.1	controller	Checking edit ID com_users.edit.user.644: 1 Array (     [0] => 644 ) 
+2017-10-24T16:05:47+00:00	INFO 127.0.0.1	controller	Releasing edit ID com_users.edit.user.644 Array ( ) 

@@ -49,6 +49,7 @@
 		 */
 		public function Listing()
 		{
+
 			$db = JFactory::getDbo();
 
 			$db->setQuery("SELECT * FROM `#__" . APP_PREFIX . "_currency` order by `ordering`");
@@ -80,7 +81,7 @@
 			$db->setQuery("SELECT * FROM `#__" . APP_PREFIX . "_currency` order by `ordering`");
 			$rows = $db->loadObjectList();
 
-			$view             = $this->getView('currency', 'html');
+			$view = $this->getView('currency', 'html');
 			$view->currencies = $rows;
 
 			$view->display();
@@ -118,6 +119,7 @@
 		{
 			$cids = JFactory::getApplication()->input->get('cid', array(), 'array');
 			$msg  = "";
+
 			if (count($cids)) {
 				$cid_list = implode(',', $cids);
 				$db       = JFactory::getDbo();
@@ -204,6 +206,7 @@
     				$this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=currencies.listing", JText::sprintf('FACTORY_CURRENCY_EXISTS',$input->getString('name', 0)), 'error');
                     return;
                 }
+				$olddefault=null;
 			}
 
 			$currtable->bind(JTheFactoryHelper::getRequestArray('post'));
@@ -218,9 +221,9 @@
 			JTheFactoryEventsHelper::triggerEvent('onBeforeCurrencySaved', array($currtable));
 			$currtable->store();
 			JTheFactoryEventsHelper::triggerEvent('onAfterCurrencySaved', array($currtable));
-			$session                    = JFactory::getSession();
+			$session = JFactory::getSession();
 			$gatewayCurrencyUnsupported = $session->get('gatewayCurrencyUnsupported', array(), 'theFactory');
-			$msg                        = '';
+			$msg = '';
 			if (is_array($gatewayCurrencyUnsupported) && count($gatewayCurrencyUnsupported)) {
 				$msg = JText::sprintf('FACTORY_ON_AFTER_CURRENCY_SAVED_MSG', implode(', ', array_keys(array_flip($gatewayCurrencyUnsupported))), implode(', ', array_keys($gatewayCurrencyUnsupported)));
 			}

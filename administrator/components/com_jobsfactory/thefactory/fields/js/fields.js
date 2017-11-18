@@ -3,24 +3,24 @@ jQuery(document).ready(function(){
 
     jQuery('#categoryfilter').click(CustomFields.toggleCategory);
     jQuery('#db_name').change(function(){
-			val = this.value;
-			val = val.replace(/\s+/g, '_');
-			val = val.replace(/[^a-zA-Z0-9_\-]+/g, '');
-			val = val.toLowerCase();
-			this.value = val;
+		val = this.value;
+		val = val.replace(/\s+/g, '_');
+		val = val.replace(/[^a-zA-Z0-9_\-]+/g, '');
+		val = val.toLowerCase();
+		this.value = val;
     }).blur(function () {
 			this.fireEvent('change')
 		});
     jQuery('#page').change(function(){
-			CustomFields.pageChanged(this.value);
-		});
+        CustomFields.pageChanged(this.value);
+    });
     jQuery('#compulsory').change(function(){
 		if (jQuery('[name=compulsory]:checked').val() == 1)
 			CustomFields.setFieldInfo(lng_info_yes);
-			else
+		else
 			CustomFields.setFieldInfo(lng_info_no);
-	});
-
+    });
+    
     jQuery('#add_option_link').click(CustomFields.addOptionLink);
     jQuery('#save_options_link').click(CustomFields.saveNewOptionLink);
     jQuery('#field-reload-options').click(CustomFields.reloadOptionLink);
@@ -50,7 +50,7 @@ jQuery(document).ready(function(){
   .ajaxStop(function () {
         jQuery('.ajax-loading').remove();
         jQuery('.ajax-loading-container').removeClass('ajax-loading-container');
-});
+  });
 
 var CustomFields = {
 	idoptions               : 0,
@@ -93,9 +93,9 @@ var CustomFields = {
             }).append(
                 jQuery('<input/>',{name: 'field_option[]', type: 'text', size: '20'}),
                 jQuery('<img/>', {
-			src     : 'components/' + CustomFields.extension + '/thefactory/fields/images/delete.png',
-			border  : '0', height: '15',
-			'class' : 'fields-delete-button',
+        			src     : 'components/' + CustomFields.extension + '/thefactory/fields/images/delete.png',
+        			border  : '0', height: '15',
+        			'class' : 'fields-delete-button',
         			'row-id': CustomFields.idoptions
         		}).click(CustomFields.delOptionRowLink)
                 )
@@ -125,7 +125,7 @@ var CustomFields = {
               data: {'fieldid': CustomFields.adminForm.id.value,'optionid': i},
           })
           .done(function(res){
-				if (!res.result) {
+   				if (!res.result) {
 					CustomFields.showError(res.errorText);
 					return;
 				}
@@ -139,7 +139,7 @@ var CustomFields = {
           })
           .always(function() {
                 jQuery('#field-reload-options').show();
-				});
+          });
 
 		return false;
 	},
@@ -153,10 +153,10 @@ var CustomFields = {
         $span.html('').
             append(
                 jQuery('<input>',{                    
-				'name' : 'editoption-' + i,
+    				'name' : 'editoption-' + i,
     				'value': opt,
-				'size' : '20',
-				'type' : 'text'
+    				'size' : '20',
+    				'type' : 'text'
                 })
             ).focus();
         
@@ -177,9 +177,9 @@ var CustomFields = {
                         jQuery('<div class="span6"></div>').append('<span id="cfield_opt_' + this.id + '">' + this.option_name + '</span>'),
                         jQuery('<div class="span3"></div>').append(
                             jQuery('<img>',{
-					src     : 'components/' + CustomFields.extension + '/thefactory/fields/images/edit.png',
-					border  : '0', height: '15',
-					'class' : 'fields-edit-button',
+            					src     : 'components/' + CustomFields.extension + '/thefactory/fields/images/edit.png',
+            					border  : '0', height: '15',
+            					'class' : 'fields-edit-button',
             					'row-id': this.id
                             }).click(CustomFields.editOptionLink)
                         ),
@@ -212,9 +212,9 @@ var CustomFields = {
               method: "POST",
               data: {fieldid: CustomFields.adminForm.id.value},
               beforeSend:function() {
-				CustomFields.clearOptionsTable();
+    			CustomFields.clearOptionsTable();
                 jQuery('#field-reload-options').hide();
-			}
+                }
           })
           .done(CustomFields.addOptionsToTable)
           .fail(function( jqXHR, textStatus, errorThrown) {
@@ -240,18 +240,18 @@ var CustomFields = {
         
         jQuery.ajax(url,{
               method: "POST",
-			data     : {
-				fieldid      : CustomFields.adminForm.id.value,
-				'id'         : i,
-				'optionvalue': val
-			}
+    			data     : {
+    				fieldid      : CustomFields.adminForm.id.value,
+    				'id'         : i,
+    				'optionvalue': val
+    			}
           })
           .done(function(){
 			jQuery(el.target).
                 attr('src', 'components/' + CustomFields.extension + '/thefactory/fields/images/edit.png').
                 click(CustomFields.editOptionLink);
 			jQuery('#cfield_opt_' + i).text(val);
-
+            
           })
           .fail(function( jqXHR, textStatus, errorThrown) {
             CustomFields.showError(res.errorText);
@@ -270,7 +270,7 @@ var CustomFields = {
             vars.push(this.value);
         });
 		var url = 'index.php?option=' + CustomFields.extension + '&task=fields.saveoptions&format=json';
-
+        
         jQuery(el.target).parent().addClass('ajax-loading-container');
         
         jQuery.ajax(url,{
@@ -285,9 +285,9 @@ var CustomFields = {
                 });
                 jQuery('#save_options_link').unbind('click').bind('click', function(e){
                         e.preventDefault(); 
-				});
+                });                
                 jQuery('#field-reload-options').hide();
-			}
+            }
           })
           .done(function(){
 				CustomFields.reloadOptionLink();
@@ -314,7 +314,7 @@ var CustomFields = {
         jQuery.ajax(url,{
             method: "POST",
 			data     : {
-				fieldid: CustomFields.adminForm.id.value,
+				fieldid       : CustomFields.adminForm.id.value,
 				'ftype': ftype
 			},
             beforeSend:function() {
@@ -324,17 +324,17 @@ var CustomFields = {
           })
           .done(function(res){
 				jQuery('#cfield_parameters').html(res['params']);
-
+                
 				if (res['hasoptions']) {
 					jQuery('#cfield_option_list').html(res['options']);
 
                     jQuery('#add_option_link').click(CustomFields.addOptionLink);
                     jQuery('#save_options_link').click(CustomFields.saveNewOptionLink);
                     jQuery('#field-reload-options').click(CustomFields.reloadOptionLink);
-
+				    
                     jQuery('.fields-delete-button').click(CustomFields.delOptionLink);
                     jQuery('.fields-edit-button').click(CustomFields.editOptionLink);
-			}
+				}
           })
           .fail(function( jqXHR, textStatus, errorThrown) {
             CustomFields.showError(res.errorText);
@@ -342,6 +342,6 @@ var CustomFields = {
           .always(function() {
           });
 
-			}
+	}
 
-	};
+};

@@ -76,7 +76,7 @@
 			$view->pricing    = $rows;
 			$view->classWidth = 'fltlft';
 
-				$view->display('list');
+            $view->display('list');
 
 		}
 
@@ -108,8 +108,7 @@
 		 */
 		public function doUpload()
 		{
-			$files    = JFactory::getApplication()->input->files->getArray($_FILES);
-			$userfile = $files['pack'];
+			$userfile = JFactory::getApplication()->input->files->get('pack', null, 'raw');
 
 			$lang = JFactory::getLanguage();
 			$lang->load('com_installer');

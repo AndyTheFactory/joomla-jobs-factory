@@ -193,7 +193,7 @@
 			return $this->getFieldHTML($f, NULL);
 			//return $this->getFieldHTML($f, $fieldvalue);
 		}
-
+        
 		/**
 		 * FieldType_date::getSQLFilter()
 		 * 
@@ -212,13 +212,12 @@
 			$date_format = $field->getParam('date_format', 'Y-m-d');
             $filter = self::isoDateToUTC(self::DateToIso($filter, $date_format));
 
-			if ($tableAlias) 
-				$table_alias = $db->quoteName($tableAlias) . ".";
+			if ($tableAlias) $table_alias = $tableAlias . ".";
 			else
-				$table_alias = isset($cfg['aliases'][$field->own_table]) ? ($db->quoteName($cfg['aliases'][$field->own_table]) . ".") : "";
+				$table_alias = isset($cfg['aliases'][$field->own_table]) ? ($cfg['aliases'][$field->own_table] . ".") : "";
 
 
-			$sql = " " . $table_alias . $db->quoteName($field->db_name) . "=" . $db->quote($filter);
+			$sql = " " . $db->quote($table_alias) . $db->quote($field->db_name) . "=" . $db->quote($filter);
 
 			return $sql;
 		}

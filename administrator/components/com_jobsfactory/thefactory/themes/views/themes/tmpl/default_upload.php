@@ -1,17 +1,17 @@
 <?php
-	/**------------------------------------------------------------------------
-	 * thefactory - The Factory Class Library - v 3.0.0
-	 * ------------------------------------------------------------------------
-	 * @author    thePHPfactory
-	 * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
-	 * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
-	 * Websites: http://www.thePHPfactory.com
-	 * Technical Support: Forum - http://www.thePHPfactory.com/forum/
-	 * @build     : 01/04/2012
-	 * @package   : thefactory
-	 * @subpackage: themes
-	 * -------------------------------------------------------------------------*/
-	defined('_JEXEC') or die('Restricted access');
+/**------------------------------------------------------------------------
+ * thefactory - The Factory Class Library - v 3.0.0
+ * ------------------------------------------------------------------------
+ * @author    thePHPfactory
+ * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
+ * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
+ * Websites: http://www.thePHPfactory.com
+ * Technical Support: Forum - http://www.thePHPfactory.com/forum/
+ * @build     : 01/04/2012
+ * @package   : thefactory
+ * @subpackage: themes
+ * -------------------------------------------------------------------------*/
+defined('_JEXEC') or die('Restricted access');
 
 $doc = JFactory::getDocument();
 JHtml::_('jquery.framework');
@@ -26,9 +26,9 @@ JTheFactoryAdminHelper::renderSidebar();
 	<input type = "hidden" name = "task" value = "themes.doupload" />
 
     <div id="j-main-container" class="span10">   
-	<div class = "info_header">
-		<h2><?php echo JText::_("FACTORY_UPLOAD_THEME_ZIP_PACK") ?></h2>
-	</div>
+    	<div class = "info_header">
+    		<h2><?php echo JText::_("FACTORY_UPLOAD_THEME_ZIP_PACK") ?></h2>
+    	</div>
         <div class="span6">
             <div class="input-group">   
                 <span class="btn btn-primary btn-file">

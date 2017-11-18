@@ -306,7 +306,8 @@
 			$archivename = JPath::clean($archivename);
 			jimport('joomla.filesystem.archive');
 			// Do the unpacking of the archive
-			$result = JArchive::extract($archivename, $extractdir);
+			$archive=new Joomla\Archive\Archive;
+			$result = $archive->extract($archivename, $extractdir);
 
 			if ($result === FALSE) {
 				return FALSE;

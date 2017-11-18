@@ -90,12 +90,12 @@
 		 * display
 		 *
 		 */
-        public function display($cachable = false, $urlparams = array())
+		public function display($cachable = false, $urlparams = array())
 		{
 			$cbinclude = JPATH_ADMINISTRATOR . "/components/com_comprofiler/plugin.foundation.php";
 			if (file_exists($cbinclude)) {
-			require_once($cbinclude);
-			cbimport('language.all');
+    			require_once($cbinclude);
+        		cbimport('language.all');			 
 			}
 
 			$integrationFields = JTheFactoryIntegrationCB::getIntegrationFields();
@@ -105,7 +105,7 @@
 			$query    = "SELECT `name` AS value,`title` AS text FROM `#__comprofiler_fields` ORDER BY `name`";
 			$database->setQuery($query);
             try{
-			$cbfields = $database->loadObjectList();
+                $cbfields = $database->loadObjectList();  
             }catch(RuntimeException $e){
                 $cbfields = array(); 
             }
@@ -162,8 +162,8 @@
                 JFactory::getApplication()->enqueueMessage("<h2>".JText::_('FACTORY_CB_NOT_DETECTED')."<h2>",'error');
                 return;
             }
-			jimport('joomla . filesystem . folder');
-			jimport('joomla . filesystem . file');
+			jimport('joomla.filesystem.folder');
+			jimport('joomla.filesystem.file');
 			$plugin_dir        = JPATH_ROOT . "/components/" . APP_EXTENSION . "/installer/cb_plug/";
 			$files             = JFolder::files($plugin_dir, '\.xml$');
 			$installed_plugins = array();

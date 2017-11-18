@@ -119,7 +119,7 @@
 			$upload_path        = $field->getParam('upload_path', 'media/' . APP_EXTENSION . '/files/' . $field->db_name);
 			$allowed_extensions = explode(',', $field->getParam('file_extensions', 'jpg,gif,jpeg,png'));
 
-			$delete_file = JArrayHelper::getValue($source_array, "{$field->db_name}_delete", 0, "INT");
+			$delete_file = Joomla\Utilities\ArrayHelper::getValue($source_array, "{$field->db_name}_delete", 0, "INT");
 
 			if ($delete_file) {
 				return "";

@@ -52,10 +52,10 @@
             </div>
             <div class="row-fluid span12">
 				<a href = "#" id = "add_option_link" class="btn"><?php echo JText::_("FACTORY_ADD_FIELD_OPTION"); ?></a>
-						<?php if ($this->field->id): ?>
-							&nbsp;&nbsp;
+				<?php if ($this->field->id): ?>
+					&nbsp;&nbsp;
 					<a href = "#" id = "save_options_link" class="btn"><?php echo JText::_("FACTORY_SAVE_OPTIONS"); ?></a>
-						<?php endif; ?>
+				<?php endif; ?>
 			</div>
 		</fieldset>
 	<?php endif; ?>

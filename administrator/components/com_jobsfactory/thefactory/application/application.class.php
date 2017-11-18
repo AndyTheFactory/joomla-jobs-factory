@@ -6,8 +6,8 @@
 	 * @author    thePHPfactory
 	 * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
 	 * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
-	 * Websites: http://www.thePHPfactory.com
-	 * Technical Support: Forum - http://www.thePHPfactory.com/forum/
+	 *            Websites: http://www.thePHPfactory.com
+	 *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
 	 * @build     : 01/04/2012
 	 * @package   : thefactory
 	 * @subpackage: application
@@ -128,7 +128,7 @@
 				$handler = JRegistryFormat::getInstance('INI');
 				$data    = $handler->stringToObject(file_get_contents($configfile), TRUE);
 
-				$ini = JArrayHelper::fromObject($data);
+				$ini = Joomla\Utilities\ArrayHelper::fromObject($data);
 			}
 
 			$this->ini            = $ini;

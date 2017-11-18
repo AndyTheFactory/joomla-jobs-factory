@@ -16,7 +16,7 @@
 
 	$fields = $this->form->getFieldset((string)$this->currentfieldset->attributes()->name);
 ?>
-	<?php foreach ($fields as $field): ?>
+<?php foreach ($fields as $field): ?>
     <div class="control-group">
 		<?php if (!(string)$this->currentfieldset->attributes()->hidelabel): ?>
             <div class="control-label">
@@ -27,4 +27,4 @@
 		<?php endif; ?>
 	   <div class="controls"><?php echo $field->input; ?></div>
     </div>
-	<?php endforeach; ?>
+<?php endforeach; ?>

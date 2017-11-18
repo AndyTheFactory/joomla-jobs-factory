@@ -58,13 +58,14 @@
 				base64_encode($returnToUrl);
 			}
 
-			$redirecturl = "index.php?option=" . APP_EXTENSION . "&task=cart.details&Itemid=" . $input->getInt('Itemid') . ($returnToUrl ? ("&returnToUrl=" . $returnToUrl) : "");
+			$redirecturl = "index.php?option=" . APP_EXTENSION . "&task=cart.details&Itemid=" . $input->getInt('Itemid') . ($returnToUrl ? ("&returnToUrl=" . base64_encode($returnToUrl)) : "");
 
 			if (in_array($input->getCmd('task'), self::getCartTasks()))
 			{
 				JTheFactoryEventsHelper::triggerEvent('onAddToCart', array($item));
 				$app->redirect(JRoute::_($redirecturl));
 			}
+
 			return NULL;
 		}
 

@@ -100,7 +100,7 @@
 				->where('published = 1');
 			$db->setQuery($query);
             try{
-			$sfDbFields = $db->loadObjectList();
+                $sfDbFields = $db->loadObjectList();
             }catch(RuntimeException $e){
                 $sfDbFields = array();
             }

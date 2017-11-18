@@ -122,13 +122,12 @@
 			$cfg = CustomFieldsFactory::getConfig();
 			$db  = JFactory::getDbo();
 
-			if ($tableAlias) 
-				$table_alias = $db->quoteName($tableAlias) . ".";
+			if ($tableAlias) $table_alias = $tableAlias . ".";
 			else
-				$table_alias = isset($cfg['aliases'][$field->own_table]) ? ($db->quoteName($cfg['aliases'][$field->own_table]) . ".") : "";
+				$table_alias = isset($cfg['aliases'][$field->own_table]) ? ($cfg['aliases'][$field->own_table] . ".") : "";
 
 
-			$sql = " " . $table_alias . $db->quoteName($field->db_name) . " LIKE " . $db->quote('%' . $filter . '%');
+			$sql = " " . $db->quote($table_alias) . $db->quote($field->db_name) . " LIKE " . $db->quote('%' . $filter . '%');
 
 			return $sql;
 		}

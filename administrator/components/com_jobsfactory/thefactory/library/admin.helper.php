@@ -84,7 +84,7 @@
             if (count(JHtmlSidebar::getEntries()) || !JFile::exists($filename)) 
                 return; // no addition if sidebar is already set 
     
-            $json=JFile::read($filename);
+            $json=file_get_contents($filename);
             $cls=json_decode($json);
     		$task = JFactory::getApplication()->input->getCmd('task');
             
@@ -112,61 +112,6 @@
                         $item->options
                     );
             }
-        }
-        static function loadToolbar($filename)
-        {
-            if (!JFile::exists($filename)) 
-                return; // no addition if sidebar is already set 
-    
-            $json=JFile::read($filename);
-            $cls=json_decode($json);
-            if ($cls===null){
-                //JSON Parse error
-                JFactory::getApplication()->enqueueMessage('Json Parse error in file: '.$filename,'error');
-            }
-    		$task = JFactory::getApplication()->input->getCmd('task');
-            $defaulttask=isset($cls->default)?$cls->default:null;
-           
-            if (isset($cls->entries) && count($cls->entries)){
-                //add entries
-                $taskitem=null;
-                $defaultitem=null;
-                foreach($cls->entries as $item){
-                    if (isset($item->task)){
-                        $item->task=is_array($item->task)?$item->task:array($item->task);
-                    }else{
-                        $item->task=array();
-                    }
-                    if (in_array($task,$item->task)){
-                        $taskitem=$item;
-                        break;
-                    }
-                    if (in_array($defaulttask,$item->task)){
-                        $defaultitem=$item;
-                    }
-                    
-                }
-                if(isset($defaultitem)&& !isset($taskitem)) $taskitem=$defaultitem;
-                
-                if (isset($taskitem->title)){
-                    
-        			JToolBarHelper::title(
-                        JText::_($taskitem->title).(isset($taskitem->subtitle)?(': <small><small>[ ' . JText::_($taskitem->subtitle) . ' ]</small></small>'):''), 
-                        isset($taskitem->icon)?$taskitem->icon:'generic.png'
-                        );
-                    $methods=get_class_methods('JToolBarHelper');
-                    foreach($taskitem->buttons as $button){
-                        if (in_array($button->type,$methods)){
-                            call_user_func_array('JToolBarHelper::'.$button->type,
-                                isset($button->params)?$button->params:array()
-                             );
-                            
-                        }
-                    }
-                    
-                }
-            }
-            
         }
         static function renderSidebar($class="span2")
         {
