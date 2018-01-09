@@ -110,8 +110,9 @@
                 $cbfields = array(); 
             }
 			foreach ($cbfields as &$f) {
-				$f->text = defined($f->text) ? constant($f->text) : $f->text;
+				$f->text = (class_exists('CBTxt')) ? CBTxt::T($f->text) : $f->text;
 			}
+
 			$cbfields = array_merge(array(JHTML::_("select.option", '', '-' . JText::_("FACTORY_NONE") . '-')), $cbfields);
 			JHtml::_('formbehavior.chosen', 'select');
 

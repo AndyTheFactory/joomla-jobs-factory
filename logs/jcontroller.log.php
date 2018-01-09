@@ -13,3 +13,6 @@
 2017-10-24T16:05:32+00:00	INFO 127.0.0.1	controller	Holding edit ID com_users.edit.user.644 Array (     [0] => 644 ) 
 2017-10-24T16:05:33+00:00	INFO 127.0.0.1	controller	Checking edit ID com_users.edit.user.644: 1 Array (     [0] => 644 ) 
 2017-10-24T16:05:47+00:00	INFO 127.0.0.1	controller	Releasing edit ID com_users.edit.user.644 Array ( ) 
+2017-11-18T22:02:21+00:00	INFO 127.0.0.1	controller	Holding edit ID com_modules.edit.module.239 Array (     [0] => 239 ) 
+2017-11-18T22:02:22+00:00	INFO 127.0.0.1	controller	Checking edit ID com_modules.edit.module.239: 1 Array (     [0] => 239 ) 
+2017-11-18T22:02:52+00:00	INFO 127.0.0.1	controller	Releasing edit ID com_modules.edit.module.239 Array ( ) 

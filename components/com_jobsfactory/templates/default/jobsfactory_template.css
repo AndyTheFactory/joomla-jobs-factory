@@ -4,6 +4,9 @@
 .jobs_top_align {vertical-align: top;}
 .jobs_top_align .job_values {line-height: 25px;}
 .jobs_required , .job_required { color:#FF0000; font-size: 11px;}
+img.jobs_required{
+    float: right;
+}
 .canceled_on { color:#B22222 !important; }
 .expired { color: #ff2d2d !important; }
 
@@ -18,6 +21,9 @@ span.required_span {
 #afterd.cal-input, #befored.cal-input,
 #start_date1.cal-input, #end_date1.cal-input {
     width: 167px !important;
+}
+.control-group input[type="radio"] {
+    position: initial !important;
 }
 
 .jobContainer {
@@ -40,7 +46,7 @@ span.required_span {
     border: 1px solid #DDDDDD;
     color: #444444;
     padding: 3px 5px 3px 7px;
-    font-family: arial;
+    font-family: Arial;
     font-weight: bold;
     line-height: 1.2em;
     text-decoration: none;
@@ -68,7 +74,7 @@ table th a:link, table th a:visited {
 }
 
 .job_info_bottom img,.new_message img, .add_to_watchlist{
-    margin:0px;
+    margin:0;
     height:16px;
     border:0;
 }
@@ -642,7 +648,7 @@ td.detail_job_app{
 .v_spacer_7 {
     height:1px;
     line-height:7px;
-    border:0px;
+    border:0;
 }
 
 .v_spacer_5 {
@@ -736,7 +742,8 @@ td.detail_job_app{
 }
 
 #job_tabmenu a, a.active {
-	font: bold 1em ;
+	font-weight: bold;
+	font-size:  1em;
 }
 
 #job_tabmenu a.active, a.active:hover {
@@ -769,6 +776,10 @@ td.detail_job_app{
 
 .job_categories{
 	width:100%;
+}
+
+.job_categories input[type="radio"] {
+    position: initial !important;
 }
 
 .job_categories tr,
@@ -886,7 +897,9 @@ td.detail_job_app{
 
 /*Category selection*/
 
-.job_categories_select{ }
+.job_categories_select input[type="radio"] {
+    position: initial !important;
+}
 .job_categories_select .cat_row_1{
     background:url('images/box_bg.jpg') repeat-x top !important;
     line-height: 30px;
@@ -1031,7 +1044,7 @@ select#radiusSelect  {
 }
 
 .job_edit_header table td,
-.job_edit_header table tr
+.job_edit_header table tr,
 .job_edit_header table div
 {
     border:none !important;
@@ -1088,7 +1101,7 @@ select#radiusSelect  {
 .user_edit_header{
     background: #73BCE6;
     border:1px solid #5f809c;
-    border-radius: 5px 5px 0px 0px;
+    border-radius: 5px 5px 0 0;
 }
 .user_edit_header table td,
 .user_edit_header table tr {
@@ -1126,10 +1139,16 @@ select#radiusSelect  {
 
 .jobs_userprofile a:hover{
 }
+.jobs_userprofile input[type="radio"] {
+    position: initial !important;
+}
 
 /* User Profile*/
 table.user_detailstable{
     line-height: 25px;
+}
+table.user_detailstable input[type="radio"] {
+    position: initial !important;
 }
 table.user_detailstable td{
     border:1px solid #9cbed4;
@@ -1522,8 +1541,8 @@ label.job_lables {
     width: 100%;
 }
 
-#table_box_balance_info_box tr
-#table_box_balance_info_box td
+#table_box_balance_info_box tr,
+#table_box_balance_info_box td,
 #table_box_balance_info_box div {
 	padding: 9px;
 }

@@ -128,7 +128,13 @@ class JTheFactoryUpgrade
              */
 
         }
-
+	    if ($oldversion <= '2.0.2' )
+	    {
+		    if(file_exists(JPATH_ADMINISTRATOR . '/components/com_jobsfactory/htmlelements/currency.php'))
+		    {
+			    unlink(JPATH_ADMINISTRATOR.'/components/com_jobsfactory/htmlelements/currency.php');
+		    }
+	    }
     }
 
 }
