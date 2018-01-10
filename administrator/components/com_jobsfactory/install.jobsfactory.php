@@ -36,8 +36,8 @@ class com_jobsfactoryInstallerScript
     }
 	public function preflight($route,$adapter)
     {
-        require_once($adapter->getParent()->getPath('source') . DS. 'administrator' . DS . 'components'.DS.'com_jobsfactory'.DS.'thefactory'.DS.'installer'.DS.'installer.php');
-        require_once($adapter->getParent()->getPath('source') . DS . 'components' . DS . 'com_jobsfactory' . DS . 'installer' . DS . 'jobsfactory_installer.php');
+        require_once($adapter->getParent()->getPath('source') . '/administrator/components/com_jobsfactory/thefactory/installer/installer.php');
+        require_once($adapter->getParent()->getPath('source') . '/components/com_jobsfactory/installer/jobsfactory_installer.php');
         $this->installer=new TheFactoryJobsfactoryInstaller('com_jobsfactory',$adapter);
         
         if (!$this->installer->versionprevious){ //new install
@@ -62,8 +62,7 @@ class com_jobsfactoryInstallerScript
         $this->installer->AddCBPlugin('Jobs Factory - My TaskPad','Jobs Taskpad','jobs_my_taskpad','myjobsTaskPad');
         $this->installer->AddCBPlugin('Jobs Factory - My Watchlist','My Watchlist','jobs_my_watchlist','getmyjobswatchlistTab');
 
-       //$this->installer->AddMessageFromFile('install.notes.txt');
-        
+
         $this->installer->AddMessage("Thank you for purchasing <strong>Jobs Factory</strong>");
         $this->installer->AddMessage("Please set up your <strong>Jobs Factory</strong> in the <a href='".JURI::root()."/administrator/index.php?option=com_jobsfactory&task=settingsmanager'>admin panel</a></p>");
         $this->installer->AddMessage("Visit us at <a target='_blank' href='http://www.thePHPfactory.com'>thePHPfactory.com</a> to learn  about new versions and/or to give us feedback<br>");
@@ -79,66 +78,28 @@ class com_jobsfactoryInstallerScript
         }
         else {
             $this->installer->install();
-            JFolder::move(JPATH_SITE.DS.'components'.DS.'com_jobsfactory'.DS.'templates-dist',
-                JPATH_SITE.DS.'components'.DS.'com_jobsfactory'.DS.'templates');
+            JFolder::move(JPATH_SITE.'/components/com_jobsfactory/templates-dist',
+                JPATH_SITE.'/components/com_jobsfactory/templates');
             JFile::copy(
-                JPATH_SITE.DS.'components'.DS.'com_jobsfactory'.DS.'options-dist.php',
-                JPATH_SITE.DS.'components'.DS.'com_jobsfactory'.DS.'options.php'
+                JPATH_SITE.'/components/com_jobsfactory/options-dist.php',
+                JPATH_SITE.'/components/com_jobsfactory/options.php'
             );
             
         }
 
-        if(!JFolder::exists(JPATH_SITE.DS.'media'.DS.'com_jobsfactory'.DS.'files'))
-            JFolder::create(JPATH_SITE.DS.'media'.DS.'com_jobsfactory'.DS.'files');
-        if(!JFolder::exists(JPATH_SITE.DS.'media'.DS.'com_jobsfactory'.DS.'images'))
-            JFolder::create(JPATH_SITE.DS.'media'.DS.'com_jobsfactory'.DS.'images');
-        if(!JFolder::exists(JPATH_ROOT.DS.'cache'.DS.'com_jobsfactory'.DS.'templates'))
-            JFolder::create(JPATH_ROOT.DS.'cache'.DS.'com_jobsfactory'.DS.'templates');
+	    $this->installer->AddMessageFromFile('install.notes.txt');
 
+        if(!JFolder::exists(JPATH_SITE.'/media/com_jobsfactory/files'))
+            JFolder::create(JPATH_SITE.'/media/com_jobsfactory/files');
+        if(!JFolder::exists(JPATH_SITE.'/media/com_jobsfactory/images'))
+            JFolder::create(JPATH_SITE.'/media/com_jobsfactory/images');
+        if(!JFolder::exists(JPATH_ROOT.'/cache/com_jobsfactory/templates'))
+            JFolder::create(JPATH_ROOT.'/cache/com_jobsfactory/templates');
 
-		$messageGroups="<h3><span style='color: green;'>Please set up your <strong>Jobs Factory groups (4 steps): </strong></span></h3> ";
-
-		$messageGroups.="<h4> 1. From Joomla Administrator Menu 'Users' choose Groups to define Companies and Candidates groups.  <br />";
-
-		$messageGroups.="Group Parent must be 'Registered'. <br />";
-
-		$messageGroups.="Group names can be Companies and Candidates or set your own names. <br /><br />";
-
-		$messageGroups.="2. Define 2 new Viewing Access Levels for new created groups: <br />";
-
-		$messageGroups.="First access level <br />";
-
-		$messageGroups.="Level Title - Companies <br />";
-
-		$messageGroups.="AND check 'Companies' in the list 'User Groups Having Viewing Access'.<br />";
-
-		$messageGroups.="Second access level <br />";
-
-		$messageGroups.="Level Title - Candidates <br />";
-
-		$messageGroups.="AND check 'Candidates' in the list 'User Groups Having Viewing Access'.<br /><br />";
-
-		$messageGroups.="3. From Joomla Administrator menu 'Menus'->Jobs MainMenu <br /><br />";
-
-		$messageGroups.="Set access level group to 'Companies' for menu items: 'Add New Job', 'Candidates List', 'My Jobs Openings' <br />";
-
-		$messageGroups.="For 'Companies List' menu item set access Public or Registered, as you consider. <br />";
-
-		$messageGroups.="Set access level group to 'Candidates' for 'Applied List' menu item. <br /><br />";
-
-		$messageGroups.="4. From Jobs Factory <a href='".JURI::root()."administrator/index.php?option=com_jobsfactory&task=config.display'>Settings->General Settings->ACL tab</a> set 'User Groups' for groups: <br />";
-
-		$messageGroups.="Candidates - choose 'Candidates' from the drop down list <br />";
-
-		$messageGroups.="and Companies - choose 'Companies' from the drop down list <br />";
-
-		$messageGroups.="and Save.   </h4>";
-
-        $message=is_array($this->installer->extension_message)?implode("\r\n",$this->installer->extension_message):$this->installer->extension_message;
-		$message .= $messageGroups;
 
 		$error=is_array($this->installer->errors)?implode("<br/>",$this->installer->errors):$this->installer->errors;
         $warning=is_array($this->installer->warnings)?implode("<br/>",$this->installer->warnings):$this->installer->warnings;
+		$message = is_array($this->installer->message) ? implode("\r\n", $this->installer->message) : $this->installer->message;
 
         if ($error)  JFactory::getApplication()->enqueueMessage($error, 'error');
         if ($warning) JFactory::getApplication()->enqueueMessage($warning, 'warning');
@@ -148,5 +109,6 @@ class com_jobsfactoryInstallerScript
 
         $session = JFactory::getSession();
         $session->set('com_jobsfactory_install_msg',$message);
+
     }
 }

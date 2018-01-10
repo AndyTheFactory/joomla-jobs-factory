@@ -1,0 +1,19 @@
+<h3><span style='color: green;'>Please set up your <strong>Jobs Factory groups (4 steps): </strong></span></h3>
+<h4> 1. From Joomla Administrator Menu 'Users' choose Groups to define Companies and Candidates groups.  <br />
+Group Parent must be 'Registered'. <br />
+Group names can be Companies and Candidates or set your own names. <br /><br />
+2. Define 2 new Viewing Access Levels for new created groups: <br />
+First access level <br />
+Level Title - Companies <br />
+AND check 'Companies' in the list 'User Groups Having Viewing Access'.<br />
+Second access level <br />
+Level Title - Candidates <br />
+AND check 'Candidates' in the list 'User Groups Having Viewing Access'.<br /><br />
+3. From Joomla Administrator menu 'Menus'->Jobs MainMenu <br /><br />
+Set access level group to 'Companies' for menu items: 'Add New Job', 'Candidates List', 'My Jobs Openings' <br />
+For 'Companies List' menu item set access Public or Registered, as you consider. <br />
+Set access level group to 'Candidates' for 'Applied List' menu item. <br /><br />
+4. From Jobs Factory <a href='index.php?option=com_jobsfactory&task=config.display'>Settings->General Settings->ACL tab</a> set 'User Groups' for groups: <br />
+Candidates - choose 'Candidates' from the drop down list <br />
+and Companies - choose 'Companies' from the drop down list <br />
+and Save.   </h4>
