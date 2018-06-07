@@ -7,7 +7,7 @@
 	<license>http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL</license>
 	<authorEmail>contact@thephpfactory.com</authorEmail>
 	<authorUrl>http://www.thePHPfactory.com</authorUrl>
-	<version>1.1</version>
+	<version>2.1</version>
 	<description>Tab Plugin for displaying User Applications from Jobs Factory</description>
 	<files>
 		<filename plugin="jobs_googlemap.plugin">jobs_googlemap.plugin.php</filename>

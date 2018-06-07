@@ -38,7 +38,7 @@ class jobsCbTabHandler extends cbTabHandler
         require_once(JPATH_ADMINISTRATOR . '/components/com_jobsfactory/thefactory/application/application.class.php');
         $myApp=JTheFactoryApplication::getInstance();
 
-        parent::__construct();
+       return parent::__construct();
     }
 
     /**

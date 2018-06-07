@@ -16,3 +16,6 @@
 2017-11-18T22:02:21+00:00	INFO 127.0.0.1	controller	Holding edit ID com_modules.edit.module.239 Array (     [0] => 239 ) 
 2017-11-18T22:02:22+00:00	INFO 127.0.0.1	controller	Checking edit ID com_modules.edit.module.239: 1 Array (     [0] => 239 ) 
 2017-11-18T22:02:52+00:00	INFO 127.0.0.1	controller	Releasing edit ID com_modules.edit.module.239 Array ( ) 
+2018-06-07T13:13:52+00:00	INFO ::1	controller	Holding edit ID com_plugins.edit.plugin.439 Array (     [0] => 439 ) 
+2018-06-07T13:13:53+00:00	INFO ::1	controller	Checking edit ID com_plugins.edit.plugin.439: 1 Array (     [0] => 439 ) 
+2018-06-07T13:14:18+00:00	INFO ::1	controller	Releasing edit ID com_plugins.edit.plugin.439 Array ( ) 

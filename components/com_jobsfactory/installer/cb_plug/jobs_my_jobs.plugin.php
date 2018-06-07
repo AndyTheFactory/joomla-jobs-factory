@@ -14,10 +14,12 @@ com_jobsfactory - Jobs Factory 1.2.2
 
 defined('_JEXEC') or die('Restricted access');
 
-class getmyjobsTab extends cbTabHandler {
+JLoader::register('jobsCbTabHandler', JPATH_SITE . '/components/com_jobsfactory/helpers/cb/plgtabhandler.php');
 
-	function getmyjobsTab() {
-		$this->cbTabHandler();
+class getmyjobsTab extends jobsCbTabHandler {
+
+	function __construct() {
+		parent::__construct();
 	}
 
 	function getDisplayTab($tab,$user,$ui){
