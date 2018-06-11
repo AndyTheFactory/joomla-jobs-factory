@@ -8,7 +8,7 @@
 	<copyright>thePHPfactory</copyright>
 	<license>GNU General Public License version 2 or later; see	LICENSE.txt</license>
 	<version>2.0.3</version>
-	<build>195</build>
+	<build>196</build>
 	<description>Jobs Factory</description>
 	<install>
 		<sql>
