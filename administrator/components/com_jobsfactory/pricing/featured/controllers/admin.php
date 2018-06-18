@@ -58,11 +58,11 @@ class JjobsfactoryAdminFeaturedController extends JControllerLegacy
         $r  = $model->getItemPrices();
 
         $view=$this->getView('Config','html','JobsPricingViewFeatured');
-        $view->assign('currency',$r->default_currency);
-        $view->assign('default_price',$r->default_price);
-        $view->assign('price_powerseller',$r->price_powerseller);
-        $view->assign('price_verified',$r->price_verified);
-        $view->assign('itemname',$this->itemname);
+        $view->currency = $r->default_currency;
+        $view->default_price = $r->default_price;
+        $view->price_powerseller = $r->price_powerseller;
+        $view->price_verified = $r->price_verified;
+        $view->itemname = $this->itemname;
 
         $view->display();
     }

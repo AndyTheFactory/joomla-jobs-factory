@@ -42,7 +42,7 @@ class JJobsfactoryAdminControllerImportexport extends JControllerLegacy
         $fields = $db->loadObjectList();
         if (count($fields) > 0) {
             $view = $this->getView('importexport', 'html');
-            $view->assign('fields', $fields);
+            $view->fields = $fields;
             $view->display('exporttoxls');
 
         }
@@ -151,14 +151,14 @@ class JJobsfactoryAdminControllerImportexport extends JControllerLegacy
     function ShowAdmImportForm()
     {
         $view = $this->getView('import', 'html');
-        $view->assign('errors', '');
+        $view->errors = '';
         $view->display();
     }
 
     function ShowAdmImportFormLoc()
     {
         $view = $this->getView('import', 'html');
-        $view->assign('errors', '');
+        $view->errors = '';
         $view->display('locations');
     }
 
@@ -171,7 +171,7 @@ class JJobsfactoryAdminControllerImportexport extends JControllerLegacy
         else
         {
             $view = $this->getView('import', 'html');
-            $view->assign('errors', $err);
+            $view->errors = $err;
             $view->display();
         }
 
@@ -185,7 +185,7 @@ class JJobsfactoryAdminControllerImportexport extends JControllerLegacy
         else
         {
             $view = $this->getView('import', 'html');
-            $view->assign('errors', $err);
+            $view->errors = $err;
             $view->display('locations');
         }
 

@@ -86,7 +86,7 @@ jimport('joomla.application.component.helper');
             $context = 'com_jobsfactory.city.cities.';
             $where = array();
 
-            $limit = $app->getUserStateFromRequest($context."limit", 'limit', $app->getCfg('list_limit'), 'int');
+            $limit = $app->getUserStateFromRequest($context."limit", 'limit', $app->get('list_limit'), 'int');
             $limitstart = $app->getUserStateFromRequest($context . 'limitstart', 'limitstart', 0, 'int');
 
             // In case limit has been changed, adjust limitstart accordingly

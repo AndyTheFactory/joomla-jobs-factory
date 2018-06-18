@@ -23,7 +23,7 @@ class jobsViewjobs extends JViewLegacy
 		// Get the page/component configuration
 
 		$doc     = JFactory::getDocument();
-		$siteEmail = $app->getCfg('mailfrom');
+		$siteEmail = $app->get('mailfrom');
 
 		$doc->link = JRoute::_("index.php?option=com_jobsfactory&view=jobs&format=feed");
 		$model	= JModelLegacy::getInstance('Jobs','jobsModel');

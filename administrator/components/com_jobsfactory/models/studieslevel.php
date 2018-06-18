@@ -35,7 +35,7 @@ class JobsAdminModelStudieslevel extends JModelLegacy
     function getLimitFromRequest()
     {
 		$app	= JFactory::getApplication();
-		$this->limit		= $app->getUserStateFromRequest('global.list.limit', 'limit', $app->getCfg('list_limit'), 'int');
+		$this->limit		= $app->getUserStateFromRequest('global.list.limit', 'limit', $app->get('list_limit'), 'int');
 		$this->limitstart	= $app->getUserStateFromRequest($this->context.'limitstart', 'limitstart', 0, 'int');
 
 		// In case limit has been changed, adjust limitstart accordingly

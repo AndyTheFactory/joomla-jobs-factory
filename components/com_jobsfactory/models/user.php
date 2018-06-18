@@ -581,7 +581,7 @@ class jobsModelUser extends jobsModelGeneric
         $imgTrans = new JTheFactoryImages();
 
         $my = JFactory::getUser();
-        $delete_pictures = JArrayHelper::getValue($_POST, 'delete_pictures', null);
+        $delete_pictures = \Joomla\Utilities\ArrayHelper::getValue($_POST, 'delete_pictures', null);
 
         if (!count($delete_pictures))
             $delete_pictures = array();
@@ -818,7 +818,7 @@ class jobsModelUser extends jobsModelGeneric
     $cid      = $app->get('cid', array(), 'array');
     $member   = $this->getTable('GroupMember');
 
-    JArrayHelper::toInteger($cid);
+    \Joomla\Utilities\ArrayHelper::toInteger($cid);
     $this->group_id = $group_id;
 
     foreach ($cid as $member_id)

@@ -62,9 +62,9 @@ class JJobsfactoryAdminControllerExperiencelevel extends JControllerLegacy
         $lists['published'] =	JHtml::_('select.genericlist',  $opts, 'published', 'class="inputbox" alt="published"',  'value', 'text',$experiencelevel->published);
 
         $view = $this->getView('experiencelevel', 'html');
-        $view->assignRef('row',$experiencelevel);
-        $view->assignRef('experiencelevels',$experiencelevels);
-        $view->assignRef('lists', $lists);
+        $view->row = $experiencelevel;
+        $view->experiencelevels = $experiencelevels;
+        $view->lists = $lists;
 
         $view->display('form');
     }
@@ -107,8 +107,8 @@ class JJobsfactoryAdminControllerExperiencelevel extends JControllerLegacy
         $lists['published'] =	JHtml::_('select.genericlist',  $opts, 'published', 'class="inputbox" alt="published"',  'value', 'text',1);
 
         $view = $this->getView('experiencelevel', 'html');
-        $view->assignRef('row',$experienceleveltable);
-        $view->assignRef('lists', $lists);
+        $view->row = $experienceleveltable;
+        $view->lists = $lists;
 
         $view->display('form');
     }
@@ -169,9 +169,9 @@ class JJobsfactoryAdminControllerExperiencelevel extends JControllerLegacy
 		$pagination = $model->getPagination();
         
         $view = $this->getView('experiencelevel', 'html');
-        $view->assign('filter_html',$filters);
-        $view->assignRef('rows',$rows);
-        $view->assignRef('pagination',$pagination);
+        $view->filter_html = $filters;
+        $view->rows = $rows;
+        $view->pagination = $pagination;
         $view->display();
     }
 

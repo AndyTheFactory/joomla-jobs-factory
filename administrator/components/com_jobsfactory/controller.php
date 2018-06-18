@@ -66,9 +66,9 @@ class JJobsfactoryAdminController extends JControllerLegacy
 
         $filter_order = $app->getUserStateFromRequest($context . 'filter_order', 'filter_order', '', 'cmd');
         $filter_order_Dir = $app->getUserStateFromRequest($context . 'filter_order_Dir', 'filter_order_Dir', '', 'word');
-        $search = JString::strtolower($search);
+        $search = \Joomla\String\StringHelper::strtolower($search);
 
-        $items_per_page = isset($cfg->nr_items_per_page) ? $cfg->nr_items_per_page : $app->getCfg('list_limit');
+        $items_per_page = isset($cfg->nr_items_per_page) ? $cfg->nr_items_per_page : $app->get('list_limit');
         $limit = $app->getUserStateFromRequest('global.list.limit', 'limit', $items_per_page, 'int');
         $limitstart = $app->getUserStateFromRequest($context . 'limitstart', 'limitstart', 0, 'int');
 
@@ -412,7 +412,7 @@ class JJobsfactoryAdminController extends JControllerLegacy
         }
 
         $view = $this->getView('job', 'html');
-        JArrayHelper::toInteger($cid, array(0));
+        \Joomla\Utilities\ArrayHelper::toInteger($cid, array(0));
 
         $row = JTable::getInstance('jobs', 'Table');
         $row->load($cid[0]);
@@ -804,7 +804,7 @@ class JJobsfactoryAdminController extends JControllerLegacy
         $nr_r_users = $db->loadResult();
 
         $filter_order_Dir = $app->getUserStateFromRequest('dashboard.filter_order_Dir', 'filter_order_Dir', 'asc', 'word');
-        $limit = $app->getUserStateFromRequest('global.list.limit', 'limit', $app->getCfg('list_limit'), 'int');
+        $limit = $app->getUserStateFromRequest('global.list.limit', 'limit', $app->get('list_limit'), 'int');
         $limitstart = $app->getUserStateFromRequest('global.limitstart', 'limitstart', 0, 'int');
         // In case limit has been changed, adjust limitstart accordingly
         $limitstart = ($limit != 0 ? (floor($limitstart / $limit) * $limit) : 0);
@@ -877,8 +877,8 @@ class JJobsfactoryAdminController extends JControllerLegacy
         $filter_order = $app->getUserStateFromRequest($context . 'filter_order', 'filter_order', '', 'cmd');
         $filter_order_Dir = $app->getUserStateFromRequest($context . 'filter_order_Dir', 'filter_order_Dir', '', 'word');
         $search = $app->getUserStateFromRequest($context . 'search', 'search', '', 'string');
-        $search = JString::strtolower($search);
-        $limit = $app->getUserStateFromRequest('global.list.limit', 'limit', $app->getCfg('list_limit'), 'int');
+        $search = \Joomla\String\StringHelper::strtolower($search);
+        $limit = $app->getUserStateFromRequest('global.list.limit', 'limit', $app->get('list_limit'), 'int');
         $limitstart = $app->getUserStateFromRequest($context . 'limitstart', 'limitstart', 0, 'int');
         // In case limit has been changed, adjust limitstart accordingly
         $limitstart = ($limit != 0 ? (floor($limitstart / $limit) * $limit) : 0);
@@ -1040,8 +1040,8 @@ class JJobsfactoryAdminController extends JControllerLegacy
         $filter_progress    = $app->getUserStateFromRequest($context . 'filter_progress', 'filter_progress', '', 'string');
         $filter_solved  = $app->getUserStateFromRequest($context . 'filter_solved', 'filter_solved', '0', 'string');
         $search         = $app->getUserStateFromRequest($context . 'search', 'search', '', 'string');
-        $search         = JString::strtolower($search);
-        $limit          = $app->getUserStateFromRequest('global.list.limit', 'limit', $app->getCfg('list_limit'), 'int');
+        $search         = \Joomla\String\StringHelper::strtolower($search);
+        $limit          = $app->getUserStateFromRequest('global.list.limit', 'limit', $app->get('list_limit'), 'int');
         $limitstart     = $app->getUserStateFromRequest($context . 'limitstart', 'limitstart', 0, 'int');
         // In case limit has been changed, adjust limitstart accordingly
         $limitstart     = ($limit != 0 ? (floor($limitstart / $limit) * $limit) : 0);
@@ -1377,7 +1377,7 @@ class JJobsfactoryAdminController extends JControllerLegacy
         $filter_order = $app->getUserStateFromRequest($context . 'filter_order', 'filter_order', 'modified', 'cmd');
         $filter_order_Dir = $app->getUserStateFromRequest($context . 'filter_order_Dir', 'filter_order_Dir', 'ASC', 'word');
 
-        $limit = $app->getUserStateFromRequest($context . 'limit', 'limit', $app->getCfg('list_limit'), 'int');
+        $limit = $app->getUserStateFromRequest($context . 'limit', 'limit', $app->get('list_limit'), 'int');
         $limitstart = $app->getUserStateFromRequest($context . 'limitstart', 'limitstart', 0, 'int');
 
         // In case limit has been changed, adjust limitstart accordingly

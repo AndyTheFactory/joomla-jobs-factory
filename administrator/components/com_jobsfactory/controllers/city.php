@@ -48,7 +48,7 @@ com_jobsfactory - Jobs Factory 1.6.5
                 $filter_approved = $app->getUserStateFromRequest($context . 'filter_approved', 'filter_approved', '', 'string');
                 $search = $app->getUserStateFromRequest($context . 'search', 'search', '', 'string');
             }
-            $search = JString::strtolower($search);
+            $search = \Joomla\String\StringHelper::strtolower($search);
 
             $cityModel = JModelLegacy::getInstance('City', 'JobsAdminModel');
             $cities = $cityModel->getCityTree(0,true,$reset,$filter_location,$filter_approved,$search);
@@ -137,8 +137,8 @@ com_jobsfactory - Jobs Factory 1.6.5
             $locations = JHtml::_('factorylocation.select', 'location', '', $citytable->location, false); //$city->country
 
             $view = $this->getView('city', 'html');
-            $view->assignRef('row', $citytable);
-            $view->assignRef('locations', $locations);
+            $view->row = $citytable;
+            $view->locations = $locations;
             $view->assignRef('countries', $countries);
             $view->display('form');
         }
@@ -169,9 +169,9 @@ com_jobsfactory - Jobs Factory 1.6.5
             $countries = JHtml::_('country.selectlist', 'country', "id='country' onchange='jobsRefreshLocations(this);'", '', false); //$location->country id="country"
 
             $view = $this->getView('city', 'html');
-            $view->assignRef('row', $citytable);
-            $view->assignRef('locations', $locations);
-            $view->assignRef('countries', $countries);
+            $view->row = $citytable;
+            $view->locations = $locations;
+            $view->countries = $countries;
             $view->display('form');
         }
 
@@ -227,10 +227,10 @@ com_jobsfactory - Jobs Factory 1.6.5
 
 
             $view = $this->getView('city', 'html');
-            $view->assignRef('cid_list', $cid_list);
-            $view->assignRef('cities', $changed_cities);
-            $view->assignRef('location', $html_tree);
-            $view->assignRef('countries', $countries);
+            $view->cid_list = $cid_list;
+            $view->cities = $changed_cities;
+            $view->location = $html_tree;
+            $view->countries = $countries;
 
             $view->display('movecity');
         }

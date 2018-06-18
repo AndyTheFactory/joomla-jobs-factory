@@ -70,7 +70,7 @@ class JobsHelperTools
         }
         $needles['option'] = 'com_jobsfactory';
 
-        $menus = JApplication::getMenu('site', array());
+        $menus = \Joomla\CMS\Application\CMSApplication::getMenu('site', array());
         $items = $menus->getItems('query', $needles);
 
         if (!count($items))

@@ -55,9 +55,9 @@ class JJobsfactoryAdminControllerJobtype extends JControllerLegacy
         $lists['published']=	JHtml::_('select.genericlist',  $opts, 'published', 'class="inputbox" alt="published"',  'value', 'text',$jobtype->published);
 
         $view = $this->getView('jobtype', 'html');
-        $view->assignRef('row',$jobtype);
-        $view->assignRef('jobtypes',$jobtypes);
-        $view->assignRef('lists', $lists);
+        $view->row = $jobtype;
+        $view->jobtypes = $jobtypes;
+        $view->lists = $lists;
 
         $view->display('form');
     }
@@ -102,8 +102,8 @@ class JJobsfactoryAdminControllerJobtype extends JControllerLegacy
         $lists['published'] =	JHtml::_('select.genericlist',  $opts, 'published', 'class="inputbox" alt="published"',  'value', 'text',1);
 
         $view = $this->getView('jobtype', 'html');
-        $view->assignRef('row',$jobtypetable);
-        $view->assign('lists', $lists);
+        $view->row = $jobtypetable;
+        $view->lists = $lists;
 
         $view->display('form');
     }
@@ -164,12 +164,12 @@ class JJobsfactoryAdminControllerJobtype extends JControllerLegacy
 		$pagination = $model->getPagination();
 
         $view = $this->getView('jobtype', 'html');
-        $view->assignRef('filter_html',$filters);
-        $view->assignRef('rows',$rows);
-        $view->assignRef('pagination',$pagination);
+        $view->filter_html = $filters;
+        $view->rows = $rows;
+        $view->pagination = $pagination;
 
         $sideBar = JHtmlSidebar::render();
-        $view->assignRef('sidebar', $sideBar);
+        $view->sidebar = $sideBar;
 
         $view->display();
     }

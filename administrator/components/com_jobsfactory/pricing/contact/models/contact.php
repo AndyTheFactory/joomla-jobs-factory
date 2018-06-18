@@ -90,12 +90,12 @@ class JobsfactoryPricingModelContact extends JModelLegacy
     function saveItemPrices($d)
     {
         $params = new JRegistry();
-        $params->set('price_powerseller',JArrayHelper::getValue($d,'price_powerseller'));
-        $params->set('price_verified',JArrayHelper::getValue($d,'price_verified'));
-        $params->set('category_pricing_enabled',JArrayHelper::getValue($d,'category_pricing_enabled'));
+        $params->set('price_powerseller',\Joomla\Utilities\ArrayHelper::getValue($d,'price_powerseller'));
+        $params->set('price_verified',\Joomla\Utilities\ArrayHelper::getValue($d,'price_verified'));
+        $params->set('category_pricing_enabled',\Joomla\Utilities\ArrayHelper::getValue($d,'category_pricing_enabled'));
         $p=$params->toString('INI');
-        $price=JArrayHelper::getValue($d,'default_price');
-        $currency=JArrayHelper::getValue($d,'currency');
+        $price=\Joomla\Utilities\ArrayHelper::getValue($d,'default_price');
+        $currency=\Joomla\Utilities\ArrayHelper::getValue($d,'currency');
 
         $db = JFactory::getDbo();
         $db->setQuery("update `#__".APP_PREFIX."_pricing`

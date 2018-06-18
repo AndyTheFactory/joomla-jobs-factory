@@ -117,9 +117,9 @@ class JjobsfactoryAdminComissionController extends JControllerLegacy
 
 
         $view = $this->getView('Balance');
-        $view->assign('filterbox', $filterbox);
-        $view->assign('userbalances', $rows);
-        $view->assign('pagination', $balancemodel->get('pagination'));
+        $view->filterbox = $filterbox;
+        $view->userbalances = $rows;
+        $view->pagination = $balancemodel->get('pagination');
         $view->display();
 
     }
@@ -130,8 +130,8 @@ class JjobsfactoryAdminComissionController extends JControllerLegacy
         $payments = $model->getPaymentsList();
 
         $view = $this->getView('Payments');
-        $view->assign('payments', $payments);
-        $view->assign('pagination', $model->get('pagination'));
+        $view->payments = $payments;
+        $view->pagination = $model->get('pagination');
         $view->display();
 
     }
@@ -144,8 +144,8 @@ class JjobsfactoryAdminComissionController extends JControllerLegacy
         $rows = $balancemodel->getBalancesList();
 
         $view = $this->getView('Notices');
-        $view->assign('userbalances', $rows);
-        $view->assign('pagination', $balancemodel->get('pagination'));
+        $view->userbalances = $rows;
+        $view->pagination = $balancemodel->get('pagination');
         $view->display();
 
     }
@@ -171,8 +171,8 @@ class JjobsfactoryAdminComissionController extends JControllerLegacy
         $jobs = $model->getJobComissions();
 
         $view = $this->getView('Jobs');
-        $view->assign('jobs', $jobs);
-        $view->assign('pagination', $model->get('pagination'));
+        $view->jobs = $jobs;
+        $view->pagination = $model->get('pagination');
         $view->display();
     }
 

@@ -82,17 +82,17 @@ class JobsfactoryPricingModelComission extends JModelLegacy
         $db = JFactory::getDbo();
 
         $params=new JRegistry();
-        $params->set('price_powerseller',JArrayHelper::getValue($d,'price_powerseller'));
-        $params->set('price_verified',JArrayHelper::getValue($d,'price_verified'));
-        $params->set('category_pricing_enabled',JArrayHelper::getValue($d,'category_pricing_enabled'));
-        $email_text=JArrayHelper::getValue($d,'email_text');
+        $params->set('price_powerseller',\Joomla\Utilities\ArrayHelper::getValue($d, 'price_powerseller'));
+        $params->set('price_verified',\Joomla\Utilities\ArrayHelper::getValue($d, 'price_verified'));
+        $params->set('category_pricing_enabled',\Joomla\Utilities\ArrayHelper::getValue($d, 'category_pricing_enabled'));
+        $email_text=\Joomla\Utilities\ArrayHelper::getValue($d, 'email_text');
         $email_text=base64_encode($email_text);
         $params->set('email_text',$email_text);
         
         $p=$params->toString('INI');
 
-        $price=JArrayHelper::getValue($d,'default_price'); 
-        $currency=JArrayHelper::getValue($d,'currency');
+        $price=\Joomla\Utilities\ArrayHelper::getValue($d, 'default_price');
+        $currency=\Joomla\Utilities\ArrayHelper::getValue($d, 'currency');
 
         $db->setQuery("update `#__".APP_PREFIX."_pricing`
             set `price`='$price',`currency`='$currency',
@@ -103,7 +103,7 @@ class JobsfactoryPricingModelComission extends JModelLegacy
         $db->setQuery("delete from `#__".APP_PREFIX."_pricing_categories` where `itemname`='".$this->name."'");
         $db->execute();
 
-        $category_pricing=JArrayHelper::getValue($d,'category_pricing',array(),'array');
+        $category_pricing=\Joomla\Utilities\ArrayHelper::getValue($d, 'category_pricing', array(), 'array');
         foreach($category_pricing as $k=>$v)
         if (!empty($v)||($v==='0'))
         {
@@ -131,7 +131,7 @@ class JobsfactoryPricingModelComission extends JModelLegacy
         $db = JFactory::getDbo();
         $app = JFactory::getApplication();
 
-        $limit=$app->getUserStateFromRequest($this->context."limit" , 'limit',$app->getCfg('list_limit') );
+        $limit=$app->getUserStateFromRequest($this->context."limit" , 'limit',$app->get('list_limit') );
         $limitstart=$app->getUserStateFromRequest($this->context."limitstart" , 'limitstart',0);
 
         jimport('joomla.html.pagination');
@@ -155,7 +155,7 @@ class JobsfactoryPricingModelComission extends JModelLegacy
         $db = JFactory::getDbo();
         $app = JFactory::getApplication();
 
-        $limit=$app->getUserStateFromRequest($this->context."limit" , 'limit',$app->getCfg('list_limit') );
+        $limit=$app->getUserStateFromRequest($this->context."limit" , 'limit',$app->get('list_limit') );
         $limitstart=$app->getUserStateFromRequest($this->context."limitstart" , 'limitstart',0);
 
         jimport('joomla.html.pagination');

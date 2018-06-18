@@ -65,17 +65,17 @@ class JobsHelperLocation
         {
             $errors = array();
             if (!file_exists($imagename)) {
-                $errors[] = JText::_("COM_JOBS_IMAGE_MISSING_FROM_ARCHIVE") . ": " . JFile::getName($imagename);
+                $errors[] = JText::_("COM_JOBS_IMAGE_MISSING_FROM_ARCHIVE") . ": " . basename($imagename);
                 return $errors;
             }
             $ext = JFile::getExt($imagename);
             if (!TableLocations::isAllowedImage($ext)) {
-                $errors[] = JText::_("COM_JOBS_USUPPORTED_IMAGE_EXTENSION") . ": " . JFile::getName($imagename);
+                $errors[] = JText::_("COM_JOBS_USUPPORTED_IMAGE_EXTENSION") . ": " . basename($imagename);
                 return $errors;
             }
             $cfg = JTheFactoryHelper::getConfig();
             if (filesize($imagename) > $cfg->max_picture_size * 1024) {
-                $errors[] = JText::_("COM_JOBS_IMAGE_IS_TOO_LARGE") . ": " . JFile::getName($imagename);
+                $errors[] = JText::_("COM_JOBS_IMAGE_IS_TOO_LARGE") . ": " . basename($imagename);
                 return $errors;
             }
             $imgTrans = new JTheFactoryImages();
@@ -85,7 +85,7 @@ class JobsHelperLocation
                 $imgTrans->resize_image($new_imagename, $cfg->thumb_width, $cfg->thumb_height, 'resize');
                 $imgTrans->resize_image($new_imagename, $cfg->medium_width, $cfg->medium_height, 'middle');
             } else {
-                $errors[] = JText::_("COM_JOBS_CAN_NOT_MOVE") . ": " . JFile::getName($imagename);
+                $errors[] = JText::_("COM_JOBS_CAN_NOT_MOVE") . ": " . basename($imagename);
             }
             return $errors;
         }
@@ -137,7 +137,7 @@ class JobsHelperLocation
                 $tmp_imgpath = JPath::clean($config->get('tmp_path') . DS . md5(microtime() . rand(0, 100)));
                 JFolder::create($tmp_imgpath);
                 jimport('joomla.filesystem.archive');
-                $zip = JArchive::getAdapter('zip');
+                $zip = Joomla\Archive\Archive::getAdapter('zip');
 
                 if (($res = $zip->extract($_FILES['arch']['tmp_name'], $tmp_imgpath)) !== TRUE) {
                     $errors[] = JText::_("COM_JOBS_ERROR_EXTRACTING_ZIP") . ": " . $res;

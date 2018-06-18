@@ -22,9 +22,9 @@ function jobsFactoryBuildRoute(&$query)
 {
 
 	$segments = array();
-    $task=JArrayHelper::getValue($query,'task','');
+    $task=\Joomla\Utilities\ArrayHelper::getValue($query,'task','');
 
-    $controller=JArrayHelper::getValue($query,'controller','');
+    $controller=\Joomla\Utilities\ArrayHelper::getValue($query,'controller','');
     if (!$controller && strpos($task,'.')!==FALSE) //task=controller.task?
     {
         $task		= explode('.',$task);
@@ -219,7 +219,7 @@ class jobsRouteCreate
     	switch ($task){
             case "form":
                 $segments[] = "form";
-                $catid      = JArrayHelper::getValue($query, 'category', NULL);
+                $catid      = \Joomla\Utilities\ArrayHelper::getValue($query, 'category', NULL);
 
                 if ($catid) {
                     $catname    = JFilterOutput::stringURLSafe(self::getCategoryName($catid));
@@ -261,7 +261,7 @@ class jobsRouteCreate
                 break;
     		case "listjobs":
                 $segments[]='listjobs';
-                $catid=JArrayHelper::getValue($query,'cat',null);
+                $catid=\Joomla\Utilities\ArrayHelper::getValue($query,'cat',null);
 
     			if($catid){
                 	//$database = JFactory::getDBO();
@@ -274,7 +274,7 @@ class jobsRouteCreate
     				unset($query['cat']);
     			}
 
-                $userid = JArrayHelper::getValue($query, 'userid', 0);
+                $userid = \Joomla\Utilities\ArrayHelper::getValue($query, 'userid', 0);
                 if ($userid) {
                     $segments[] = 'user';
                     $segments[] = $userid;
@@ -283,7 +283,7 @@ class jobsRouteCreate
                     unset($query['userid']);
                 }
 
-                $filter_archive = JArrayHelper::getValue($query, 'filter_archive', null);
+                $filter_archive = \Joomla\Utilities\ArrayHelper::getValue($query, 'filter_archive', null);
                 if ($filter_archive) {
                     $segments[] = 'filter_archive';
 
@@ -307,7 +307,7 @@ class jobsRouteCreate
             case "myjobs":
                 $segments[]='myjobs';
 
-                $filter_myjobs = JArrayHelper::getValue($query, 'filter_myjobs', null);
+                $filter_myjobs = \Joomla\Utilities\ArrayHelper::getValue($query, 'filter_myjobs', null);
 
                 if ($filter_myjobs) {
                     $segments[] = 'filter_myjobs';
@@ -321,7 +321,7 @@ class jobsRouteCreate
 
     		case "categories":
                 $segments[]='categories';
-                $catid=JArrayHelper::getValue($query,'cat',null);
+                $catid=\Joomla\Utilities\ArrayHelper::getValue($query,'cat',null);
     			if($catid){
                 	//$database = JFactory::getDBO();
     				//$database->setQuery("select catname from #__jobsfactory_categories where id='{$catid}'");
@@ -331,7 +331,7 @@ class jobsRouteCreate
                     $segments[]=$catname;
     				unset($query['cat']);
     			}
-                $filter_letter = JArrayHelper::getValue($query, 'filter_letter', null);
+                $filter_letter = \Joomla\Utilities\ArrayHelper::getValue($query, 'filter_letter', null);
                 if ($filter_letter) {
                     $segments[] = 'filter_letter';
                     $segments[] = $filter_letter;
@@ -343,14 +343,14 @@ class jobsRouteCreate
     			break;
             case "tags":
                 $segments[]='tags';
-                $tag=JArrayHelper::getValue($query,'tag',null);
+                $tag=\Joomla\Utilities\ArrayHelper::getValue($query,'tag',null);
                 $segments[]=$tag;
     			unset($query["task"]);
     			unset($query["tag"]);
                 break;
             case 'show_search':
                 $segments[] = 'show_search';
-                $reload     = JArrayHelper::getValue($query, 'reload', NULL);
+                $reload     = \Joomla\Utilities\ArrayHelper::getValue($query, 'reload', NULL);
                 if ($reload) {
                     $segments[] = 'reload';
                     $segments[] = 1;
@@ -372,7 +372,7 @@ class jobsRouteCreate
     		case "UserProfile":
     			
     			$segments[]="userprofile";
-    			$userid=JArrayHelper::getValue($query,'id',0);;
+    			$userid=\Joomla\Utilities\ArrayHelper::getValue($query,'id',0);;
    				$segments[]=$userid;
                 $user=JFactory::getUser($userid);
    				$segments[]=$user->username;
@@ -424,8 +424,8 @@ class jobsRouteCreate
 
             case "googlemaps":
 
-                $searh      = JArrayHelper::getValue($query, 'search', '');
-                $searhUsers = JArrayHelper::getValue($query, 'searchusers', '');
+                $searh      = \Joomla\Utilities\ArrayHelper::getValue($query, 'search', '');
+                $searhUsers = \Joomla\Utilities\ArrayHelper::getValue($query, 'searchusers', '');
 
                 if ($searh) {
                     $segments[] = "searchonmap";

@@ -46,7 +46,7 @@ class Pay_Paytrail extends TheFactoryPaymentGateway
 	{
 
 		$app = JFactory::getApplication();
-		if ($app->isAdmin()) {
+		if ($app->isClient('administrator')) {
 			$app->enqueueMessage('The PayTrail Gateway only accepts EUR, and the Minimum payment amount accepted by the service is 0.65€.', 'warning');
 		}
 		parent::__construct();

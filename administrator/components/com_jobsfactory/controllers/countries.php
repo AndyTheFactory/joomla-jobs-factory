@@ -30,7 +30,7 @@ class JJobsfactoryAdminControllerCountries extends JControllerLegacy
 		$app	= JFactory::getApplication();
 
 		$context			= 'com_jobsfactory.countrylist';
-		$limit		= $app->getUserStateFromRequest('global.list.limit', 'limit', $app->getCfg('list_limit'), 'int');
+		$limit		= $app->getUserStateFromRequest('global.list.limit', 'limit', $app->get('list_limit'), 'int');
 		$limitstart	= $app->getUserStateFromRequest($context.'limitstart', 'limitstart', 0, 'int');
 
 		$activefilter	= $app->getUserStateFromRequest($context.'activefilter', 'activefilter', 2, 'int');
@@ -85,7 +85,7 @@ class JJobsfactoryAdminControllerCountries extends JControllerLegacy
             JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"),'warning');
         }
 
-		if( count($cid>0) ){
+		if( count($cid)>0 ){
 			$cids = implode(",",$cid);
     		$db	  = JFactory::getDbo();
 			$db->setQuery("UPDATE #__jobsfactory_country SET active = 1- active WHERE id IN ($cids)");

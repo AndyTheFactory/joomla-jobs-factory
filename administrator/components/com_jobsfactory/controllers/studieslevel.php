@@ -56,9 +56,9 @@ class JJobsfactoryAdminControllerStudieslevel extends JControllerLegacy
         $lists['published']=	JHtml::_('select.genericlist',  $opts, 'published', 'class="inputbox" alt="published"',  'value', 'text',$studieslevel->published);
 
         $view = $this->getView('studieslevel', 'html');
-        $view->assign('row',$studieslevel);
-        $view->assign('studieslevels',$studieslevels);
-        $view->assign('lists', $lists);
+        $view->row = $studieslevel;
+        $view->studieslevels = $studieslevels;
+        $view->lists = $lists;
 
         $view->display('form');
     }
@@ -105,8 +105,8 @@ class JJobsfactoryAdminControllerStudieslevel extends JControllerLegacy
         $lists['published']=	JHtml::_('select.genericlist',  $opts, 'published', 'class="inputbox" alt="published"',  'value', 'text',1);
 
         $view = $this->getView('studieslevel', 'html');
-        $view->assign('row',$studiesleveltable);
-        $view->assign('lists', $lists);
+        $view->row = $studiesleveltable;
+        $view->lists = $lists;
 
         $view->display('form');
     }
@@ -167,9 +167,9 @@ class JJobsfactoryAdminControllerStudieslevel extends JControllerLegacy
 		$pagination = $model->getPagination();
         
         $view=$this->getView('studieslevel', 'html');
-        $view->assign('filter_html',$filters);
-        $view->assignRef('rows',$rows);
-        $view->assignRef('pagination',$pagination);
+        $view->filter_html = $filters;
+        $view->rows = $rows;
+        $view->pagination = $pagination;
         $view->display();
     }
 

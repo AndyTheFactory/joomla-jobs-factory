@@ -81,7 +81,7 @@
 		{
 			static $instances;
 			if ($front === NULL) {
-				$front = JFactory::getApplication()->isAdmin() ? 0 : 1;
+				$front = JFactory::getApplication()->isClient('administrator') ? 0 : 1;
 			}
 			if (!isset($instances[$name])) $instances[$name] = new JTheFactoryApplication($configfile, $front);
 
@@ -125,7 +125,7 @@
 				jimport('joomla.registry.registry');
 				jimport('joomla.filesystem.file');
 
-				$handler = JRegistryFormat::getInstance('INI');
+				$handler = \Joomla\Registry\Factory::getFormat('INI');
 				$data    = $handler->stringToObject(file_get_contents($configfile), TRUE);
 
 				$ini = Joomla\Utilities\ArrayHelper::fromObject($data);

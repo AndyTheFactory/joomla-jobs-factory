@@ -23,7 +23,7 @@ class JobsFactoryAdminCandidatureToolbar
             default:
         		JToolBarHelper::apply('pricing.save');
         		JToolBarHelper::cancel('pricing.listing');
-                JSubMenuHelper::addEntry(
+                JHtmlSidebar::addEntry(
               			JText::_('COM_JOBS_PAYMENT_ITEMS'),
               			'index.php?option='.APP_EXTENSION.'&task=pricing.listing',
               			false

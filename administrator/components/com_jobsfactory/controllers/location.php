@@ -46,24 +46,24 @@ com_jobsfactory - Jobs Factory 1.6.5
                 $filter_approved = $app->getUserStateFromRequest($context . 'filter_approved', 'filter_approved', '', 'string');
                 $search = $app->getUserStateFromRequest($context . 'search', 'search', '', 'string');
             }
-            $search = JString::strtolower($search);
+            $search = \Joomla\String\StringHelper::strtolower($search);
 
             $locationModel = JModelLegacy::getInstance('Location', 'JobsAdminModel');
             $locations = $locationModel->getLocationTree(0,true,0,$reset,$filter_country,$filter_approved,$search);
             $pagination = $locationModel->get('pagination');
 
             $view = $this->getView('location', 'html');
-            $view->assignRef('locations', $locations);
-            $view->assignRef('pagination', $pagination);
+            $view->locations = $locations;
+            $view->pagination = $pagination;
 
             $sideBar = JHtmlSidebar::render();
-            $view->assignRef('sidebar', $sideBar);
-            $view->assign('order_Dir', $filter_order_Dir);
-            $view->assign('order', $filter_order);
-            $view->assign('filter_country', $filter_country);
-            $view->assign('filter_approved', $filter_approved);
-            $view->assign('search', $search);
-            $view->assign('cfg', $cfg);
+            $view->sidebar = $sideBar;
+            $view->order_Dir = $filter_order_Dir;
+            $view->order = $filter_order;
+            $view->filter_country = $filter_country;
+            $view->filter_approved = $filter_approved;
+            $view->search = $search;
+            $view->cfg = $cfg;
 
             $view->display();
         }
@@ -132,8 +132,8 @@ com_jobsfactory - Jobs Factory 1.6.5
             $countries = JHtml::_('country.selectlist', 'country', '', $locationtable->country, false); //$location->country
 
             $view = $this->getView('location', 'html');
-            $view->assignRef('row', $locationtable);
-            $view->assignRef('countries', $countries);
+            $view->row = $locationtable;
+            $view->countries = $countries;
             $view->display('form');
         }
 
@@ -170,8 +170,8 @@ com_jobsfactory - Jobs Factory 1.6.5
             $countries = JHtml::_('country.selectlist', 'country', '', '', false); //$location->country id="country"
 
             $view = $this->getView('location', 'html');
-            $view->assignRef('row', $locationtable);
-            $view->assignRef('countries', $countries);
+            $view->row = $locationtable;
+            $view->countries = $countries;
             $view->display('form');
         }
 
@@ -224,9 +224,9 @@ com_jobsfactory - Jobs Factory 1.6.5
             $html_tree = JHtml::_('country.selectlist', 'country', '', '', false);
 
             $view = $this->getView('location', 'html');
-            $view->assignRef('cid_list', $cid_list);
-            $view->assignRef('locations', $changed_locations);
-            $view->assignRef('country', $html_tree);
+            $view->cid_list = $cid_list;
+            $view->locations = $changed_locations;
+            $view->country = $html_tree;
             $view->display('movelocation');
         }
 

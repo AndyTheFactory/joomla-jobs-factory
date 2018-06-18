@@ -183,7 +183,7 @@ class JJobsfactoryAdminControllerMaps extends JControllerLegacy
         $cfg = JTheFactoryHelper::getConfig();
 
         $view=$this->getView('maps','html');
-		$view->assign("cfg", $cfg);
+		$view->cfg = $cfg;
 		$view->googleMapX = $cfg->googlemap_defx;
         $view->googleMapY = $cfg->googlemap_defy;
         
