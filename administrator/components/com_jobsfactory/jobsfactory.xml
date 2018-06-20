@@ -7,8 +7,8 @@
 	<authorUrl>http://www.thePHPfactory.com</authorUrl>
 	<copyright>thePHPfactory</copyright>
 	<license>GNU General Public License version 2 or later; see	LICENSE.txt</license>
-	<version>2.0.3</version>
-	<build>196</build>
+	<version>2.0.4</version>
+	<build>197</build>
 	<description>Jobs Factory</description>
 	<install>
 		<sql>
