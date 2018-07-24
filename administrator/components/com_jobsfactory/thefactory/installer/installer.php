@@ -197,7 +197,7 @@
 				jimport('joomla.registry.registry');
 				jimport('joomla.filesystem.file');
 
-				$handler = \Joomla\Registry\Factory::getFormat('INT');
+				$handler = \Joomla\Registry\Factory::getFormat('INI');
 				$data    = $handler->stringToObject(file_get_contents($configfile));
 
 				$ini = JArrayHelper::fromObject($data);
@@ -224,9 +224,8 @@
 			} else {
 				jimport('joomla.registry.registry');
 				jimport('joomla.filesystem.file');
-
-				$handler = JRegistryFormat::getInstance('INI');
-				$handler = \Joomla\Registry\Factory::getFormat('INT');
+				
+				$handler = \Joomla\Registry\Factory::getFormat('INI');
 				$data    = $handler->stringToObject(file_get_contents($configfile));
 
 				$ini = JArrayHelper::fromObject($data);
