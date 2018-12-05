@@ -27,7 +27,7 @@ class com_jobsfactoryInstallerScript
             $this->installer = new TheFactoryJobsfactoryInstaller('com_jobsfactory', $adapter);
         }
 
-        $this->installer->AddMessage("<h1>Your upgrade from Jobs Factory v. " . $this->installer->getPreviousVersion() . " to v. " . $this->installer->getCurrentVersion() . " has finished</h1>");
+        $this->installer->AddMessage("<h1>Your upgrade from Jobs Factory v. " . $this->installer->versionprevious . " to v. " . $this->installer->version . " has finished</h1>");
         $this->installer->AddMessage($this->installer->askTemplateOverwrite());
     }
 	public function uninstall($adapter)
