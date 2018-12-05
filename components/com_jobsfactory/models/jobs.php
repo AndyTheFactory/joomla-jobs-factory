@@ -152,7 +152,7 @@ class jobsModelJobs extends jobsModelGeneric
                 break;
 
             case 'companyjobs':
-                $query->where("`j`.`userid` ='" . $company_id . "'");
+                $query->where("`j`.`userid` =" . $db->q($company_id));
                 $query->where(array("`cat`.`status`=1", "`cat`.`status` IS NULL"), "OR");
                 if ($this->getState('filters.filter_archive')) {
                     if ($this->getState('filters.filter_archive') == 'draft')
@@ -175,7 +175,7 @@ class jobsModelJobs extends jobsModelGeneric
                     switch ($this->getState('filters.filter_myjobs'))
                     {
                         default:
-                            $query->where("`j`.`userid` ='" . $user->id . "'");
+                            $query->where("`j`.`userid` ='" . (int)$user->id . "'");
                             if ($cfg->admin_approval) {
                                 $query->where("`j`.`published` = 1");
                                 $query->where(array("`j`.`close_offer` = 0", "`j`.`approved` = 1"), "AND");
@@ -184,17 +184,17 @@ class jobsModelJobs extends jobsModelGeneric
                             break;
 
                         case 'unpublished':
-                            $query->where("`j`.`userid` ='" . $user->id . "'");
+                            $query->where("`j`.`userid` ='" . (int)$user->id . "'");
                             $query->where(array("`j`.`close_offer` = 0", "`j`.`published` = 0"), "AND");
                             break;
                         case 'unapproved':
                             if ($cfg->admin_approval) {
-                                $query->where("`j`.`userid` ='" . $user->id . "'");
+                                $query->where("`j`.`userid` ='" . (int)$user->id . "'");
                                 $query->where(array("`j`.`close_offer` = 0", "`j`.`approved` = 0"), "AND");
                             }
                             break;
                         case 'archive':
-                            $query->where("`j`.`userid` ='" . $user->id . "'");
+                            $query->where("`j`.`userid` ='" . (int)$user->id . "'");
                             $query->where("`j`.`close_offer` = 1");
                             break;
                     }
@@ -207,24 +207,24 @@ class jobsModelJobs extends jobsModelGeneric
                     {
                         default:
                             $query->where(array("`cat`.`status`=1", "`cat`.`status` IS NULL"), "OR");
-                            $query->where("`fav_table`.userid ='" . $user->id . "'");
+                            $query->where("`fav_table`.userid ='" . (int)$user->id . "'");
                             $query->where("`j`.`start_date` <= '" . $datenow->toSql(false) . "'");
                             break;
                         case 'categories':
                             $query->where(array("`cat`.`status`=1", "`cat`.`status` IS NULL"), "OR");
-                            $query->where("`watch_cats`.userid ='" . $user->id . "'");
+                            $query->where("`watch_cats`.userid ='" . (int)$user->id . "'");
                             $query->where("`j`.`start_date` <= '" . $datenow->toSql(false) . "'");
                             break;
                         case 'cities':
-                            $query->where("`watch_city`.userid ='" . $user->id . "'");
+                            $query->where("`watch_city`.userid ='" . (int)$user->id . "'");
                             $query->where("`j`.`start_date` <= '" . $datenow->toSql(false) . "'");
                             break;
                         case 'locations':
-                            $query->where("`watch_loc`.userid ='" . $user->id . "'");
+                            $query->where("`watch_loc`.userid ='" . (int)$user->id . "'");
                             $query->where("`j`.`start_date` <= '" . $datenow->toSql(false) . "'");
                             break;
                         case 'companies':
-                            $query->where("`watch_comp`.userid ='" . $user->id . "'");
+                            $query->where("`watch_comp`.userid ='" . (int)$user->id . "'");
                             $query->where("`j`.`start_date` <= '" . $datenow->toSql(false) . "'");
                             break;
                     }
@@ -233,7 +233,7 @@ class jobsModelJobs extends jobsModelGeneric
                 break;
             case 'myapplications':
                 if ($user->id) {
-                    $query->where("`candidates`.`userid` = '" . $user->id . "'");
+                    $query->where("`candidates`.`userid` = '" . (int)$user->id . "'");
                 }
                 break;
         }
@@ -383,8 +383,9 @@ class jobsModelJobs extends jobsModelGeneric
         // Required ordering filter
         $filter_order = $this->getState('filters.filter_order');
 
-        if ($filter_order) {
+        if ($filter_order && isset($this->order_fields[$filter_order])) {
             $filter_order_Dir = $this->getState('filters.filter_order_Dir');
+            $filter_order_Dir = 'asc' === strtolower($filter_order_Dir) ? $filter_order_Dir : 'desc';
             $query->order($db->escape($this->order_fields[$filter_order] . ' ' . $filter_order_Dir));
         }
 

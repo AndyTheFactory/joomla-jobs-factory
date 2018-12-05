@@ -1,1 +1,1 @@
-alter table `#__jobsfactory_currency` add COLUMN  `symbol` varchar(20) DEFAULT NULL,  add COLUMN `picture` varchar(250) DEFAULT NULL,  add COLUMN `displayformat` varchar(250) DEFAULT NULL;;
+alter table `#__jobsfactory_currency` add COLUMN  `symbol` varchar(20) DEFAULT NULL,  add COLUMN `picture` varchar(250) DEFAULT NULL,  add COLUMN `displayformat` varchar(250) DEFAULT NULL;
