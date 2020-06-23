@@ -1,17 +1,4 @@
 <?php
-/**-----------------------------------------------------------------------------
- * com_swapfactory - Swap Factory 3.6.0
- * -----------------------------------------------------------------------------
- *
- * @author    thePHPfactory
- * @copyright Copyright (C) 2011 SKEPSIS Consult SRL. All Rights Reserved.
- * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
- *            Websites: http://www.thePHPfactory.com
- *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
- * @build     : 25/02/2015
- * @package   : Swap Factory
- * @subpackage: FormElements
- **----------------------------------------------------------------------------*/
 
 
 jimport('joomla.form.formfield');

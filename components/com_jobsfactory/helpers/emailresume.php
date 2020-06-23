@@ -1,14 +1,4 @@
 <?php
-/**------------------------------------------------------------------------
- * com_jobsfactory - Jobs Factory 1.6.5
- * ------------------------------------------------------------------------
- * @author ThePHPfactory
- * @copyright Copyright (C) 2016 SKEPSIS Consult SRL. All Rights Reserved.
- * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
- * Websites: http://www.thephpfactory.com
- * Technical Support: Forum - http://www.thephpfactory.com/forum/
- * Since : 1/14/16 emailresume.php
- * -------------------------------------------------------------------------*/
 
 class JobsHelperEmailResume
 {

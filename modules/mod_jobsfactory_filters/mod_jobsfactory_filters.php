@@ -1,14 +1,5 @@
 <?php
-/**------------------------------------------------------------------------
- * mod_jobsfactory_filters - Jobs Factory 1.5.0
- * ------------------------------------------------------------------------
- * @author ThePHPFactory
- * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
- * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
- * Websites: http://www.thePHPfactory.com
- * Technical Support: Forum - http://www.thePHPfactory.com/forum/
- * @package: Jobs
- * -------------------------------------------------------------------------*/
+
 
 
 

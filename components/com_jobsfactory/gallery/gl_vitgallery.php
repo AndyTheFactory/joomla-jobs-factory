@@ -1,17 +1,4 @@
 <?php
-/**-----------------------------------------------------------------------------
- * com_auctionfactory - Auction Factory 4.4.6
- * -----------------------------------------------------------------------------
- *
- * @author    thePHPfactory
- * @copyright Copyright (C) 2011 SKEPSIS Consult SRL. All Rights Reserved.
- * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
- *            Websites: http://www.thePHPfactory.com
- *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
- * @build     : 01/11/2013
- * @package   : Auction Factory
- * @subpackage: Gallery
- **----------------------------------------------------------------------------*/
 
 
 require_once(dirname(__FILE__) . "/gallery.php");
