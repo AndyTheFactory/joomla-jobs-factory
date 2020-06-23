@@ -26,8 +26,15 @@ class com_jobsfactoryInstallerScript
 
     public function preflight($route, $adapter)
     {
-        require_once($adapter->getParent()->getPath('source') . '/administrator/components/com_jobsfactory/thefactory/installer/installer.php');
-        require_once($adapter->getParent()->getPath('source') . '/components/com_jobsfactory/installer/jobsfactory_installer.php');
+        if (file_exists($adapter->getParent()->getPath('source') . '/administrator/components/com_jobsfactory/thefactory/installer/installer.php')) {
+            require_once($adapter->getParent()->getPath('source') . '/administrator/components/com_jobsfactory/thefactory/installer/installer.php');
+            require_once($adapter->getParent()->getPath('source') . '/components/com_jobsfactory/installer/jobsfactory_installer.php');
+        }
+        else {
+            require_once($adapter->getParent()->getPath('source') . '/thefactory/installer/installer.php');
+            require_once($adapter->getParent()->getPath('source') . '/../../../components/com_jobsfactory/installer/jobsfactory_installer.php');
+        }
+
         $this->installer = new TheFactoryJobsfactoryInstaller('com_jobsfactory', $adapter);
 
         if (!$this->installer->versionprevious) { //new install
