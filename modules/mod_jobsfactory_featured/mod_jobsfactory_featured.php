@@ -1,14 +1,14 @@
 <?php
 /**------------------------------------------------------------------------
-mod_jobsfactory_featured - Jobs Factory 1.5.0
-------------------------------------------------------------------------
+ * mod_jobsfactory_featured - Jobs Factory 1.5.0
+ * ------------------------------------------------------------------------
  * @author TheFactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
  * Websites: http://www.thePHPfactory.com
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
@@ -22,7 +22,7 @@ $lang->load('mod_jobsfactory');
 
 if (!$force_itemid) {
     require_once(JPATH_ROOT . DS . "components" . DS . "com_jobsfactory" . DS . "helpers" . DS . "tools.php");
-    $force_itemid =JobsHelperTools::getMenuItemByTaskName(array("task" => "listjobs"));
+    $force_itemid = JobsHelperTools::getMenuItemByTaskName(["task" => "listjobs"]);
 }
 
 $database = JFactory::getDBO();

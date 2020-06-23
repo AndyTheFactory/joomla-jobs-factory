@@ -1,7 +1,7 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
@@ -9,24 +9,27 @@ com_jobsfactory - Jobs Factory 1.6.5
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
  * @subpackage: Comission
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
 class JjobsfactoryAdminComissionController extends JControllerLegacy
 {
     var $name = 'AdminComission';
+
     var $_name = 'AdminComission';
+
     var $itemname = 'comission';
+
     var $itempath = null;
 
     function __construct()
     {
         JHtml::_('behavior.framework');
         $this->itempath = JPATH_COMPONENT_ADMINISTRATOR . DS . 'pricing' . DS . $this->itemname;
-        $config = array(
-            'view_path' => $this->itempath . DS . "views"
-        );
+        $config = [
+            'view_path' => $this->itempath . DS . "views",
+        ];
         JLoader::register(APP_PREFIX . 'AdminComissionToolbar', $this->itempath . DS . 'toolbars' . DS . 'toolbar.php');
         JLoader::register(APP_PREFIX . 'AdminComissionHelper', $this->itempath . DS . 'helpers' . DS . 'helper.php');
         jimport('joomla.application.component.model');
@@ -35,19 +38,12 @@ class JjobsfactoryAdminComissionController extends JControllerLegacy
         $lang = JFactory::getLanguage();
         $lang->load(APP_PREFIX . '.' . $this->itemname);
         parent::__construct($config);
-
-    }
-
-    function getView($name = '', $type = 'html', $prefix = 'JobsPricingViewComission', $config = array())
-    {
-        $MyApp = JTheFactoryApplication::getInstance();
-        $config['template_path'] = $this->itempath . DS . 'views' . DS . strtolower($name) . DS . "tmpl";
-        return parent::getView($name, $type, $prefix, $config);
     }
 
     function execute($task)
     {
         JobsFactoryAdminComissionToolbar::display($task);
+
         return parent::execute($task);
     }
 
@@ -84,9 +80,17 @@ class JjobsfactoryAdminComissionController extends JControllerLegacy
         $view->display();
     }
 
+    function getView($name = '', $type = 'html', $prefix = 'JobsPricingViewComission', $config = [])
+    {
+        $MyApp = JTheFactoryApplication::getInstance();
+        $config['template_path'] = $this->itempath . DS . 'views' . DS . strtolower($name) . DS . "tmpl";
+
+        return parent::getView($name, $type, $prefix, $config);
+    }
+
     function save()
     {
-        $d=JTheFactoryHelper::getRequestArray('post');
+        $d = JTheFactoryHelper::getRequestArray('post');
         $model = JModelLegacy::getInstance('Comission', APP_PREFIX . 'PricingModel');
         $model->saveItemPrices($d);
 
@@ -104,24 +108,21 @@ class JjobsfactoryAdminComissionController extends JControllerLegacy
         if ($filter == 'negative')
             $balancemodel->set('filters', 'p.balance<0');
         $rows = $balancemodel->getBalancesList();
-        foreach ($rows as $row)
-        {
+        foreach ($rows as $row) {
             $row->lastpayment = $model->getLastPaymentDate($row->userid);
         }
         $filterbox = JHTML::_('select.genericlist',
-            array(
+            [
                 JHTML::_('select.option', '', JText::_("COM_JOBS__FILTER")),
                 JHTML::_('select.option', 'negative', JText::_("COM_JOBS_JUST_NEGATIVE_BALANCES")),
-            )
+            ]
             , 'filter', "onchange='this.form.submit()'", 'value', 'text', $filter);
-
 
         $view = $this->getView('Balance');
         $view->filterbox = $filterbox;
         $view->userbalances = $rows;
         $view->pagination = $balancemodel->get('pagination');
         $view->display();
-
     }
 
     function payments()
@@ -133,7 +134,6 @@ class JjobsfactoryAdminComissionController extends JControllerLegacy
         $view->payments = $payments;
         $view->pagination = $model->get('pagination');
         $view->display();
-
     }
 
     function notices()
@@ -147,7 +147,6 @@ class JjobsfactoryAdminComissionController extends JControllerLegacy
         $view->userbalances = $rows;
         $view->pagination = $balancemodel->get('pagination');
         $view->display();
-
     }
 
     function sendnotice()
@@ -156,13 +155,11 @@ class JjobsfactoryAdminComissionController extends JControllerLegacy
         $model = JModelLegacy::getInstance('Comission', APP_PREFIX . 'PricingModel');
         $users = $model->getNegativeBalanceUsers($userid);
 
-        foreach ($users as $user)
-        {
+        foreach ($users as $user) {
             $model->sendNotificationMail($user);
         }
 
         $this->setRedirect('index.php?option=' . APP_EXTENSION . '&task=pricing.notices&item=comission', count($users) . " " . JText::_('COM_JOBS_NOTIFICATIONS_SENT'));
-
     }
 
     function jobs()
@@ -176,9 +173,9 @@ class JjobsfactoryAdminComissionController extends JControllerLegacy
         $view->display();
     }
 
-    function listing() {
+    function listing()
+    {
         $this->setRedirect('index.php?option=' . APP_EXTENSION . '&task=pricing.listing', JText::_('FACTORY_PRICING_SETTINGS_CANCELED'));
     }
-
 
 }

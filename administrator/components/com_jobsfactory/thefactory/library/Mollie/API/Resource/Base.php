@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright (c) 2013, Mollie B.V.
  * All rights reserved.
@@ -31,300 +32,286 @@
  */
 abstract class Mollie_API_Resource_Base
 {
-	const REST_CREATE = Mollie_API_Client::HTTP_POST;
-	const REST_UPDATE = Mollie_API_Client::HTTP_POST;
-	const REST_READ   = Mollie_API_Client::HTTP_GET;
-	const REST_LIST   = Mollie_API_Client::HTTP_GET;
-	const REST_DELETE = Mollie_API_Client::HTTP_DELETE;
+    const REST_CREATE = Mollie_API_Client::HTTP_POST;
+    const REST_UPDATE = Mollie_API_Client::HTTP_POST;
+    const REST_READ = Mollie_API_Client::HTTP_GET;
+    const REST_LIST = Mollie_API_Client::HTTP_GET;
+    const REST_DELETE = Mollie_API_Client::HTTP_DELETE;
 
-	/**
-	 * Default number of objects to retrieve when listing all objects.
-	 */
-	const DEFAULT_LIMIT = 50;
+    /**
+     * Default number of objects to retrieve when listing all objects.
+     */
+    const DEFAULT_LIMIT = 50;
 
-	/**
-	 * @var Mollie_API_Client
-	 */
-	protected $api;
+    /**
+     * @var Mollie_API_Client
+     */
+    protected $api;
 
-	/**
-	 * @var string
-	 */
-	protected $resource_path;
+    /**
+     * @var string
+     */
+    protected $resource_path;
 
-	/**
-	 * @var string|null
-	 */
-	protected $parent_id;
+    /**
+     * @var string|null
+     */
+    protected $parent_id;
 
-	/**
-	 * @param Mollie_API_Client $api
-	 */
-	public function __construct(Mollie_API_Client $api)
-	{
-		$this->api = $api;
+    /**
+     * @param Mollie_API_Client $api
+     */
+    public function __construct(Mollie_API_Client $api)
+    {
+        $this->api = $api;
 
-		if (empty($this->resource_path))
-		{
-			$class_parts         = explode("_", get_class($this));
-			$this->resource_path = strtolower(end($class_parts));
-		}
-	}
+        if (empty($this->resource_path)) {
+            $class_parts = explode("_", get_class($this));
+            $this->resource_path = strtolower(end($class_parts));
+        }
+    }
 
-	/**
-	 * @param array $filters
-	 * @return string
-	 * @throws Mollie_API_Exception
-	 */
-	private function buildQueryString (array $filters)
-	{
-		if (empty($filters))
-		{
-			return "";
-		}
+    /**
+     * Create a resource with the remote API.
+     *
+     * @param array $data An array containing details on the resource. Fields supported depend on the resource created.
+     * @param array $filters
+     * @return object
+     * @throws Mollie_API_Exception
+     */
+    public function create(array $data = [], array $filters = [])
+    {
+        $encoded = json_encode($data);
 
-		// Force & because of some PHP 5.3 defaults.
-		return "?" . http_build_query($filters, "", "&");
-	}
+        if (version_compare(phpversion(), "5.3.0", ">=")) {
+            if (json_last_error() != JSON_ERROR_NONE) {
+                throw new Mollie_API_Exception("Error encoding parameters into JSON: '" . json_last_error() . "'.");
+            }
+        }
+        else {
+            if ($encoded === FALSE) {
+                throw new Mollie_API_Exception("Error encoding parameters into JSON.");
+            }
+        }
 
-	/**
-	 * @param string $rest_resource
-	 * @param        $body
-	 * @param array $filters
-	 * @return object
-	 * @throws Mollie_API_Exception
-	 */
-	private function rest_create($rest_resource, $body, array $filters)
-	{
-		$result = $this->performApiCall(
-			self::REST_CREATE,
-			$rest_resource . $this->buildQueryString($filters),
-			$body
-		);
+        return $this->rest_create($this->getResourcePath(), $encoded, $filters);
+    }
 
-		return $this->copy($result, $this->getResourceObject());
-	}
+    /**
+     * @param string $rest_resource
+     * @param        $body
+     * @param array $filters
+     * @return object
+     * @throws Mollie_API_Exception
+     */
+    private function rest_create($rest_resource, $body, array $filters)
+    {
+        $result = $this->performApiCall(
+            self::REST_CREATE,
+            $rest_resource . $this->buildQueryString($filters),
+            $body
+        );
 
-	/**
-	 * Retrieves a single object from the REST API.
-	 *
-	 * @param string $rest_resource Resource name.
-	 * @param string $id            Id of the object to retrieve.
-	 * @param array  $filters
-	 * @return object
-	 * @throws Mollie_API_Exception
-	 */
-	private function rest_read ($rest_resource, $id, array $filters)
-	{
-		if (empty($id))
-		{
-			throw new Mollie_API_Exception("Invalid resource id.");
-		}
+        return $this->copy($result, $this->getResourceObject());
+    }
 
-		$id     = urlencode($id);
-		$result = $this->performApiCall(
-			self::REST_READ,
-			"{$rest_resource}/{$id}" . $this->buildQueryString($filters)
-		);
+    /**
+     * Perform an API call, and interpret the results and convert them to correct objects.
+     *
+     * @param      $http_method
+     * @param      $api_method
+     * @param null $http_body
+     *
+     * @return object
+     * @throws Mollie_API_Exception
+     */
+    protected function performApiCall($http_method, $api_method, $http_body = NULL)
+    {
+        $body = $this->api->performHttpCall($http_method, $api_method, $http_body);
 
-		return $this->copy($result, $this->getResourceObject());
-	}
+        if (!($object = @json_decode($body))) {
+            throw new Mollie_API_Exception("Unable to decode Mollie response: '{$body}'.");
+        }
 
-	/**
-	 * Get a collection of objects from the REST API.
-	 *
-	 * @param $rest_resource
-	 * @param int $offset
-	 * @param int $limit
-	 * @param array $filters
-	 *
-	 * @return Mollie_API_Object_List
-	 */
-	private function rest_list($rest_resource, $offset = 0, $limit = self::DEFAULT_LIMIT, array $filters)
-	{
-		$filters = array_merge(array("offset" => $offset, "count" => $limit), $filters);
+        if (!empty($object->error)) {
+            $exception = new Mollie_API_Exception("Error executing API call ({$object->error->type}): {$object->error->message}.");
 
-		$api_path = $rest_resource . $this->buildQueryString($filters);
+            if (!empty($object->error->field)) {
+                $exception->setField($object->error->field);
+            }
 
-		$result = $this->performApiCall(self::REST_LIST, $api_path);
+            throw $exception;
+        }
 
-		/** @var Mollie_API_Object_List $collection */
-		$collection = $this->copy($result, new Mollie_API_Object_List);
+        return $object;
+    }
 
-		foreach ($result->data as $data_result)
-		{
-			$collection[] = $this->copy($data_result, $this->getResourceObject());
-		}
+    /**
+     * @param array $filters
+     * @return string
+     * @throws Mollie_API_Exception
+     */
+    private function buildQueryString(array $filters)
+    {
+        if (empty($filters)) {
+            return "";
+        }
 
-		return $collection;
-	}
+        // Force & because of some PHP 5.3 defaults.
+        return "?" . http_build_query($filters, "", "&");
+    }
 
-	/**
-	 * Copy the results received from the API into the PHP objects that we use.
-	 *
-	 * @param object $api_result
-	 * @param object $object
-	 *
-	 * @return object
-	 */
-	protected function copy($api_result, $object)
-	{
-		foreach ($api_result as $property => $value)
-		{
-			$object->$property = $value;
-		}
+    /**
+     * Copy the results received from the API into the PHP objects that we use.
+     *
+     * @param object $api_result
+     * @param object $object
+     *
+     * @return object
+     */
+    protected function copy($api_result, $object)
+    {
+        foreach ($api_result as $property => $value) {
+            $object->$property = $value;
+        }
 
-		return $object;
-	}
+        return $object;
+    }
 
-	/**
-	 * Get the object that is used by this API. Every API uses one type of object.
-	 *
-	 * @return object
-	 */
-	abstract protected function getResourceObject();
+    /**
+     * Get the object that is used by this API. Every API uses one type of object.
+     *
+     * @return object
+     */
+    abstract protected function getResourceObject();
 
-	/**
-	 * Create a resource with the remote API.
-	 *
-	 * @param array $data An array containing details on the resource. Fields supported depend on the resource created.
-	 * @param array $filters
-	 * @return object
-	 * @throws Mollie_API_Exception
-	 */
-	public function create(array $data = array(), array $filters = array())
-	{
-		$encoded = json_encode($data);
+    /**
+     * @return string
+     * @throws Mollie_API_Exception
+     */
+    public function getResourcePath()
+    {
+        if (strpos($this->resource_path, "_") !== FALSE) {
+            list($parent_resource, $child_resource) = explode("_", $this->resource_path, 2);
 
-		if (version_compare(phpversion(), "5.3.0", ">="))
-		{
-			if (json_last_error() != JSON_ERROR_NONE)
-			{
-				throw new Mollie_API_Exception("Error encoding parameters into JSON: '" . json_last_error() . "'.");
-			}
-		}
-		else
-		{
-			if ($encoded === FALSE)
-			{
-				throw new Mollie_API_Exception("Error encoding parameters into JSON.");
-			}
-		}
+            if (!strlen($this->parent_id)) {
+                throw new Mollie_API_Exception("Subresource '{$this->resource_path}' used without parent '$parent_resource' ID.");
+            }
 
-		return $this->rest_create($this->getResourcePath(), $encoded, $filters);
-	}
+            return "$parent_resource/{$this->parent_id}/$child_resource";
+        }
 
-	/**
-	 * Retrieve information on a single resource from Mollie.
-	 *
-	 * Will throw a Mollie_API_Exception if the resource cannot be found.
-	 *
-	 * @param string $resource_id
-	 * @param array  $filters
-	 * @return object
-	 * @throws Mollie_API_Exception
-	 */
-	public function get ($resource_id, array $filters = array())
-	{
-		return $this->rest_read($this->getResourcePath(), $resource_id, $filters);
-	}
+        return $this->resource_path;
+    }
 
-	/**
-	 * Retrieve all objects of a certain resource.
-	 *
-	 * @param int $offset
-	 * @param int $limit
-	 * @param array $filters
-	 *
-	 * @return Mollie_API_Object_List
-	 */
-	public function all ($offset = 0, $limit = 0, array $filters = array())
-	{
-		return $this->rest_list($this->getResourcePath(), $offset, $limit, $filters);
-	}
+    /**
+     * @param string $resource_path
+     */
+    public function setResourcePath($resource_path)
+    {
+        $this->resource_path = strtolower($resource_path);
+    }
 
-	/**
-	 * Perform an API call, and interpret the results and convert them to correct objects.
-	 *
-	 * @param      $http_method
-	 * @param      $api_method
-	 * @param null $http_body
-	 *
-	 * @return object
-	 * @throws Mollie_API_Exception
-	 */
-	protected function performApiCall($http_method, $api_method, $http_body = NULL)
-	{
-		$body = $this->api->performHttpCall($http_method, $api_method, $http_body);
+    /**
+     * Retrieve information on a single resource from Mollie.
+     *
+     * Will throw a Mollie_API_Exception if the resource cannot be found.
+     *
+     * @param string $resource_id
+     * @param array $filters
+     * @return object
+     * @throws Mollie_API_Exception
+     */
+    public function get($resource_id, array $filters = [])
+    {
+        return $this->rest_read($this->getResourcePath(), $resource_id, $filters);
+    }
 
-		if (!($object = @json_decode($body)))
-		{
-			throw new Mollie_API_Exception("Unable to decode Mollie response: '{$body}'.");
-		}
+    /**
+     * Retrieves a single object from the REST API.
+     *
+     * @param string $rest_resource Resource name.
+     * @param string $id Id of the object to retrieve.
+     * @param array $filters
+     * @return object
+     * @throws Mollie_API_Exception
+     */
+    private function rest_read($rest_resource, $id, array $filters)
+    {
+        if (empty($id)) {
+            throw new Mollie_API_Exception("Invalid resource id.");
+        }
 
-		if (!empty($object->error))
-		{
-			$exception = new Mollie_API_Exception("Error executing API call ({$object->error->type}): {$object->error->message}.");
+        $id = urlencode($id);
+        $result = $this->performApiCall(
+            self::REST_READ,
+            "{$rest_resource}/{$id}" . $this->buildQueryString($filters)
+        );
 
-			if (!empty($object->error->field))
-			{
-				$exception->setField($object->error->field);
-			}
+        return $this->copy($result, $this->getResourceObject());
+    }
 
-			throw $exception;
-		}
+    /**
+     * Retrieve all objects of a certain resource.
+     *
+     * @param int $offset
+     * @param int $limit
+     * @param array $filters
+     *
+     * @return Mollie_API_Object_List
+     */
+    public function all($offset = 0, $limit = 0, array $filters = [])
+    {
+        return $this->rest_list($this->getResourcePath(), $offset, $limit, $filters);
+    }
 
-		return $object;
-	}
+    /**
+     * Get a collection of objects from the REST API.
+     *
+     * @param $rest_resource
+     * @param int $offset
+     * @param int $limit
+     * @param array $filters
+     *
+     * @return Mollie_API_Object_List
+     */
+    private function rest_list($rest_resource, $offset = 0, $limit = self::DEFAULT_LIMIT, array $filters)
+    {
+        $filters = array_merge(["offset" => $offset, "count" => $limit], $filters);
 
-	/**
-	 * @param string $resource_path
-	 */
-	public function setResourcePath ($resource_path)
-	{
-		$this->resource_path = strtolower($resource_path);
-	}
+        $api_path = $rest_resource . $this->buildQueryString($filters);
 
-	/**
-	 * @return string
-	 * @throws Mollie_API_Exception
-	 */
-	public function getResourcePath ()
-	{
-		if (strpos($this->resource_path, "_") !== FALSE)
-		{
-			list($parent_resource, $child_resource) = explode("_", $this->resource_path, 2);
+        $result = $this->performApiCall(self::REST_LIST, $api_path);
 
-			if (!strlen($this->parent_id))
-			{
-				throw new Mollie_API_Exception("Subresource '{$this->resource_path}' used without parent '$parent_resource' ID.");
-			}
+        /** @var Mollie_API_Object_List $collection */
+        $collection = $this->copy($result, new Mollie_API_Object_List);
 
-			return "$parent_resource/{$this->parent_id}/$child_resource";
-		}
+        foreach ($result->data as $data_result) {
+            $collection[] = $this->copy($data_result, $this->getResourceObject());
+        }
 
-		return $this->resource_path;
-	}
+        return $collection;
+    }
 
-	/**
-	 * @param string $parent_id
-	 * @return $this
-	 */
-	public function withParentId ($parent_id)
-	{
-		$this->parent_id = $parent_id;
+    /**
+     * Set the resource to use a certain parent. Use this method before performing a get() or all() call.
+     *
+     * @param mixed $parent An object with an 'id' property
+     * @return $this
+     */
+    public function with($parent)
+    {
+        return $this->withParentId($parent->id);
+    }
 
-		return $this;
-	}
+    /**
+     * @param string $parent_id
+     * @return $this
+     */
+    public function withParentId($parent_id)
+    {
+        $this->parent_id = $parent_id;
 
-	/**
-	 * Set the resource to use a certain parent. Use this method before performing a get() or all() call.
-	 *
-	 * @param mixed $parent An object with an 'id' property
-	 * @return $this
-	 */
-	public function with ($parent)
-	{
-		return $this->withParentId($parent->id);
-	}
+        return $this;
+    }
 }

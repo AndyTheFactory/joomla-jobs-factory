@@ -1,7 +1,7 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
@@ -9,7 +9,7 @@ com_jobsfactory - Jobs Factory 1.6.5
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
  * @subpackage: Pay per featured
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
@@ -19,15 +19,10 @@ jimport('joomla.html.parameter');
 class JobsfactoryPricingModelFeatured extends JModelLegacy
 {
     var $name = 'featured';
-    var $context = 'featured';
-    var $description = "Pay for Featured";
 
-    function loadPricingObject()
-    {
-        $db = JFactory::getDbo();
-        $db->setQuery("select * from `#__" . APP_PREFIX . "_pricing` where `itemname`='" . $this->name . "'");
-        return $db->loadObject();
-    }
+    var $context = 'featured';
+
+    var $description = "Pay for Featured";
 
     function getItemPrices()
     {
@@ -43,26 +38,6 @@ class JobsfactoryPricingModelFeatured extends JModelLegacy
         $res->price_powerseller = $params->get('price_powerseller');
         $res->price_verified = $params->get('price_verified');
 
-        return $res;
-    }
-
-    function getItemPrice()
-    {
-        $userprofile = JobsHelperTools::getUserProfileObject();
-        $userprofile->getUserProfile();
-
-        $r = $this->loadPricingObject();
-        $params = new JRegistry($r->params);
-
-        if ($userprofile->powerseller)
-            $defaultprice = $params->get('price_powerseller', $r->price);
-        elseif ($userprofile->verified)
-            $defaultprice = $params->get('price_verified', $r->price);
-        else
-            $defaultprice = $r->price;
-        $res = new stdClass();
-        $res->price = $defaultprice;
-        $res->currency = $r->currency;
         return $res;
     }
 
@@ -82,7 +57,6 @@ class JobsfactoryPricingModelFeatured extends JModelLegacy
             `params`='$p'
             where `itemname`='" . $this->name . "'");
         $db->execute();
-
     }
 
     function getOderitem($job)
@@ -96,7 +70,37 @@ class JobsfactoryPricingModelFeatured extends JModelLegacy
         $item->currency = $price->currency;
         $item->quantity = 1;
         $item->params = '';
+
         return $item;
+    }
+
+    function getItemPrice()
+    {
+        $userprofile = JobsHelperTools::getUserProfileObject();
+        $userprofile->getUserProfile();
+
+        $r = $this->loadPricingObject();
+        $params = new JRegistry($r->params);
+
+        if ($userprofile->powerseller)
+            $defaultprice = $params->get('price_powerseller', $r->price);
+        elseif ($userprofile->verified)
+            $defaultprice = $params->get('price_verified', $r->price);
+        else
+            $defaultprice = $r->price;
+        $res = new stdClass();
+        $res->price = $defaultprice;
+        $res->currency = $r->currency;
+
+        return $res;
+    }
+
+    function loadPricingObject()
+    {
+        $db = JFactory::getDbo();
+        $db->setQuery("select * from `#__" . APP_PREFIX . "_pricing` where `itemname`='" . $this->name . "'");
+
+        return $db->loadObject();
     }
 
 }

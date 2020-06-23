@@ -1,200 +1,201 @@
 <?php
-	/**------------------------------------------------------------------------
-	 * thefactory - The Factory Class Library - v 3.0.0
-	 * ------------------------------------------------------------------------
-	 *
-	 * @author    thePHPfactory
-	 * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
-	 * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
-	 *            Websites: http://www.thePHPfactory.com
-	 *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
-	 * @build     : 01/04/2012
-	 * @package   : thefactory
-	 * @subpackage: integration
-	 *            -------------------------------------------------------------------------*/
+/**------------------------------------------------------------------------
+ * thefactory - The Factory Class Library - v 3.0.0
+ * ------------------------------------------------------------------------
+ *
+ * @author    thePHPfactory
+ * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
+ * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
+ *            Websites: http://www.thePHPfactory.com
+ *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
+ * @build     : 01/04/2012
+ * @package   : thefactory
+ * @subpackage: integration
+ *            -------------------------------------------------------------------------*/
 
-	defined('_JEXEC') or die('Restricted access');
+defined('_JEXEC') or die('Restricted access');
 
-	/**
-	 * Class JTheFactoryIntegrationCBController
-	 */
-	class JTheFactoryIntegrationCBController extends JControllerLegacy
-	{
+/**
+ * Class JTheFactoryIntegrationCBController
+ */
+class JTheFactoryIntegrationCBController extends JControllerLegacy
+{
 
-		/**
-		 * _name
-		 *
-		 * @var string
-		 */
-		var $_name = 'IntegrationCB';
-		/**
-		 * name
-		 *
-		 * @var string
-		 */
-		var $name = 'IntegrationCB';
-		/**
-		 * modulename
-		 *
-		 * @var string
-		 */
-		var $modulename = 'Integration';
+    /**
+     * _name
+     *
+     * @var string
+     */
+    var $_name = 'IntegrationCB';
 
-		/**
-		 *
-		 */
-		public function __construct()
-		{
-			$MyApp  = JTheFactoryApplication::getInstance();
-			$config = array('view_path' => $MyApp->app_path_admin . 'integration/views',);
-			JLoader::register('JTheFactoryIntegrationCB', $MyApp->app_path_admin . 'integration/cb.php');
-			JLoader::register('JTheFactoryIntegrationCBToolbar', $MyApp->app_path_admin . 'integration/toolbar/cb.php');
-			JLoader::register('JTheFactoryIntegrationCBHelper', $MyApp->app_path_admin . 'integration/helper/cb.php');
+    /**
+     * name
+     *
+     * @var string
+     */
+    var $name = 'IntegrationCB';
 
-			parent::__construct($config);
-		}
+    /**
+     * modulename
+     *
+     * @var string
+     */
+    var $modulename = 'Integration';
 
-		/**
-		 * execute
-		 *
-		 * @param string $task
-		 *
-		 * @return mixed
-		 */
-		public function execute($task)
-		{
-			JTheFactoryIntegrationCBToolbar::display($task);
+    /**
+     *
+     */
+    public function __construct()
+    {
+        $MyApp = JTheFactoryApplication::getInstance();
+        $config = ['view_path' => $MyApp->app_path_admin . 'integration/views',];
+        JLoader::register('JTheFactoryIntegrationCB', $MyApp->app_path_admin . 'integration/cb.php');
+        JLoader::register('JTheFactoryIntegrationCBToolbar', $MyApp->app_path_admin . 'integration/toolbar/cb.php');
+        JLoader::register('JTheFactoryIntegrationCBHelper', $MyApp->app_path_admin . 'integration/helper/cb.php');
 
-			return parent::execute($task);
-		}
+        parent::__construct($config);
+    }
 
-		/**
-		 * getView
-		 *
-		 * @param string $name
-		 * @param string $type
-		 * @param string $prefix
-		 * @param array  $config
-		 *
-		 * @return JViewLegacy
-		 */
-		public function getView($name = '', $type = 'html', $prefix = '', $config = array())
-		{
-			$MyApp                   = JTheFactoryApplication::getInstance();
-			$config['template_path'] = $MyApp->app_path_admin . 'integration/views/integrationcb/tmpl';
+    /**
+     * execute
+     *
+     * @param string $task
+     *
+     * @return mixed
+     */
+    public function execute($task)
+    {
+        JTheFactoryIntegrationCBToolbar::display($task);
 
-			return parent::getView($name, $type, 'JTheFactoryView', $config);
-		}
+        return parent::execute($task);
+    }
 
-		/**
-		 * display
-		 *
-		 */
-		public function display($cachable = false, $urlparams = array())
-		{
-			$cbinclude = JPATH_ADMINISTRATOR . "/components/com_comprofiler/plugin.foundation.php";
-			if (file_exists($cbinclude)) {
-    			require_once($cbinclude);
-        		cbimport('language.all');			 
-			}
+    /**
+     * display
+     *
+     */
+    public function display($cachable = false, $urlparams = [])
+    {
+        $cbinclude = JPATH_ADMINISTRATOR . "/components/com_comprofiler/plugin.foundation.php";
+        if (file_exists($cbinclude)) {
+            require_once($cbinclude);
+            cbimport('language.all');
+        }
 
-			$integrationFields = JTheFactoryIntegrationCB::getIntegrationFields();
-			$integrationArray  = JTheFactoryIntegrationCB::getIntegrationArray();
+        $integrationFields = JTheFactoryIntegrationCB::getIntegrationFields();
+        $integrationArray = JTheFactoryIntegrationCB::getIntegrationArray();
 
-			$database = JFactory::getDBO();
-			$query    = "SELECT `name` AS value,`title` AS text FROM `#__comprofiler_fields` ORDER BY `name`";
-			$database->setQuery($query);
-            try{
-                $cbfields = $database->loadObjectList();  
-            }catch(RuntimeException $e){
-                $cbfields = array(); 
-            }
-			foreach ($cbfields as &$f) {
-				$f->text = (class_exists('CBTxt')) ? CBTxt::T($f->text) : $f->text;
-			}
+        $database = JFactory::getDBO();
+        $query = "SELECT `name` AS value,`title` AS text FROM `#__comprofiler_fields` ORDER BY `name`";
+        $database->setQuery($query);
+        try {
+            $cbfields = $database->loadObjectList();
+        }
+        catch (RuntimeException $e) {
+            $cbfields = [];
+        }
+        foreach ($cbfields as &$f) {
+            $f->text = (class_exists('CBTxt')) ? CBTxt::T($f->text) : $f->text;
+        }
 
-			$cbfields = array_merge(array(JHTML::_("select.option", '', '-' . JText::_("FACTORY_NONE") . '-')), $cbfields);
-			JHtml::_('formbehavior.chosen', 'select');
+        $cbfields = array_merge([JHTML::_("select.option", '', '-' . JText::_("FACTORY_NONE") . '-')], $cbfields);
+        JHtml::_('formbehavior.chosen', 'select');
 
-			$view                    = $this->getView();
-			$view->integrationFields = $integrationFields;
-			$view->integrationArray  = $integrationArray;
-			$view->cbfields          = $cbfields;
-			$view->cb_detected       = JTheFactoryIntegrationCB::detectIntegration();
+        $view = $this->getView();
+        $view->integrationFields = $integrationFields;
+        $view->integrationArray = $integrationArray;
+        $view->cbfields = $cbfields;
+        $view->cb_detected = JTheFactoryIntegrationCB::detectIntegration();
 
-			$view->display();
-		}
+        $view->display();
+    }
 
-		/**
-		 * save
-		 *
-		 */
-		public function save()
-		{
-			$MyApp     = JTheFactoryApplication::getInstance();
-			$tablename = $MyApp->getIniValue("field_map_table", "profile-integration");
+    /**
+     * getView
+     *
+     * @param string $name
+     * @param string $type
+     * @param string $prefix
+     * @param array $config
+     *
+     * @return JViewLegacy
+     */
+    public function getView($name = '', $type = 'html', $prefix = '', $config = [])
+    {
+        $MyApp = JTheFactoryApplication::getInstance();
+        $config['template_path'] = $MyApp->app_path_admin . 'integration/views/integrationcb/tmpl';
 
-			$fields = JTheFactoryIntegrationCB::getIntegrationFields();
-			$db     = JFactory::getDbo();
+        return parent::getView($name, $type, 'JTheFactoryView', $config);
+    }
 
-			foreach ($fields as $field) {
-				$cb = JFactory::getApplication()->input->get($field, NULL);
-				$db->setQuery("SELECT * FROM `$tablename` WHERE `field`='$field'");
-				$res = $db->loadObject();
-				if ($res) $db->setQuery("UPDATE `$tablename` SET `assoc_field`='$cb' WHERE `field`='$field'");
-				else
-					$db->setQuery("INSERT INTO `$tablename` SET `assoc_field`='$cb' ,`field`='$field'");
-				$db->execute();
-			}
+    /**
+     * save
+     *
+     */
+    public function save()
+    {
+        $MyApp = JTheFactoryApplication::getInstance();
+        $tablename = $MyApp->getIniValue("field_map_table", "profile-integration");
 
-			JTheFactoryEventsHelper::triggerEvent('onIntegrationFieldsSaved', array('comprofiler'));
+        $fields = JTheFactoryIntegrationCB::getIntegrationFields();
+        $db = JFactory::getDbo();
 
-			$this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=integrationCB.display", JText::_("FACTORY_SETTINGS_SAVED"));
-		}
+        foreach ($fields as $field) {
+            $cb = JFactory::getApplication()->input->get($field, NULL);
+            $db->setQuery("SELECT * FROM `$tablename` WHERE `field`='$field'");
+            $res = $db->loadObject();
+            if ($res) $db->setQuery("UPDATE `$tablename` SET `assoc_field`='$cb' WHERE `field`='$field'");
+            else
+                $db->setQuery("INSERT INTO `$tablename` SET `assoc_field`='$cb' ,`field`='$field'");
+            $db->execute();
+        }
 
+        JTheFactoryEventsHelper::triggerEvent('onIntegrationFieldsSaved', ['comprofiler']);
 
-		/**
-		 * installPlugins
-		 *
-		 */
-		public function installPlugins()
-		{
-            if (!JTheFactoryIntegrationCB::detectIntegration()){
-                JFactory::getApplication()->enqueueMessage("<h2>".JText::_('FACTORY_CB_NOT_DETECTED')."<h2>",'error');
-                return;
-            }
-			jimport('joomla.filesystem.folder');
-			jimport('joomla.filesystem.file');
-			$plugin_dir        = JPATH_ROOT . "/components/" . APP_EXTENSION . "/installer/cb_plug/";
-			$files             = JFolder::files($plugin_dir, '\.xml$');
-			$installed_plugins = array();
+        $this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=integrationCB.display", JText::_("FACTORY_SETTINGS_SAVED"));
+    }
 
-			foreach ($files as $file) {
+    /**
+     * installPlugins
+     *
+     */
+    public function installPlugins()
+    {
+        if (!JTheFactoryIntegrationCB::detectIntegration()) {
+            JFactory::getApplication()->enqueueMessage("<h2>" . JText::_('FACTORY_CB_NOT_DETECTED') . "<h2>", 'error');
 
-				if (!$xml = simplexml_load_file($plugin_dir . $file)) continue;
+            return;
+        }
+        jimport('joomla.filesystem.folder');
+        jimport('joomla.filesystem.file');
+        $plugin_dir = JPATH_ROOT . "/components/" . APP_EXTENSION . "/installer/cb_plug/";
+        $files = JFolder::files($plugin_dir, '\.xml$');
+        $installed_plugins = [];
 
-				if (!is_object($xml) || ($xml->getName() != 'cbinstall')) continue;
+        foreach ($files as $file) {
+            if (!$xml = simplexml_load_file($plugin_dir . $file)) continue;
 
-				$title    = $xml->name;
-				$tab      = $xml->tabs->tab;
-				$tabtitle = $tab->attributes()->name;
+            if (!is_object($xml) || ($xml->getName() != 'cbinstall')) continue;
 
-				$class       = $tab->attributes()->class;
-				$pluginfiles = $xml->files->filename;
-				$plugin      = $pluginfiles->attributes()->plugin;
-				$folder      = 'plug_' . JFile::stripExt($plugin);
+            $title = $xml->name;
+            $tab = $xml->tabs->tab;
+            $tabtitle = $tab->attributes()->name;
 
-				$installed_plugins[] = JTheFactoryIntegrationCBHelper::InstallCBPlugin($title, $tabtitle, $plugin, $folder, $class);
-				unset($xml);
-			}
+            $class = $tab->attributes()->class;
+            $pluginfiles = $xml->files->filename;
+            $plugin = $pluginfiles->attributes()->plugin;
+            $folder = 'plug_' . JFile::stripExt($plugin);
 
-			$view          = $this->getView();
-			$view->plugins = $installed_plugins;
+            $installed_plugins[] = JTheFactoryIntegrationCBHelper::InstallCBPlugin($title, $tabtitle, $plugin, $folder, $class);
+            unset($xml);
+        }
 
-			$view->display('plugininstall');
+        $view = $this->getView();
+        $view->plugins = $installed_plugins;
 
-		}
+        $view->display('plugininstall');
+    }
 
-	}
+}
 
 

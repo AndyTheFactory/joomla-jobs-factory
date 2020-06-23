@@ -1,326 +1,324 @@
 <?php
-	/**------------------------------------------------------------------------
-	 * thefactory - The Factory Class Library - v 3.0.0
-	 * ------------------------------------------------------------------------
-	 *
-	 * @author    thePHPfactory
-	 * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
-	 * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
-	 *            Websites: http://www.thePHPfactory.com
-	 *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
-	 * @build     : 01/04/2012
-	 * @package   : thefactory
-	 * @subpackage: integration
-	 *            -------------------------------------------------------------------------*/
+/**------------------------------------------------------------------------
+ * thefactory - The Factory Class Library - v 3.0.0
+ * ------------------------------------------------------------------------
+ *
+ * @author    thePHPfactory
+ * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
+ * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
+ *            Websites: http://www.thePHPfactory.com
+ *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
+ * @build     : 01/04/2012
+ * @package   : thefactory
+ * @subpackage: integration
+ *            -------------------------------------------------------------------------*/
 
-	defined('_JEXEC') or die('Restricted access');
+defined('_JEXEC') or die('Restricted access');
 
-	/**
-	 * Class JTheFactoryUserProfile
-	 */
-	class JTheFactoryUserProfile extends JObject
-	{
+/**
+ * Class JTheFactoryUserProfile
+ */
+class JTheFactoryUserProfile extends JObject
+{
 
-		/**
-		 * profile_mode
-		 *
-		 * @var null|string
-		 */
-		public $profile_mode = NULL;
-		/**
-		 * integrationObject
-		 *
-		 * @var JTheFactoryIntegrationComponent|null
-		 */
-		public $integrationObject = NULL;
-		/**
-		 * profileId
-		 *
-		 * @var null
-		 */
-		public $profileId = NULL;
-		/**
-		 * instances
-		 *
-		 * @var
-		 */
-		protected static $instances;
+    /**
+     * instances
+     *
+     * @var
+     */
+    protected static $instances;
 
-		/**
-		 * @param string $profile_mode
-		 */
-		public function __construct($profile_mode = 'component')
-		{
-			$MyApp            = JTheFactoryApplication::getInstance();
-			$integrationClass = 'JTheFactoryIntegration' . ucfirst($profile_mode);
-			JLoader::register($integrationClass, $MyApp->app_path_admin . 'integration/' . $profile_mode . '.php');
-			$this->integrationObject = new $integrationClass();
-			$this->profile_mode      = $profile_mode;
+    /**
+     * profile_mode
+     *
+     * @var null|string
+     */
+    public $profile_mode = NULL;
 
-			// Switch off integration with other components in case they are not installed.
-			if (!$this->integrationObject->detectIntegration()) {
-				JLoader::register('JTheFactoryIntegrationComponent', $MyApp->app_path_admin . 'integration/component.php');
-				$this->integrationObject = new JTheFactoryIntegrationComponent();
-				$this->profile_mode      = 'component';
-			}
-		}
+    /**
+     * integrationObject
+     *
+     * @var JTheFactoryIntegrationComponent|null
+     */
+    public $integrationObject = NULL;
 
-		/**
-		 * getInstance
-		 *
-		 * @param string $profile_mode
-		 * @param int    $userid
-		 *
-		 * @return mixed
-		 */
-		public static function getInstance($profile_mode = 'component', $userid = 0)
-		{
-			if (!$userid) {
-				$userid = JFactory::getUser()->id;
-			}
+    /**
+     * profileId
+     *
+     * @var null
+     */
+    public $profileId = NULL;
 
-			if (!isset (self::$instances[$userid])) {
-				self::$instances[$userid] = new self($profile_mode);
-				self::$instances[$userid]->getUserProfile($userid);
-			}
+    /**
+     * @param string $profile_mode
+     */
+    public function __construct($profile_mode = 'component')
+    {
+        $MyApp = JTheFactoryApplication::getInstance();
+        $integrationClass = 'JTheFactoryIntegration' . ucfirst($profile_mode);
+        JLoader::register($integrationClass, $MyApp->app_path_admin . 'integration/' . $profile_mode . '.php');
+        $this->integrationObject = new $integrationClass();
+        $this->profile_mode = $profile_mode;
 
-			return self::$instances[$userid];
-		}
+        // Switch off integration with other components in case they are not installed.
+        if (!$this->integrationObject->detectIntegration()) {
+            JLoader::register('JTheFactoryIntegrationComponent', $MyApp->app_path_admin . 'integration/component.php');
+            $this->integrationObject = new JTheFactoryIntegrationComponent();
+            $this->profile_mode = 'component';
+        }
+    }
 
-		/**
-		 * getUserProfile
-		 *
-		 * @param null $userid
-		 */
-		public function getUserProfile($userid = NULL)
-		{
-			$juser           = JFactory::getUser($userid);
-			$extendedProfile = $this->integrationObject->getUserProfile($juser->id);
+    /**
+     * getInstance
+     *
+     * @param string $profile_mode
+     * @param int $userid
+     *
+     * @return mixed
+     */
+    public static function getInstance($profile_mode = 'component', $userid = 0)
+    {
+        if (!$userid) {
+            $userid = JFactory::getUser()->id;
+        }
 
-			foreach ($juser as $k => $v) {
-				$this->$k = $v;
-			}
+        if (!isset (self::$instances[$userid])) {
+            self::$instances[$userid] = new self($profile_mode);
+            self::$instances[$userid]->getUserProfile($userid);
+        }
 
-			$fieldmap = $this->integrationObject->getIntegrationArray();
+        return self::$instances[$userid];
+    }
 
-			foreach ($extendedProfile as $k => $v) {
-				if ('id' == $k) {
-					$this->profileId = $v;
-					continue;
-				}
-				$this->$k = $v;
+    /**
+     * getUserProfile
+     *
+     * @param null $userid
+     */
+    public function getUserProfile($userid = NULL)
+    {
+        $juser = JFactory::getUser($userid);
+        $extendedProfile = $this->integrationObject->getUserProfile($juser->id);
 
-				//fill the integration fields
-				$integrationFields = array_keys($fieldmap, $k);
+        foreach ($juser as $k => $v) {
+            $this->$k = $v;
+        }
 
-				if (count($integrationFields)) {
-					foreach ($integrationFields as $f) {
-						$this->$f = $v;
-					}
-				}
-			}
-		}
+        $fieldmap = $this->integrationObject->getIntegrationArray();
 
-		/**
-		 * getIntegrationTable
-		 *
-		 * @return null|string
-		 */
-		public function getIntegrationTable()
-		{
-			return $this->integrationObject->table;
-		}
+        foreach ($extendedProfile as $k => $v) {
+            if ('id' == $k) {
+                $this->profileId = $v;
+                continue;
+            }
+            $this->$k = $v;
 
-		/**
-		 * getIntegrationKey
-		 *
-		 * @return string
-		 */
-		public function getIntegrationKey()
-		{
-			return $this->integrationObject->keyfield;
-		}
+            //fill the integration fields
+            $integrationFields = array_keys($fieldmap, $k);
 
-		/**
-		 * getIntegrationArray
-		 *
-		 * @return array
-		 */
-		public function getIntegrationArray()
-		{
-			return $this->integrationObject->getIntegrationArray();
-		}
+            if (count($integrationFields)) {
+                foreach ($integrationFields as $f) {
+                    $this->$f = $v;
+                }
+            }
+        }
+    }
 
-		/**
-		 * getProfileLink
-		 *
-		 * @param $userid
-		 *
-		 * @return null
-		 */
-		public function getProfileLink($userid)
-		{
-			return $this->integrationObject->getProfileLink($userid);
-		}
+    /**
+     * getIntegrationTable
+     *
+     * @return null|string
+     */
+    public function getIntegrationTable()
+    {
+        return $this->integrationObject->table;
+    }
 
-		/**
-		 * getProfileFields
-		 *
-		 * @return array
-		 */
-		public function getProfileFields()
-		{
-			return $this->integrationObject->getIntegrationFields();
-		}
+    /**
+     * getIntegrationKey
+     *
+     * @return string
+     */
+    public function getIntegrationKey()
+    {
+        return $this->integrationObject->keyfield;
+    }
 
-		/**
-		 * getUserList
-		 *
-		 * @param int  $limitstart
-		 * @param int  $limit
-		 * @param null $filters
-		 * @param null $ordering
-		 *
-		 * @return mixed
-		 */
-		public function getUserList($limitstart = 0, $limit = 30, $filters = NULL, $ordering = NULL)
-		{
-			return $this->integrationObject->getUserList($limitstart, $limit, $filters, $ordering);
-		}
+    /**
+     * getProfileLink
+     *
+     * @param $userid
+     *
+     * @return null
+     */
+    public function getProfileLink($userid)
+    {
+        return $this->integrationObject->getProfileLink($userid);
+    }
 
-		/**
-		 * getCountUserList
-		 *
-		 * @param int  $limitstart
-		 * @param int  $limit
-		 * @param null $filters
-		 * @param null $ordering
-		 *
-		 * @return mixed
-		 */
-		public function getCountUserList($limitstart = 0, $limit = 30, $filters = NULL, $ordering = NULL)
-		{
-			return $this->integrationObject->getUserList($limitstart, $limit, $filters, $ordering);
-		}
+    /**
+     * getProfileFields
+     *
+     * @return array
+     */
+    public function getProfileFields()
+    {
+        return $this->integrationObject->getIntegrationFields();
+    }
 
-		/**
-		 * checkProfile
-		 *
-		 * @param null $userid
-		 *
-		 * @return mixed
-		 */
-		public function checkProfile($userid = NULL)
-		{
-			return $this->integrationObject->checkProfile($userid);
+    /**
+     * getUserList
+     *
+     * @param int $limitstart
+     * @param int $limit
+     * @param null $filters
+     * @param null $ordering
+     *
+     * @return mixed
+     */
+    public function getUserList($limitstart = 0, $limit = 30, $filters = NULL, $ordering = NULL)
+    {
+        return $this->integrationObject->getUserList($limitstart, $limit, $filters, $ordering);
+    }
 
-		}
+    /**
+     * getCountUserList
+     *
+     * @param int $limitstart
+     * @param int $limit
+     * @param null $filters
+     * @param null $ordering
+     *
+     * @return mixed
+     */
+    public function getCountUserList($limitstart = 0, $limit = 30, $filters = NULL, $ordering = NULL)
+    {
+        return $this->integrationObject->getUserList($limitstart, $limit, $filters, $ordering);
+    }
 
-		/**
-		 * getFilterField
-		 *
-		 * @param $filterName
-		 *
-		 * @return mixed
-		 */
-		public function getFilterField($filterName)
-		{
+    /**
+     * checkProfile
+     *
+     * @param null $userid
+     *
+     * @return mixed
+     */
+    public function checkProfile($userid = NULL)
+    {
+        return $this->integrationObject->checkProfile($userid);
+    }
 
-			$integrationArray = $this->getIntegrationArray();
+    /**
+     * setFieldValue
+     *
+     * @param     $filterName
+     * @param     $value
+     * @param int $userid
+     *
+     * @return mixed|null
+     */
+    public function setFieldValue($filterName, $value, $userid = 0)
+    {
+        $db = JFactory::getDBO();
 
-			return isset($integrationArray[$filterName]) ? $integrationArray[$filterName] : $filterName;
-		}
+        $fieldName = $this->getFilterField($filterName);
+        if (!$fieldName) {
+            JFactory::getApplication()->enqueueMessage('Field "' . strtoupper($filterName) . '" is not mapped in profile integration!', 'warning');
 
-		/**
-		 * getFilterTable
-		 *
-		 * @param $filterName
-		 *
-		 * @return bool|null|string
-		 */
-		public function getFilterTable($filterName)
-		{
+            return NULL;
+        }
+        $fieldTable = $this->getFilterTable($filterName);
 
-			$db = JFactory::getDBO();
+        $newValue = preg_replace('/#fieldName/', $fieldName, $value);
+        $value = ($newValue == $value) ? $db->Quote($newValue) : $db->escape($newValue);
 
-			$fieldName = $this->getFilterField($filterName);
-			if (!$fieldName) {
-				return NULL;
-			}
+        $keyField = ('#__users' == $fieldTable) ? 'id' : $this->integrationObject->keyfield;
+        $userid = (array)$userid;
 
-			static $standardFields = NULL;
-			if (!$standardFields) {
-				$db->setQuery('SHOW FIELDS FROM #__users');
-				$standardFields = $db->loadColumn();
-			}
+        $db->setQuery('UPDATE `' . $fieldTable . '` SET `' . $fieldName . '`= IF(`' . $fieldName . '` IS NULL, 1, ' . $value . ') WHERE `' . $keyField . '` IN (' . implode(',', $userid) . ')');
 
-			if (in_array($fieldName, $standardFields)) {
-				return '#__users';
-			}
+        return $db->execute();
+    }
 
-			static $extendedFields = NULL;
-			if (!$extendedFields) {
-				$db->setQuery('SHOW FIELDS FROM ' . $this->integrationObject->table);
-				$extendedFields = $db->loadColumn();
+    /**
+     * getFilterField
+     *
+     * @param $filterName
+     *
+     * @return mixed
+     */
+    public function getFilterField($filterName)
+    {
+        $integrationArray = $this->getIntegrationArray();
 
-				if (strstr($this->integrationObject->table, 'love')) {
-					foreach ($extendedFields as $v) {
-						// Ignore other fields than custom fields
-						$pos_1 = strpos($v, 'field_');
-						$pos_2 = strpos($v, '_visibility');
-						if (FALSE === $pos_1 || FALSE !== $pos_2) {
-							continue;
-						}
-						$fieldId = filter_var($v, FILTER_SANITIZE_NUMBER_INT);
+        return isset($integrationArray[$filterName]) ? $integrationArray[$filterName] : $filterName;
+    }
 
-						// Get correspondent field name for this user data profile field from #__lovefactory_field
-						$query = "SELECT `title` FROM `#__lovefactory_fields` WHERE `id` = {$fieldId}";
-						$db->setQuery($query);
+    /**
+     * getIntegrationArray
+     *
+     * @return array
+     */
+    public function getIntegrationArray()
+    {
+        return $this->integrationObject->getIntegrationArray();
+    }
 
-						$getCF            = str_replace(' ', '_', $db->loadResult());
-						$extendedFields[] = $getCF;
+    /**
+     * getFilterTable
+     *
+     * @param $filterName
+     *
+     * @return bool|null|string
+     */
+    public function getFilterTable($filterName)
+    {
+        $db = JFactory::getDBO();
 
-					}
-				}
-			}
+        $fieldName = $this->getFilterField($filterName);
+        if (!$fieldName) {
+            return NULL;
+        }
 
-			if (in_array($fieldName, $extendedFields)) {
-				return $this->integrationObject->table;
-			}
+        static $standardFields = NULL;
+        if (!$standardFields) {
+            $db->setQuery('SHOW FIELDS FROM #__users');
+            $standardFields = $db->loadColumn();
+        }
 
-			return FALSE;
-		}
+        if (in_array($fieldName, $standardFields)) {
+            return '#__users';
+        }
 
-		/**
-		 * setFieldValue
-		 *
-		 * @param     $filterName
-		 * @param     $value
-		 * @param int $userid
-		 *
-		 * @return mixed|null
-		 */
-		public function setFieldValue($filterName, $value, $userid = 0)
-		{
+        static $extendedFields = NULL;
+        if (!$extendedFields) {
+            $db->setQuery('SHOW FIELDS FROM ' . $this->integrationObject->table);
+            $extendedFields = $db->loadColumn();
 
-			$db = JFactory::getDBO();
+            if (strstr($this->integrationObject->table, 'love')) {
+                foreach ($extendedFields as $v) {
+                    // Ignore other fields than custom fields
+                    $pos_1 = strpos($v, 'field_');
+                    $pos_2 = strpos($v, '_visibility');
+                    if (FALSE === $pos_1 || FALSE !== $pos_2) {
+                        continue;
+                    }
+                    $fieldId = filter_var($v, FILTER_SANITIZE_NUMBER_INT);
 
-			$fieldName = $this->getFilterField($filterName);
-			if (!$fieldName) {
-				JFactory::getApplication()->enqueueMessage('Field "' . strtoupper($filterName) . '" is not mapped in profile integration!', 'warning');
+                    // Get correspondent field name for this user data profile field from #__lovefactory_field
+                    $query = "SELECT `title` FROM `#__lovefactory_fields` WHERE `id` = {$fieldId}";
+                    $db->setQuery($query);
 
-				return NULL;
-			}
-			$fieldTable = $this->getFilterTable($filterName);
+                    $getCF = str_replace(' ', '_', $db->loadResult());
+                    $extendedFields[] = $getCF;
+                }
+            }
+        }
 
-			$newValue = preg_replace('/#fieldName/', $fieldName, $value);
-			$value    = ($newValue == $value) ? $db->Quote($newValue) : $db->escape($newValue);
+        if (in_array($fieldName, $extendedFields)) {
+            return $this->integrationObject->table;
+        }
 
-			$keyField = ('#__users' == $fieldTable) ? 'id' : $this->integrationObject->keyfield;
-			$userid   = (array)$userid;
-
-			$db->setQuery('UPDATE `' . $fieldTable . '` SET `' . $fieldName . '`= IF(`' . $fieldName . '` IS NULL, 1, ' . $value . ') WHERE `' . $keyField . '` IN (' . implode(',', $userid) . ')');
-
-			return $db->execute();
-		}
-	} // End Class
+        return FALSE;
+    }
+} // End Class

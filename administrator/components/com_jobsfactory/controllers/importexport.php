@@ -1,14 +1,14 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
  * Websites: http://www.thePHPfactory.com
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
@@ -44,22 +44,15 @@ class JJobsfactoryAdminControllerImportexport extends JControllerLegacy
             $view = $this->getView('importexport', 'html');
             $view->fields = $fields;
             $view->display('exporttoxls');
-
         }
         else
             $this->do_ExportToXls();
-        return true;
-    }
 
-    function ExportToXlsLoc()
-    {
-        $this->do_ExportToXlsLoc();
         return true;
     }
 
     function do_ExportToXls()
     {
-
         $db = JFactory::getDBO();
         $profile = JobsHelperTools::getUserProfileObject();
 
@@ -67,7 +60,7 @@ class JJobsfactoryAdminControllerImportexport extends JControllerLegacy
         $tableKey = $profile->getIntegrationKey();
         $integration = $profile->getIntegrationArray();
 
-        $cid    = $this->input->get('cid', array(), 'array');
+        $cid = $this->input->get('cid', [], 'array');
 
         $sql = "
     		SELECT	*,  c.catname, u.username, prof.*  \r\n
@@ -88,7 +81,7 @@ class JJobsfactoryAdminControllerImportexport extends JControllerLegacy
         $headers["end_date"] = "End date";
         $headers["published"] = "Published";
         $headers["catname"] = "Category";
-        $labels = array("username", "title", "shortdescription", "description", "start_date", "end_date", "published", "catname");
+        $labels = ["username", "title", "shortdescription", "description", "start_date", "end_date", "published", "catname"];
 
         if (count($cid) > 0) {
             foreach ($cid as $fieldname) {
@@ -112,9 +105,15 @@ class JJobsfactoryAdminControllerImportexport extends JControllerLegacy
         exit;
     }
 
+    function ExportToXlsLoc()
+    {
+        $this->do_ExportToXlsLoc();
+
+        return true;
+    }
+
     function do_ExportToXlsLoc()
     {
-
         $db = JFactory::getDBO();
 
         $sql = "
@@ -132,7 +131,7 @@ class JJobsfactoryAdminControllerImportexport extends JControllerLegacy
         $headers["locname"] = "Location";
         $headers["country"] = "Country";
         $headers["cities"] = "Cities";
-        $labels = array("locname", "country", "cities");
+        $labels = ["locname", "country", "cities"];
 
         require_once(JPATH_COMPONENT_ADMINISTRATOR . DS . "thefactory" . DS . "library" . DS . "admin.xlscreator.php");
 
@@ -168,13 +167,11 @@ class JJobsfactoryAdminControllerImportexport extends JControllerLegacy
 
         if (!count($err))
             $this->setRedirect("index.php?option=com_jobsfactory&task=jobs", JText::_("COM_JOBS_JOBS_SUCCESSFULLY_IMPORTED"));
-        else
-        {
+        else {
             $view = $this->getView('import', 'html');
             $view->errors = $err;
             $view->display();
         }
-
     }
 
     function ImportCSVLoc()
@@ -182,13 +179,11 @@ class JJobsfactoryAdminControllerImportexport extends JControllerLegacy
         $err = JobsHelperJob::ImportFromCSVLoc();
         if (!count($err))
             $this->setRedirect("index.php?option=com_jobsfactory&task=city.cities", JText::_("COM_JOBS_LOCATIONS_SUCCESSFULLY_IMPORTED"));
-        else
-        {
+        else {
             $view = $this->getView('import', 'html');
             $view->errors = $err;
             $view->display('locations');
         }
-
     }
 
 }

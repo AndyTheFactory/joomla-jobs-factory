@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension version = "3.0.0" type = "plugin" group = "system" method = "upgrade">
+<extension version="3.0.0" type="plugin" group="system" method="upgrade">
     <name>thePHPfactory Open Graph Plugin</name>
     <creationDate>November 2015</creationDate>
     <author>thePHPfactory</author>
@@ -9,6 +9,6 @@
     <version>1.0</version>
     <description>thePHPfactory - Open Graph plugin</description>
     <files>
-        <filename plugin = "factoryopengraph">factoryopengraph.php</filename>
+        <filename plugin="factoryopengraph">factoryopengraph.php</filename>
     </files>
 </extension>

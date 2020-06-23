@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright (c) 2015, Mollie B.V.
  * All rights reserved.
@@ -29,34 +30,33 @@
  * @copyright   Mollie B.V.
  * @link        https://www.mollie.com
  *
- * @method Mollie_API_Object_Permission[]|Mollie_API_Object_List all($offset = 0, $limit = 0, array $filters = array())
- * @method Mollie_API_Object_Permission get($id, array $filters = array())
+ * @method Mollie_API_Object_Permission[]|Mollie_API_Object_List all($offset = 0, $limit = 0, array $filters = [])
+ * @method Mollie_API_Object_Permission get($id, array $filters = [])
  */
 class Mollie_API_Resource_Permissions extends Mollie_API_Resource_Base
 {
-	/**
-	 * @return Mollie_API_Object_Permission
-	 */
-	protected function getResourceObject ()
-	{
-		return new Mollie_API_Object_Permission;
-	}
+    /**
+     * Returns true if the requested permission is granted, false otherwise.
+     *
+     * @param string $permission_id
+     * @return bool
+     */
+    public function isGranted($permission_id)
+    {
+        $permission = $this->get($permission_id);
 
-	/**
-	 * Returns true if the requested permission is granted, false otherwise.
-	 *
-	 * @param string $permission_id
-	 * @return bool
-	 */
-	public function isGranted ($permission_id)
-	{
-		$permission = $this->get($permission_id);
+        if ($permission && $permission->granted) {
+            return TRUE;
+        }
 
-		if ($permission && $permission->granted)
-		{
-			return TRUE;
-		}
+        return FALSE;
+    }
 
-		return FALSE;
-	}
+    /**
+     * @return Mollie_API_Object_Permission
+     */
+    protected function getResourceObject()
+    {
+        return new Mollie_API_Object_Permission;
+    }
 }

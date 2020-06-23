@@ -1,14 +1,14 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
  * Websites: http://www.thePHPfactory.com
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
@@ -21,6 +21,7 @@ jimport('joomla.application.component.helper');
 class jobsModelRCategory extends JModelLegacy
 {
     var $_name = 'category';
+
     var $name = 'category';
 
     function getJobsCategoryTree($root_category = 0, $max_depth = null, $watchlist_user = null, $filter_letter = 'all')
@@ -37,7 +38,8 @@ class jobsModelRCategory extends JModelLegacy
         }
         if ('all' != $filter_letter) {
             $filter_letter = " AND `c`.`catname` LIKE '" . trim($filter_letter) . "%' ";
-        } else {
+        }
+        else {
             $filter_letter = ' ';
         }
         $query = "SELECT c.*,
@@ -69,7 +71,6 @@ class jobsModelRCategory extends JModelLegacy
         return $items;
     }
 
-
     // CATEGORIES WATCHLIST (favoriteS)
     function addWatch($id)
     {
@@ -80,6 +81,7 @@ class jobsModelRCategory extends JModelLegacy
                 "',catid='" . (int)$id . "'");
             $database->execute();
         }
+
         return $database->getAffectedRows();
         //return $database->affected_rows;
     }
@@ -93,6 +95,7 @@ class jobsModelRCategory extends JModelLegacy
                 "' AND catid='" . (int)$id . "'");
             $database->execute();
         }
+
         return $database->getAffectedRows();
     }
 

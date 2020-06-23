@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright (c) 2013, Mollie B.V.
  * All rights reserved.
@@ -31,83 +32,83 @@
  */
 class Mollie_API_Object_Payment_Refund
 {
-	/**
-	 * The refund will be send to the bank on the next business day. You can still cancel the refund.
-	 */
-	const STATUS_PENDING    = 'pending';
+    /**
+     * The refund will be send to the bank on the next business day. You can still cancel the refund.
+     */
+    const STATUS_PENDING = 'pending';
 
-	/**
-	 * The refund has been sent to the bank. The refund amount will be transferred to the consumer account as soon as possible.
-	 */
-	const STATUS_PROCESSING = 'processing';
+    /**
+     * The refund has been sent to the bank. The refund amount will be transferred to the consumer account as soon as possible.
+     */
+    const STATUS_PROCESSING = 'processing';
 
-	/**
-	 * The refund amount has been transferred to the consumer.
-	 */
-	const STATUS_REFUNDED   = 'refunded';
+    /**
+     * The refund amount has been transferred to the consumer.
+     */
+    const STATUS_REFUNDED = 'refunded';
 
-	/**
-	 * Id of the payment method.
-	 *
-	 * @var string
-	 */
-	public $id;
+    /**
+     * Id of the payment method.
+     *
+     * @var string
+     */
+    public $id;
 
-	/**
-	 * The $amount that was refunded.
-	 *
-	 * @var float
-	 */
-	public $amount;
+    /**
+     * The $amount that was refunded.
+     *
+     * @var float
+     */
+    public $amount;
 
-	/**
-	 * The payment that was refunded.
-	 *
-	 * @var Mollie_API_Object_Payment
-	 */
-	public $payment;
+    /**
+     * The payment that was refunded.
+     *
+     * @var Mollie_API_Object_Payment
+     */
+    public $payment;
 
-	/**
-	 * Date and time the payment was cancelled in ISO-8601 format.
-	 *
-	 * @var string|null
-	 */
-	public $refundedDatetime;
+    /**
+     * Date and time the payment was cancelled in ISO-8601 format.
+     *
+     * @var string|null
+     */
+    public $refundedDatetime;
 
-	/**
-	 * The refund status
-	 *
-	 * @var string
-	 */
-	public $status;
+    /**
+     * The refund status
+     *
+     * @var string
+     */
+    public $status;
 
-	/**
-	 * Is this refund pending?
-	 *
-	 * @return bool
-	 */
-	public function isPending ()
-	{
-		return $this->status == self::STATUS_PENDING;
-	}
+    /**
+     * Is this refund pending?
+     *
+     * @return bool
+     */
+    public function isPending()
+    {
+        return $this->status == self::STATUS_PENDING;
+    }
 
-	/**
-	 * Is this refund processing?
-	 *
-	 * @return bool
-	 */
-	public function isProcessing ()
-	{
-		return $this->status == self::STATUS_PROCESSING;
-	}
+    /**
+     * Is this refund processing?
+     *
+     * @return bool
+     */
+    public function isProcessing()
+    {
+        return $this->status == self::STATUS_PROCESSING;
+    }
 
-	/**
-	 * Is this refund transferred to consumer?
-	 *
-	 * @return bool
-	 */
-	public function isTransferred ()
-	{
-		return $this->status == self::STATUS_REFUNDED;
-	}
+    /**
+     * Is this refund transferred to consumer?
+     *
+     * @return bool
+     */
+    public function isTransferred()
+    {
+        return $this->status == self::STATUS_REFUNDED;
+    }
 }

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright (c) 2013, Mollie B.V.
  * All rights reserved.
@@ -31,25 +32,25 @@
  */
 class Mollie_API_Object_Issuer
 {
-	/**
-	 * Id of the issuer.
-	 *
-	 * @var string
-	 */
-	public $id;
+    /**
+     * Id of the issuer.
+     *
+     * @var string
+     */
+    public $id;
 
-	/**
-	 * Name of the issuer.
-	 *
-	 * @var string
-	 */
-	public $name;
+    /**
+     * Name of the issuer.
+     *
+     * @var string
+     */
+    public $name;
 
-	/**
-	 * The payment method this issuer belongs to.
-	 *
-	 * @see Mollie_API_Object_Method
-	 * @var string
-	 */
-	public $method;
+    /**
+     * The payment method this issuer belongs to.
+     *
+     * @see Mollie_API_Object_Method
+     * @var string
+     */
+    public $method;
 }

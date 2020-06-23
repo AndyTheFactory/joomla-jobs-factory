@@ -1,195 +1,191 @@
 <?php
-	/**------------------------------------------------------------------------
-	 * thefactory - The Factory Class Library - v 3.0.0
-	 * ------------------------------------------------------------------------
-	 *
-	 * @author    thePHPfactory
-	 * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
-	 * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
-	 *            Websites: http://www.thePHPfactory.com
-	 *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
-	 * @build     : 01/04/2012
-	 * @package   : thefactory
-	 * @subpackage: payments
-	 *            -------------------------------------------------------------------------*/
+/**------------------------------------------------------------------------
+ * thefactory - The Factory Class Library - v 3.0.0
+ * ------------------------------------------------------------------------
+ *
+ * @author    thePHPfactory
+ * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
+ * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
+ *            Websites: http://www.thePHPfactory.com
+ *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
+ * @build     : 01/04/2012
+ * @package   : thefactory
+ * @subpackage: payments
+ *            -------------------------------------------------------------------------*/
 
-	defined('_JEXEC') or die('Restricted access');
+defined('_JEXEC') or die('Restricted access');
 
-	/**
-	 * Class JTheFactoryPaymentsController
-	 */
-	class JTheFactoryPaymentsController extends JTheFactoryController
-	{
-		/**
-		 * name
-		 *
-		 * @var string
-		 */
-		var $name = 'Payments';
-		/**
-		 * _name
-		 *
-		 * @var string
-		 */
-		var $_name = 'Payments';
+/**
+ * Class JTheFactoryPaymentsController
+ */
+class JTheFactoryPaymentsController extends JTheFactoryController
+{
+    /**
+     * name
+     *
+     * @var string
+     */
+    var $name = 'Payments';
 
-		/**
-		 *
-		 */
-		public function __construct()
-		{
-			parent::__construct();
-		}
+    /**
+     * _name
+     *
+     * @var string
+     */
+    var $_name = 'Payments';
 
-		/**
-		 * Listing
-		 *
-		 */
-		public function Listing()
-		{
+    /**
+     *
+     */
+    public function __construct()
+    {
+        parent::__construct();
+    }
 
-			$app             = JFactory::getApplication();
-			$cfg             = JTheFactoryHelper::getConfig();
-			$filter_username = $app->getUserStateFromRequest(APP_EXTENSION . "_payments." . 'filter_username', 'filter_username', '', 'string');
+    /**
+     * Listing
+     *
+     */
+    public function Listing()
+    {
+        $app = JFactory::getApplication();
+        $cfg = JTheFactoryHelper::getConfig();
+        $filter_username = $app->getUserStateFromRequest(APP_EXTENSION . "_payments." . 'filter_username', 'filter_username', '', 'string');
 
-			$model = JModelLegacy::getInstance('Payments', 'JTheFactoryModel');
-			$rows  = $model->getPaymentsList($filter_username);
+        $model = JModelLegacy::getInstance('Payments', 'JTheFactoryModel');
+        $rows = $model->getPaymentsList($filter_username);
 
-			$view                  = $this->getView('paylog');
-			$view->cfg             = $cfg;
-			$view->payments        = $rows;
-			$view->pagination      = $model->get('pagination');
-			$view->filter_username = $filter_username;
+        $view = $this->getView('paylog');
+        $view->cfg = $cfg;
+        $view->payments = $rows;
+        $view->pagination = $model->get('pagination');
+        $view->filter_username = $filter_username;
 
-			$view->sortDirection = $model->getState('list.direction');
-			$view->sortColumn    = $model->getState('list.ordering');
+        $view->sortDirection = $model->getState('list.direction');
+        $view->sortColumn = $model->getState('list.ordering');
 
-			$view->display('list');
+        $view->display('list');
+    }
 
-		}
+    /**
+     * ViewDetails
+     *
+     */
+    public function ViewDetails()
+    {
+        $cfg = JTheFactoryHelper::getConfig();
+        $paylog = JTable::getInstance('PaymentLogTable', 'JTheFactory');
+        $paylogid = JFactory::getApplication()->input->getInt('id', 0);
 
-		/**
-		 * ViewDetails
-		 *
-		 */
-		public function ViewDetails()
-		{
-			$cfg      = JTheFactoryHelper::getConfig();
-			$paylog   = JTable::getInstance('PaymentLogTable', 'JTheFactory');
-			$paylogid = JFactory::getApplication()->input->getInt('id', 0);
+        if (!$paylogid || !$paylog->load($paylogid)) {
+            $this->setRedirect('index.php?option=' . APP_EXTENSION . '&task=payments.listing', JText::_("FACTORY_PAYMENT_DOES_NOT_EXIST"));
 
-			if (!$paylogid || !$paylog->load($paylogid)) {
-				$this->setRedirect('index.php?option=' . APP_EXTENSION . '&task=payments.listing', JText::_("FACTORY_PAYMENT_DOES_NOT_EXIST"));
+            return;
+        }
 
-				return;
-			}
+        $user = JFactory::getUser($paylog->userid);
 
-			$user = JFactory::getUser($paylog->userid);
+        $view = $this->getView('paylog');
+        $view->cfg = $cfg;
+        $view->user = $user;
+        $view->paylog = $paylog;
 
-			$view         = $this->getView('paylog');
-			$view->cfg    = $cfg;
-			$view->user   = $user;
-			$view->paylog = $paylog;
+        $view->display('details');
+    }
 
-			$view->display('details');
+    /**
+     * Manual payment confirmation
+     */
+    public function Confirm()
+    {
+        $paylogid = JFactory::getApplication()->input->get('id', [], 'array');
+        if (is_array($paylogid)) $paylogid = $paylogid[0];
 
-		}
+        $paylog = JTable::getInstance('PaymentLogTable', 'JTheFactory');
 
-		/**
-		 * Manual payment confirmation
-		 */
-		public function Confirm()
-		{
-			$paylogid = JFactory::getApplication()->input->get('id', array(), 'array');
-			if (is_array($paylogid)) $paylogid = $paylogid[0];
+        if (!$paylogid || !$paylog->load($paylogid)) {
+            $this->setRedirect('index.php?option=' . APP_EXTENSION . '&task=payments.listing', JText::_("FACTORY_PAYMENT_DOES_NOT_EXIST"));
 
-			$paylog = JTable::getInstance('PaymentLogTable', 'JTheFactory');
+            return;
+        }
 
-			if (!$paylogid || !$paylog->load($paylogid)) {
-				$this->setRedirect('index.php?option=' . APP_EXTENSION . '&task=payments.listing', JText::_("FACTORY_PAYMENT_DOES_NOT_EXIST"));
+        if ($paylog->status == 'ok') {
+            $this->setRedirect('index.php?option=' . APP_EXTENSION . '&task=payments.viewdetails&id=' . $paylogid, JText::_("FACTORY_PAYMENT_ALREADY_CONFIRMED"));
 
-				return;
-			}
+            return;
+        }
+        $paylog->status = 'ok';
+        $paylog->store();
 
-			if ($paylog->status == 'ok') {
-				$this->setRedirect('index.php?option=' . APP_EXTENSION . '&task=payments.viewdetails&id=' . $paylogid, JText::_("FACTORY_PAYMENT_ALREADY_CONFIRMED"));
+        $order = JTable::getInstance('OrdersTable', 'JTheFactory');
 
-				return;
-			}
-			$paylog->status = 'ok';
-			$paylog->store();
+        if (!$paylog->orderid) {
+            //Still no order attached to this payment?
+            $error = JText::_('FACTORY_PAYMENT_DID_NOT_MATCH_AN_ORDER');
+            JTheFactoryEventsHelper::triggerEvent('onPaymentIPNError', [$paylog, $error]);
+            exit;
+        }
 
-			$order = JTable::getInstance('OrdersTable', 'JTheFactory');
+        if (!$order->load($paylog->orderid)) {
+            //Still no order attached to this payment?
+            $error = JText::_('FACTORY_PAYMENT_DID_NOT_MATCH_AN_ORDER');
+            JTheFactoryEventsHelper::triggerEvent('onPaymentIPNError', [$paylog, $error]);
+            exit;
+        }
 
-			if (!$paylog->orderid) {
-				//Still no order attached to this payment?
-				$error = JText::_('FACTORY_PAYMENT_DID_NOT_MATCH_AN_ORDER');
-				JTheFactoryEventsHelper::triggerEvent('onPaymentIPNError', array($paylog, $error));
-				exit;
-			}
+        $date = new JDate();
+        $order->modifydate = $date->toSQL();
 
-			if (!$order->load($paylog->orderid)) {
-				//Still no order attached to this payment?
-				$error = JText::_('FACTORY_PAYMENT_DID_NOT_MATCH_AN_ORDER');
-				JTheFactoryEventsHelper::triggerEvent('onPaymentIPNError', array($paylog, $error));
-				exit;
-			}
+        if ($paylog->status == 'ok') $order->status = 'C';
+        $order->paylogid = $paylog->id;
+        $order->store();
+        JTheFactoryEventsHelper::triggerEvent('onPaymentForOrder', [$paylog, $order]);
 
-			$date              = new JDate();
-			$order->modifydate = $date->toSQL();
+        $this->setRedirect('index.php?option=' . APP_EXTENSION . '&task=payments.viewdetails&id=' . $paylogid, JText::_("FACTORY_PAYMENT_CONFIRMED"));
+    }
 
-			if ($paylog->status == 'ok') $order->status = 'C';
-			$order->paylogid = $paylog->id;
-			$order->store();
-			JTheFactoryEventsHelper::triggerEvent('onPaymentForOrder', array($paylog, $order));
+    /**
+     * NewPayment
+     *
+     */
+    public function NewPayment()
+    {
+        $view = $this->getView('paylog');
+        $currency = JModelLegacy::getInstance('currency', 'JTheFactoryModel');
 
-			$this->setRedirect('index.php?option=' . APP_EXTENSION . '&task=payments.viewdetails&id=' . $paylogid, JText::_("FACTORY_PAYMENT_CONFIRMED"));
+        $view->default_currency = $currency->getDefault();
+        $view->display('new');
+    }
 
+    /**
+     * SavePayment
+     *
+     */
+    public function SavePayment()
+    {
+        $input = JFactory::getApplication()->input;
+        $userid = $input->getInt('userid', 0);
+        $amount = $input->getFloat('amount', 0);
+        $currency = $input->getString('currency', '');
+        $refnumber = $input->getString('refnumber', '');
+        $paymentstatus = $input->getString('paymentstatus', '');
 
-		}
+        $paylog = JTable::getInstance('PaymentLogTable', 'JTheFactory');
+        $date = new JDate();
+        $paylog->date = $date->toSQL();
+        $paylog->amount = $amount;
+        $paylog->currency = $currency;
+        $paylog->refnumber = $refnumber;
+        $paylog->invoice = -1;
+        $paylog->status = $paymentstatus;
+        $paylog->userid = $userid;
+        $paylog->payment_method = 'manual_payment';
+        $paylog->store();
 
-		/**
-		 * NewPayment
-		 *
-		 */
-		public function NewPayment()
-		{
-			$view = $this->getView('paylog');            
-			$currency = JModelLegacy::getInstance('currency', 'JTheFactoryModel');
-            
-            $view->default_currency=$currency->getDefault();
-			$view->display('new');
-		}
-
-		/**
-		 * SavePayment
-		 *
-		 */
-		public function SavePayment()
-		{
-			$input         = JFactory::getApplication()->input;
-			$userid        = $input->getInt('userid', 0);
-			$amount        = $input->getFloat('amount', 0);
-			$currency      = $input->getString('currency', '');
-			$refnumber     = $input->getString('refnumber', '');
-			$paymentstatus = $input->getString('paymentstatus', '');
-
-			$paylog                 = JTable::getInstance('PaymentLogTable', 'JTheFactory');
-			$date                   = new JDate();
-			$paylog->date           = $date->toSQL();
-			$paylog->amount         = $amount;
-			$paylog->currency       = $currency;
-			$paylog->refnumber      = $refnumber;
-			$paylog->invoice        = -1;
-			$paylog->status         = $paymentstatus;
-			$paylog->userid         = $userid;
-			$paylog->payment_method = 'manual_payment';
-			$paylog->store();
-
-			if ($paylog->status == 'ok') {
-				$model = JModelLegacy::getInstance('Balance', 'JTheFactoryModel');
-				$model->increaseBalance($amount, $userid);
-			}
-			$this->setRedirect('index.php?option=' . APP_EXTENSION . '&task=payments.listing', JText::_("FACTORY_PAYMENT_SAVED_USER_ACCOUNT_CREDITED"));
-		}
-	}
+        if ($paylog->status == 'ok') {
+            $model = JModelLegacy::getInstance('Balance', 'JTheFactoryModel');
+            $model->increaseBalance($amount, $userid);
+        }
+        $this->setRedirect('index.php?option=' . APP_EXTENSION . '&task=payments.listing', JText::_("FACTORY_PAYMENT_SAVED_USER_ACCOUNT_CREDITED"));
+    }
+}

@@ -1,6 +1,6 @@
 <?php
-    defined('_JEXEC') or die('Restricted access');
-    /** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
+defined('_JEXEC') or die('Restricted access');
+/** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
 /**
  * Smarty plugin
  * @package Smarty
@@ -26,11 +26,13 @@ function smarty_compiler_assign($tag_attrs, &$compiler)
 
     if (!isset($_params['var'])) {
         $compiler->_syntax_error("assign: missing 'var' parameter", E_USER_WARNING);
+
         return;
     }
 
     if (!isset($_params['value'])) {
         $compiler->_syntax_error("assign: missing 'value' parameter", E_USER_WARNING);
+
         return;
     }
 

@@ -1,6 +1,6 @@
 <?php
-    defined('_JEXEC') or die('Restricted access');
-    /** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
+defined('_JEXEC') or die('Restricted access');
+/** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
 
 /**
  * Smarty plugin
@@ -22,19 +22,22 @@
 
 function smarty_core_rmdir($params, &$smarty)
 {
-   if(!isset($params['level'])) { $params['level'] = 1; }
-   if(!isset($params['exp_time'])) { $params['exp_time'] = null; }
+    if (!isset($params['level'])) {
+        $params['level'] = 1;
+    }
+    if (!isset($params['exp_time'])) {
+        $params['exp_time'] = null;
+    }
 
-   if($_handle = @opendir($params['dirname'])) {
-
+    if ($_handle = @opendir($params['dirname'])) {
         while (false !== ($_entry = readdir($_handle))) {
             if ($_entry != '.' && $_entry != '..') {
                 if (@is_dir($params['dirname'] . DIRECTORY_SEPARATOR . $_entry)) {
-                    $_params = array(
-                        'dirname' => $params['dirname'] . DIRECTORY_SEPARATOR . $_entry,
-                        'level' => $params['level'] + 1,
-                        'exp_time' => $params['exp_time']
-                    );
+                    $_params = [
+                        'dirname'  => $params['dirname'] . DIRECTORY_SEPARATOR . $_entry,
+                        'level'    => $params['level'] + 1,
+                        'exp_time' => $params['exp_time'],
+                    ];
                     smarty_core_rmdir($_params, $smarty);
                 }
                 else {
@@ -43,13 +46,13 @@ function smarty_core_rmdir($params, &$smarty)
             }
         }
         closedir($_handle);
-   }
+    }
 
-   if ($params['level']) {
-       return @rmdir($params['dirname']);
-   }
-   return (bool)$_handle;
+    if ($params['level']) {
+        return @rmdir($params['dirname']);
+    }
 
+    return (bool)$_handle;
 }
 
 /* vim: set expandtab: */

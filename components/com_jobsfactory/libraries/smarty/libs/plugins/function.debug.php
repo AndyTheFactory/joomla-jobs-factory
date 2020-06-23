@@ -1,12 +1,11 @@
 <?php
-    defined('_JEXEC') or die('Restricted access');
-    /** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
+defined('_JEXEC') or die('Restricted access');
+/** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
 /**
  * Smarty plugin
  * @package Smarty
  * @subpackage plugins
  */
-
 
 /**
  * Smarty {debug} function plugin
@@ -29,6 +28,7 @@ function smarty_function_debug($params, &$smarty)
         $smarty->assign('_smarty_debug_output', $params['output']);
     }
     require_once(SMARTY_CORE_DIR . 'core.display_debug_console.php');
+
     return smarty_core_display_debug_console(null, $smarty);
 }
 

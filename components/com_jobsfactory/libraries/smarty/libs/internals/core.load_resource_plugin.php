@@ -1,6 +1,6 @@
 <?php
-    defined('_JEXEC') or die('Restricted access');
-    /** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
+defined('_JEXEC') or die('Restricted access');
+/** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
 
 /**
  * Smarty plugin
@@ -56,19 +56,21 @@ function smarty_core_load_resource_plugin($params, &$smarty)
         /*
          * Locate functions that we require the plugin to provide.
          */
-        $_resource_ops = array('source', 'timestamp', 'secure', 'trusted');
-        $_resource_funcs = array();
+        $_resource_ops = ['source', 'timestamp', 'secure', 'trusted'];
+        $_resource_funcs = [];
         foreach ($_resource_ops as $_op) {
             $_plugin_func = 'smarty_resource_' . $params['type'] . '_' . $_op;
             if (!function_exists($_plugin_func)) {
                 $smarty->_trigger_fatal_error("[plugin] function $_plugin_func() not found in $_plugin_file", null, null, __FILE__, __LINE__);
+
                 return;
-            } else {
+            }
+            else {
                 $_resource_funcs[] = $_plugin_func;
             }
         }
 
-        $smarty->_plugins['resource'][$params['type']] = array($_resource_funcs, true);
+        $smarty->_plugins['resource'][$params['type']] = [$_resource_funcs, true];
     }
 }
 

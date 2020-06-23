@@ -1,13 +1,12 @@
 <?php
-    defined('_JEXEC') or die('Restricted access');
-    /** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
+defined('_JEXEC') or die('Restricted access');
+/** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
 
 /**
  * Smarty plugin
  * @package Smarty
  * @subpackage plugins
  */
-
 
 /**
  * Smarty debug_print_var modifier plugin
@@ -25,11 +24,11 @@
  */
 function smarty_modifier_debug_print_var($var, $depth = 0, $length = 40)
 {
-    $_replace = array(
+    $_replace = [
         "\n" => '<i>\n</i>',
         "\r" => '<i>\r</i>',
-        "\t" => '<i>\t</i>'
-    );
+        "\t" => '<i>\t</i>',
+    ];
 
     switch (gettype($var)) {
         case 'array' :
@@ -38,7 +37,7 @@ function smarty_modifier_debug_print_var($var, $depth = 0, $length = 40)
                 $results .= '<br>' . str_repeat('&nbsp;', $depth * 2)
                     . '<b>' . strtr($curr_key, $_replace) . '</b> =&gt; '
                     . smarty_modifier_debug_print_var($curr_val, ++$depth, $length);
-                    $depth--;
+                $depth--;
             }
             break;
         case 'object' :
@@ -48,7 +47,7 @@ function smarty_modifier_debug_print_var($var, $depth = 0, $length = 40)
                 $results .= '<br>' . str_repeat('&nbsp;', $depth * 2)
                     . '<b> -&gt;' . strtr($curr_key, $_replace) . '</b> = '
                     . smarty_modifier_debug_print_var($curr_val, ++$depth, $length);
-                    $depth--;
+                $depth--;
             }
             break;
         case 'boolean' :
@@ -56,30 +55,33 @@ function smarty_modifier_debug_print_var($var, $depth = 0, $length = 40)
         case 'resource' :
             if (true === $var) {
                 $results = 'true';
-            } elseif (false === $var) {
+            }
+            elseif (false === $var) {
                 $results = 'false';
-            } elseif (null === $var) {
+            }
+            elseif (null === $var) {
                 $results = 'null';
-            } else {
-                $results = htmlspecialchars((string) $var);
+            }
+            else {
+                $results = htmlspecialchars((string)$var);
             }
             $results = '<i>' . $results . '</i>';
             break;
         case 'integer' :
         case 'float' :
-            $results = htmlspecialchars((string) $var);
+            $results = htmlspecialchars((string)$var);
             break;
         case 'string' :
             $results = strtr($var, $_replace);
-            if (strlen($var) > $length ) {
+            if (strlen($var) > $length) {
                 $results = substr($var, 0, $length - 3) . '...';
             }
             $results = htmlspecialchars('"' . $results . '"');
             break;
         case 'unknown type' :
         default :
-            $results = strtr((string) $var, $_replace);
-            if (strlen($results) > $length ) {
+            $results = strtr((string)$var, $_replace);
+            if (strlen($results) > $length) {
                 $results = substr($results, 0, $length - 3) . '...';
             }
             $results = htmlspecialchars($results);

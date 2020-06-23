@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright (c) 2015, Mollie B.V.
  * All rights reserved.
@@ -29,29 +30,29 @@
  * @copyright   Mollie B.V.
  * @link        https://www.mollie.com
  *
- * @method Mollie_API_Object_Organization[]|Mollie_API_Object_List all($offset = 0, $limit = 0, array $filters = array())
- * @method Mollie_API_Object_Organization get($id, array $filters = array())
+ * @method Mollie_API_Object_Organization[]|Mollie_API_Object_List all($offset = 0, $limit = 0, array $filters = [])
+ * @method Mollie_API_Object_Organization get($id, array $filters = [])
  */
 class Mollie_API_Resource_Organizations extends Mollie_API_Resource_Base
 {
-	/**
-	 * @return Mollie_API_Object_Organization
-	 */
-	protected function getResourceObject ()
-	{
-		return new Mollie_API_Object_Organization;
-	}
+    /**
+     * Retrieve information on the currently logged in organization.
+     *
+     * Will throw a Mollie_API_Exception if the resource cannot be found.
+     *
+     * @return Mollie_API_Object_Organization
+     * @throws Mollie_API_Exception
+     */
+    public function me()
+    {
+        return $this->get('me');
+    }
 
-	/**
-	 * Retrieve information on the currently logged in organization.
-	 *
-	 * Will throw a Mollie_API_Exception if the resource cannot be found.
-	 *
-	 * @return Mollie_API_Object_Organization
-	 * @throws Mollie_API_Exception
-	 */
-	public function me ()
-	{
-		return $this->get('me');
-	}
+    /**
+     * @return Mollie_API_Object_Organization
+     */
+    protected function getResourceObject()
+    {
+        return new Mollie_API_Object_Organization;
+    }
 }

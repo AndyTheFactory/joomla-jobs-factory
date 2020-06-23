@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<extension method = "upgrade" type = "gateway" folder = "pay_authnet">
-	<license>http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL</license>
-	<name>Authorize.Net Payment Gateway</name>
+<extension method="upgrade" type="gateway" folder="pay_authnet">
+    <license>http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL</license>
+    <name>Authorize.Net Payment Gateway</name>
 </extension>

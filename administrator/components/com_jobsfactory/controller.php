@@ -1,14 +1,14 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
  * Websites: http://www.thePHPfactory.com
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
@@ -21,9 +21,8 @@ class JJobsfactoryAdminController extends JControllerLegacy
         if (file_exists(JPATH_COMPONENT_ADMINISTRATOR . DS . 'toolbar.admin.php'))
             require_once JPATH_COMPONENT_ADMINISTRATOR . DS . 'toolbar.admin.php';
 
-        if (file_exists(JPATH_COMPONENT_ADMINISTRATOR . DS . 'helpers'. DS. 'jobsfactory.php'))
-            require_once JPATH_COMPONENT_ADMINISTRATOR . DS . 'helpers'. DS. 'jobsfactory.php';
-
+        if (file_exists(JPATH_COMPONENT_ADMINISTRATOR . DS . 'helpers' . DS . 'jobsfactory.php'))
+            require_once JPATH_COMPONENT_ADMINISTRATOR . DS . 'helpers' . DS . 'jobsfactory.php';
 
         $lang = JFactory::getLanguage();
         $lang->load('com_jobsfactory.sys');
@@ -39,16 +38,15 @@ class JJobsfactoryAdminController extends JControllerLegacy
 
     function Jobs()
     {
-
-        $app    = JFactory::getApplication();
-        $db     = JFactory::getDbo();
-        $query  = $db->getQuery(true);
-        $cfg    = JTheFactoryHelper::getConfig();
+        $app = JFactory::getApplication();
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
+        $cfg = JTheFactoryHelper::getConfig();
 
         if ($cfg->admin_approval) {
             JToolBarHelper::custom('approve_toggle', 'apply', 'apply', JText::_('COM_JOBS_TOGGLE_APPROVAL_STATUS'), true);
         }
-        $where = array();
+        $where = [];
 
         $context = 'com_jobsfactory.jobs';
         $reset = JFactory::getApplication()->input->getInt('reset');
@@ -58,7 +56,8 @@ class JJobsfactoryAdminController extends JControllerLegacy
             $filter_authorid = '';
             $filter_approved = '';
             $search = '';
-        } else {
+        }
+        else {
             $filter_authorid = $app->getUserStateFromRequest($context . 'filter_authorid', 'filter_authorid', '', 'string');
             $filter_approved = $app->getUserStateFromRequest($context . 'filter_approved', 'filter_approved', '', 'string');
             $search = $app->getUserStateFromRequest($context . 'search', 'search', '', 'string');
@@ -136,12 +135,12 @@ class JJobsfactoryAdminController extends JControllerLegacy
 
     function Approve_Toggle()
     {
-        $db     = JFactory::getDbo();
-        $query  = $db->getQuery(true);
-        $cid    = $this->input->get('cid', array(), 'array');
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
+        $cid = $this->input->get('cid', [], 'array');
 
         if (empty($cid)) {
-            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"),'warning');
+            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"), 'warning');
         }
 
         $cids = implode(',', $cid);
@@ -151,27 +150,26 @@ class JJobsfactoryAdminController extends JControllerLegacy
             ' WHERE id IN ( ' . $cids . ' ) ';
         $db->setQuery($query);
 
-        try
-        {
-        	$db->execute();
+        try {
+            $db->execute();
         }
-        catch (RuntimeException $e)
-        {
-        	JFactory::getApplication()->enqueueMessage($e->getMessage(),'error');
-        	return false;
+        catch (RuntimeException $e) {
+            JFactory::getApplication()->enqueueMessage($e->getMessage(), 'error');
+
+            return false;
         }
         $total = $db->getAffectedRows();
         $msg = JText::sprintf('%s Item(s) Affected', $total);
 
         $job = JTable::getInstance('jobs', 'Table');
-        foreach ($cid as $id)
-        {
+        foreach ($cid as $id) {
             $job->load($id);
             $user = JFactory::getUser($job->userid);
             if ($job->approved) {
-                $job->SendMails(array($user), 'admin_job_approved');
-            } else {
-                $job->SendMails(array($user), 'admin_job_unapproved');
+                $job->SendMails([$user], 'admin_job_approved');
+            }
+            else {
+                $job->SendMails([$user], 'admin_job_unapproved');
             }
         }
 
@@ -183,9 +181,9 @@ class JJobsfactoryAdminController extends JControllerLegacy
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
 
-        $cid    = $this->input->get('cid', array(), 'array');
+        $cid = $this->input->get('cid', [], 'array');
         if (empty($cid)) {
-            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"),'warning');
+            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"), 'warning');
         }
 
         $cids = implode(',', $cid);
@@ -195,14 +193,13 @@ class JJobsfactoryAdminController extends JControllerLegacy
             ' WHERE id IN ( ' . $cids . ' ) ';
         $db->setQuery($query);
 
-        try
-        {
-        	$db->execute();
+        try {
+            $db->execute();
         }
-        catch (RuntimeException $e)
-        {
-        	JFactory::getApplication()->enqueueMessage($e->getMessage(),'error');
-        	return false;
+        catch (RuntimeException $e) {
+            JFactory::getApplication()->enqueueMessage($e->getMessage(), 'error');
+
+            return false;
         }
         $total = $db->getAffectedRows();
         $msg = JText::sprintf('%s Item(s) successfully Published', $total);
@@ -211,12 +208,12 @@ class JJobsfactoryAdminController extends JControllerLegacy
 
     function Unpublish()
     {
-        $db     = JFactory::getDbo();
-        $query  = $db->getQuery(true);
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
 
-        $cid    = $this->input->get('cid', array(), 'array');
+        $cid = $this->input->get('cid', [], 'array');
         if (empty($cid)) {
-            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"),'warning');
+            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"), 'warning');
         }
 
         $cids = implode(',', $cid);
@@ -226,14 +223,13 @@ class JJobsfactoryAdminController extends JControllerLegacy
             ' WHERE id IN ( ' . $cids . ' ) ';
         $db->setQuery($query);
 
-        try
-        {
-        	$db->execute();
+        try {
+            $db->execute();
         }
-        catch (RuntimeException $e)
-        {
-        	JFactory::getApplication()->enqueueMessage($e->getMessage(),'error');
-        	return false;
+        catch (RuntimeException $e) {
+            JFactory::getApplication()->enqueueMessage($e->getMessage(), 'error');
+
+            return false;
         }
         $total = $db->getAffectedRows();
         $msg = JText::sprintf('%s Item(s) successfully Unpublished', $total);
@@ -242,12 +238,12 @@ class JJobsfactoryAdminController extends JControllerLegacy
 
     function Block()
     {
-        $db     = JFactory::getDbo();
-        $query  = $db->getQuery(true);
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
 
-        $cid    = $this->input->get('cid', array(), 'array');
+        $cid = $this->input->get('cid', [], 'array');
         if (empty($cid)) {
-            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"),'warning');
+            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"), 'warning');
         }
         $cids = implode(',', $cid);
 
@@ -256,23 +252,21 @@ class JJobsfactoryAdminController extends JControllerLegacy
             ' WHERE id IN ( ' . $cids . ' ) ';
         $db->setQuery($query);
 
-        try
-        {
-        	$db->execute();
+        try {
+            $db->execute();
         }
-        catch (RuntimeException $e)
-        {
-        	JFactory::getApplication()->enqueueMessage($e->getMessage(),'error');
-        	return false;
+        catch (RuntimeException $e) {
+            JFactory::getApplication()->enqueueMessage($e->getMessage(), 'error');
+
+            return false;
         }
         $total = $db->getAffectedRows();
 
         $job = JTable::getInstance('jobs', 'Table');
-        foreach ($cid as $id)
-        {
+        foreach ($cid as $id) {
             $job->load($id);
             $user = JFactory::getUser($job->userid);
-            $job->SendMails(array($user), 'job_admin_close_job');
+            $job->SendMails([$user], 'job_admin_close_job');
         }
 
         $msg = JText::sprintf('%s Item(s) successfully Banned', $total);
@@ -281,12 +275,12 @@ class JJobsfactoryAdminController extends JControllerLegacy
 
     function Unblock()
     {
-        $db     = JFactory::getDbo();
-        $query  = $db->getQuery(true);
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
 
-        $cid    = $this->input->get('cid', array(), 'array');
+        $cid = $this->input->get('cid', [], 'array');
         if (empty($cid)) {
-            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"),'warning');
+            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"), 'warning');
         }
         $cids = implode(',', $cid);
 
@@ -295,14 +289,13 @@ class JJobsfactoryAdminController extends JControllerLegacy
             ' WHERE id IN ( ' . $cids . ' ) ';
         $db->setQuery($query);
 
-        try
-        {
-        	$db->execute();
+        try {
+            $db->execute();
         }
-        catch (RuntimeException $e)
-        {
-        	JFactory::getApplication()->enqueueMessage($e->getMessage(),'error');
-        	return false;
+        catch (RuntimeException $e) {
+            JFactory::getApplication()->enqueueMessage($e->getMessage(), 'error');
+
+            return false;
         }
 
         $total = $db->getAffectedRows();
@@ -315,9 +308,9 @@ class JJobsfactoryAdminController extends JControllerLegacy
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
 
-        $cid    = $this->input->get('cid', array(), 'array');
+        $cid = $this->input->get('cid', [], 'array');
         if (empty($cid)) {
-            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"),'warning');
+            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"), 'warning');
         }
         $cids = implode(',', $cid);
 
@@ -326,14 +319,13 @@ class JJobsfactoryAdminController extends JControllerLegacy
             ' WHERE id IN ( ' . $cids . ' ) ';
         $db->setQuery($query);
 
-        try
-        {
-        	$db->execute();
+        try {
+            $db->execute();
         }
-        catch (RuntimeException $e)
-        {
-        	JFactory::getApplication()->enqueueMessage($e->getMessage(),'error');
-        	return false;
+        catch (RuntimeException $e) {
+            JFactory::getApplication()->enqueueMessage($e->getMessage(), 'error');
+
+            return false;
         }
 
         $total = $db->getAffectedRows();
@@ -346,9 +338,9 @@ class JJobsfactoryAdminController extends JControllerLegacy
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
 
-        $cid    = $this->input->get('cid', array(), 'array');
+        $cid = $this->input->get('cid', [], 'array');
         if (empty($cid)) {
-            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"),'warning');
+            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"), 'warning');
         }
         $cids = implode(',', $cid);
 
@@ -357,14 +349,13 @@ class JJobsfactoryAdminController extends JControllerLegacy
             ' WHERE id IN ( ' . $cids . ' ) ';
         $db->setQuery($query);
 
-        try
-        {
-        	$db->execute();
+        try {
+            $db->execute();
         }
-        catch (RuntimeException $e)
-        {
-        	JFactory::getApplication()->enqueueMessage($e->getMessage(),'error');
-        	return false;
+        catch (RuntimeException $e) {
+            JFactory::getApplication()->enqueueMessage($e->getMessage(), 'error');
+
+            return false;
         }
         $total = $db->getAffectedRows();
         $msg = JText::sprintf('%s Item(s) successfully opened', $total);
@@ -373,14 +364,13 @@ class JJobsfactoryAdminController extends JControllerLegacy
 
     function Remove()
     {
-        $cid    = $this->input->get('cid', array(0), 'array');
+        $cid = $this->input->get('cid', [0], 'array');
         if (empty($cid)) {
-            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"),'warning');
+            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"), 'warning');
         }
 
         $job = JTable::getInstance('jobs', 'Table');
-        foreach ($cid as $id)
-        {
+        foreach ($cid as $id) {
             $job->load($id);
             $job->delete($id);
         }
@@ -389,14 +379,13 @@ class JJobsfactoryAdminController extends JControllerLegacy
 
     function RemoveUser()
     {
-        $cid    = $this->input->get('cid', array(0), 'array');
+        $cid = $this->input->get('cid', [0], 'array');
         if (empty($cid)) {
-            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"),'warning');
+            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"), 'warning');
         }
 
         $job = JTable::getInstance('users', 'Table');
-        foreach ($cid as $id)
-        {
+        foreach ($cid as $id) {
             $job->load($id);
             $job->delete($id);
         }
@@ -405,14 +394,14 @@ class JJobsfactoryAdminController extends JControllerLegacy
 
     function Edit()
     {
-        $cfg    = JTheFactoryHelper::getConfig();
-        $cid    = $this->input->get('cid', array(0), 'array');
+        $cfg = JTheFactoryHelper::getConfig();
+        $cid = $this->input->get('cid', [0], 'array');
         if (empty($cid)) {
-            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"),'warning');
+            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"), 'warning');
         }
 
         $view = $this->getView('job', 'html');
-        \Joomla\Utilities\ArrayHelper::toInteger($cid, array(0));
+        \Joomla\Utilities\ArrayHelper::toInteger($cid, [0]);
 
         $row = JTable::getInstance('jobs', 'Table');
         $row->load($cid[0]);
@@ -426,21 +415,22 @@ class JJobsfactoryAdminController extends JControllerLegacy
         // requested experience
         $assignedStr = $row->getRequestedExperiences($row);
         if (!empty($assignedStr)) {
-           $assigned = explode(',', $assignedStr);
-        } else {
-           $assigned[] = '1';
+            $assigned = explode(',', $assignedStr);
+        }
+        else {
+            $assigned[] = '1';
         }
 
-        $lists['experience_request'] = JHtml::_('experiencelevel.selectlist','experience_request[]','style="width:200px" multiple="multiple" size=7', $assigned);
-        $lists['studies_request']  = JHtml::_('studieslevel.selectlist', 'studies_request', '', $row->studies_request);
+        $lists['experience_request'] = JHtml::_('experiencelevel.selectlist', 'experience_request[]', 'style="width:200px" multiple="multiple" size=7', $assigned);
+        $lists['studies_request'] = JHtml::_('studieslevel.selectlist', 'studies_request', '', $row->studies_request);
 
         $scripttoggle = 'onchange="if(this.value==\'0\') { document.getElementById(\'countrylist\').style.display=\'none\';
                     document.getElementById(\'statelist\').style.display=\'none\'; } else { document.getElementById(\'countrylist\').style.display=\'\';
                     document.getElementById(\'statelist\').style.display=\'\'; } "
                    ';
 
-        if (($cfg->enable_location_management) || ($row->id && $row->job_country) ) {
-           $lists['use_location'] = JHtml::_('jobuselocation.selectlist', 'use_location', $scripttoggle, 1);
+        if (($cfg->enable_location_management) || ($row->id && $row->job_country)) {
+            $lists['use_location'] = JHtml::_('jobuselocation.selectlist', 'use_location', $scripttoggle, 1);
         }
         else
             $lists['use_location'] = JHtml::_('jobuselocation.selectlist', 'use_location', $scripttoggle, 0);
@@ -455,13 +445,15 @@ class JJobsfactoryAdminController extends JControllerLegacy
 
             if ($cid[0] && $row->job_cityid) {
                 $lists['cities'] = JHtml::_('factorycity.select', 'job_cityid', "", $row->job_cityid, false);
-            } else {
+            }
+            else {
                 if ($cid[0] && $row->job_cityname)
                     $lists['cities'] = $row->job_cityname;
                 else
                     $lists['cities'] = JHtml::_('factorycity.select', 'job_cityid', "", '', false);
             }
-        } else {
+        }
+        else {
             $lists['cities'] = $row->job_cityname;
         }
 
@@ -484,53 +476,43 @@ class JJobsfactoryAdminController extends JControllerLegacy
         $view->cfg = $cfg;
         $view->fields = $fields;
 
-		if (isset($lists["featured"]))
-		{
-			$view->featured = $lists["featured"];
-		}
+        if (isset($lists["featured"])) {
+            $view->featured = $lists["featured"];
+        }
 
-		if (isset($lists["category"]))
-		{
-			$view->category = $lists["category"];
-		}
+        if (isset($lists["category"])) {
+            $view->category = $lists["category"];
+        }
 
-		if (isset($lists["currency"]))
-		{
-			$view->currency = $lists["currency"];
-		}
+        if (isset($lists["currency"])) {
+            $view->currency = $lists["currency"];
+        }
 
-		if (isset($lists['experience_request']))
-		{
-			$view->experience_request = $lists['experience_request'];
-		}
+        if (isset($lists['experience_request'])) {
+            $view->experience_request = $lists['experience_request'];
+        }
 
-		if (isset($lists['studies_request']))
-		{
-			$view->studies_request = $lists['studies_request'];
-		}
+        if (isset($lists['studies_request'])) {
+            $view->studies_request = $lists['studies_request'];
+        }
 
-		if (isset($lists['country']))
-		{
-			$view->countries = $lists['country'];
-		}
+        if (isset($lists['country'])) {
+            $view->countries = $lists['country'];
+        }
 
-		if (isset($lists['states']))
-		{
-			$view->states = $lists['states'];
-		}
+        if (isset($lists['states'])) {
+            $view->states = $lists['states'];
+        }
 
-		if (isset($lists['cities']))
-		{
-			$view->cities = $lists['cities'];
-		}
+        if (isset($lists['cities'])) {
+            $view->cities = $lists['cities'];
+        }
 
-		if (isset($lists['use_location']))
-		{
-			$view->use_location = $lists['use_location'];
-		}
+        if (isset($lists['use_location'])) {
+            $view->use_location = $lists['use_location'];
+        }
 
-        if ($cfg->enable_location_management)
-		{
+        if ($cfg->enable_location_management) {
             $view->job_location_state = $job_location_state;
         }
 
@@ -546,10 +528,9 @@ class JJobsfactoryAdminController extends JControllerLegacy
         $db->setQuery("SELECT c.* FROM `#__jobsfactory_cities` c WHERE {$filter} `location`=" . $parentid . " order by `ordering`");
 
         $cities = $db->loadObjectList();
-        $options = array();
+        $options = [];
 
-        foreach ($cities as $city)
-        {
+        foreach ($cities as $city) {
             //TODO: nr_children nu e intors de model
             $city->depth = 1;
             $spacer = str_pad('', ($city->depth - 1) * 3, '-');
@@ -558,7 +539,8 @@ class JJobsfactoryAdminController extends JControllerLegacy
 
         if (!empty($options)) {
             $html_tree = JHtml::_('select.genericlist', $options, 'job_cityid', "", 'value', 'text', $options[0]->value);
-        } else {
+        }
+        else {
             $html_tree = '<input class="inputbox required" type="text" size="60" name="job_cityname" value="" alt="job_cityname">';
         }
 
@@ -574,10 +556,9 @@ class JJobsfactoryAdminController extends JControllerLegacy
         $db->setQuery("SELECT l.* FROM `#__jobsfactory_locations` l WHERE {$filter} `country`='" . $parentName . "' order by `ordering`");
 
         $locations = $db->loadObjectList();
-        $options = array();
+        $options = [];
 
-        foreach ($locations as $location)
-        {
+        foreach ($locations as $location) {
             $location->depth = 1;
             $spacer = str_pad('', ($location->depth - 1) * 3, '-');
             $options[] = JHtml::_('select.option', $location->id, $spacer . stripslashes($location->locname));
@@ -586,7 +567,8 @@ class JJobsfactoryAdminController extends JControllerLegacy
         if (!empty($options)) {
             //$html_tree = JHtml::_('select.genericlist', $options, 'job_locationid', "", 'value', 'text', $options[0]->value);
             $html_tree = JHtml::_('select.genericlist', $options, 'job_location_state', "onchange='jobsRefreshCities(this);'", 'value', 'text', $options[0]->value);
-        } else {
+        }
+        else {
             $html_tree = '';
         }
 
@@ -607,7 +589,8 @@ class JJobsfactoryAdminController extends JControllerLegacy
         $model = JModelLegacy::getInstance('Job', 'JobsAdminModel');
 
         if (!$job->load($id)) {
-            JFactory::getApplication()->enqueueMessage(JText::_("COM_JOBS_ERROR_LOADING_JOB_ID"). $id,'warning');
+            JFactory::getApplication()->enqueueMessage(JText::_("COM_JOBS_ERROR_LOADING_JOB_ID") . $id, 'warning');
+
             return false;
         }
 
@@ -617,6 +600,7 @@ class JJobsfactoryAdminController extends JControllerLegacy
         if (count($err)) {
             $err_message = implode('<br/>', $err);
             $this->setRedirect("index.php?option=com_jobsfactory&task=edit&cid[]={$id}", $err_message);
+
             return false;
         }
 
@@ -664,9 +648,9 @@ class JJobsfactoryAdminController extends JControllerLegacy
 
     function BlockUser()
     {
-        $cids    = $this->input->get('cid', array(), 'array');
+        $cids = $this->input->get('cid', [], 'array');
         if (empty($cids)) {
-            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"),'warning');
+            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"), 'warning');
         }
 
         foreach ($cids as $id) {
@@ -680,9 +664,9 @@ class JJobsfactoryAdminController extends JControllerLegacy
 
     function UnblockUser()
     {
-        $cids    = $this->input->get('cid', array(), 'array');
+        $cids = $this->input->get('cid', [], 'array');
         if (empty($cids)) {
-            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"),'warning');
+            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"), 'warning');
         }
 
         foreach ($cids as $id) {
@@ -694,6 +678,13 @@ class JJobsfactoryAdminController extends JControllerLegacy
         $this->setRedirect('index.php?option=com_jobsfactory&task=users', JText::sprintf('%s User(s) successfully Blocked ', count($cids)));
     }
 
+    function setVerify()
+    {
+        if ($this->_setProfileField('verified', 1)) $msg = JText::_("COM_JOBS_VERIFIED_STATUS_CHANGED");
+        else $msg = '';
+        $this->setRedirect(JURI::root() . 'administrator/index.php?option=com_jobsfactory&task=users', $msg);
+    }
+
     function _setProfileField($field, $value)
     {
         $app = JFactory::getApplication();
@@ -701,7 +692,7 @@ class JJobsfactoryAdminController extends JControllerLegacy
         $query = $database->getQuery(true);
 
         $profile = JobsHelperTools::getUserProfileObject();
-        $cid    = $app->input->get('cid', array(), 'array');
+        $cid = $app->input->get('cid', [], 'array');
 
         $tableName = $profile->getIntegrationTable();
         $tableKey = $profile->getIntegrationKey();
@@ -709,10 +700,12 @@ class JJobsfactoryAdminController extends JControllerLegacy
 
         if (count($cid) < 1) {
             $app->enqueueMessage(JText::_("COM_JOBS_NO_USER_SELECTED"), 'warning');
+
             return false;
         }
         if (!$integration[$field]) {
             $app->enqueueMessage(JText::_("COM_JOBS_PROFILE_INTEGRATION_NOT_SET_FOR") . ": $field", 'warning');
+
             return false;
         }
         $cids = implode(',', $cid);
@@ -725,19 +718,11 @@ class JJobsfactoryAdminController extends JControllerLegacy
         return $database->execute();
     }
 
-    function setVerify()
-    {
-        if ($this->_setProfileField('verified', 1)) $msg = JText::_("COM_JOBS_VERIFIED_STATUS_CHANGED");
-        else $msg = '';
-        $this->setRedirect(JURI::root() . 'administrator/index.php?option=com_jobsfactory&task=users', $msg);
-    }
-
     function unsetVerify()
     {
         if ($this->_setProfileField('verified', 0)) $msg = JText::_("COM_JOBS_VERIFIED_STATUS_CHANGED");
         else $msg = '';
         $this->setRedirect(JURI::root() . 'administrator/index.php?option=com_jobsfactory&task=users', $msg);
-
     }
 
     function setPowerseller()
@@ -761,9 +746,9 @@ class JJobsfactoryAdminController extends JControllerLegacy
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
 
-        $jnow	= JFactory::getDate();
+        $jnow = JFactory::getDate();
 
-        $query = "SELECT COUNT(*) FROM #__jobsfactory_jobs WHERE close_offer = 0 AND close_by_admin <> 1 AND '".$jnow->toSql()."' <= end_date   ";
+        $query = "SELECT COUNT(*) FROM #__jobsfactory_jobs WHERE close_offer = 0 AND close_by_admin <> 1 AND '" . $jnow->toSql() . "' <= end_date   ";
         $db->setQuery($query);
         $nr_active = $db->loadResult();
 
@@ -783,7 +768,7 @@ class JJobsfactoryAdminController extends JControllerLegacy
         $db->setQuery($query);
         $nr_blocked = $db->loadResult();
 
-        $query = "SELECT COUNT(*) FROM #__jobsfactory_jobs WHERE close_offer = 1 OR '".$jnow->toSql()."' >= end_date ";
+        $query = "SELECT COUNT(*) FROM #__jobsfactory_jobs WHERE close_offer = 1 OR '" . $jnow->toSql() . "' >= end_date ";
         $db->setQuery($query);
         $nr_expired = $db->loadResult();
 
@@ -834,8 +819,8 @@ class JJobsfactoryAdminController extends JControllerLegacy
         $jobs = $db->loadObjectList();
 
         // Get the payments
-        $q=$db->getQuery(true);
-        $q->select('p.*,u.username')->from('#__'.APP_PREFIX.'_payment_log'.' p')->leftJoin('#__users u ON u.id=p.userid')->order('p.id DESC');
+        $q = $db->getQuery(true);
+        $q->select('p.*,u.username')->from('#__' . APP_PREFIX . '_payment_log' . ' p')->leftJoin('#__users u ON u.id=p.userid')->order('p.id DESC');
         $db->setQuery($q, 0, 5);
         $payments = $db->loadObjectList();
 
@@ -863,15 +848,14 @@ class JJobsfactoryAdminController extends JControllerLegacy
         $view->display();
     }
 
-
     function Users()
     {
-        $cfg    = JTheFactoryHelper::getConfig();
-        $app    = JFactory::getApplication();
+        $cfg = JTheFactoryHelper::getConfig();
+        $app = JFactory::getApplication();
 
-        $db     = JFactory::getDbo();
-        $query  = $db->getQuery(true);
-        $where  = array();
+        $db = JFactory::getDbo();
+        $query = $db->getQuery(true);
+        $where = [];
 
         $context = 'com_jobsfactory.users';
         $filter_order = $app->getUserStateFromRequest($context . 'filter_order', 'filter_order', '', 'cmd');
@@ -909,26 +893,22 @@ class JJobsfactoryAdminController extends JControllerLegacy
         $tableKey = $profile->getIntegrationKey();
 
         $integration = $profile->getIntegrationArray();
-        $sel_fields = array("`b`.$tableKey AS id");
+        $sel_fields = ["`b`.$tableKey AS id"];
 
-        foreach ($integration as $k => $v)
-		{
-			if($k == 'name')
-			{
-				$name_field_name = $v;
-			}
-            if('name' == $k || 'username' == $v || 'email' == $v)continue; //columns loaded from #__users not from integration table
+        foreach ($integration as $k => $v) {
+            if ($k == 'name') {
+                $name_field_name = $v;
+            }
+            if ('name' == $k || 'username' == $v || 'email' == $v) continue; //columns loaded from #__users not from integration table
             if ($v) $sel_fields[] = "b.`$v` as $k";
         }
 
-		if ($name_field_name)
-		{
-			$name = $name_field_name;
-		}
-		else
-		{
-			$name = 'name';
-		}
+        if ($name_field_name) {
+            $name = $name_field_name;
+        }
+        else {
+            $name = 'name';
+        }
 
         $s = implode(',', $sel_fields);
         // Get the users
@@ -944,20 +924,20 @@ class JJobsfactoryAdminController extends JControllerLegacy
                 sum( if(close_by_admin='1',1,0)) as nr_blocked,
                 $s
                 FROM #__users AS u " .
-                " LEFT JOIN  `$tableName` AS b ON u.id=b.`$tableKey` " .
-                " LEFT JOIN #__jobsfactory_jobs AS j ON j.userid = u.id " .
-                $where .
-                " GROUP BY u.id " . $order;
+            " LEFT JOIN  `$tableName` AS b ON u.id=b.`$tableKey` " .
+            " LEFT JOIN #__jobsfactory_jobs AS j ON j.userid = u.id " .
+            $where .
+            " GROUP BY u.id " . $order;
 
         $db->setQuery($query, $pagination->limitstart, $pagination->limit);
         $rows = $db->loadObjectList();
 
         $query = " SELECT u.id, count(*) as applied "
-                    . " FROM `#__jobsfactory_candidates` as a "
-                    . " LEFT JOIN `#__users` as u ON a.userid=u.id "
-                    . " LEFT JOIN #__jobsfactory_jobs AS j ON j.userid = u.id "
-                    . " WHERE a.cancel=0 "
-                    . " GROUP BY u.id ";
+            . " FROM `#__jobsfactory_candidates` as a "
+            . " LEFT JOIN `#__users` as u ON a.userid=u.id "
+            . " LEFT JOIN #__jobsfactory_jobs AS j ON j.userid = u.id "
+            . " WHERE a.cancel=0 "
+            . " GROUP BY u.id ";
         $db->setQuery($query);
         $lists['applied'] = $db->loadObjectList('id');
 
@@ -976,7 +956,7 @@ class JJobsfactoryAdminController extends JControllerLegacy
     function DetailUser()
     {
         $app = JFactory::getApplication();
-        $cid = $app->input->get('cid', array(), 'array');
+        $cid = $app->input->get('cid', [], 'array');
         $database = JFactory::getDbo();
         $query = $database->getQuery(true);
 
@@ -991,24 +971,25 @@ class JJobsfactoryAdminController extends JControllerLegacy
         if (!$userprofile->checkProfile($id)) {
             echo "<script>alert('" . JText::_("COM_JOBS_PROFILE_NOT_FILLED_YET") . "');</script>";
             echo "<script>history.go(-1);</script>";
+
             return;
         }
         $userprofile->getUserProfile($id);
 
-        $lists = array();
+        $lists = [];
         $lists["user_fields"] = CustomFieldsFactory::getFieldsList('user_profile');
 
         $query = "SELECT count(*) AS nr_jobs, max(start_date) AS last_ad_date,min(start_date) AS first_ad_date  FROM #__jobsfactory_jobs WHERE userid=$id";
         $database->setQuery($query);
         $res = $database->loadAssocList();
 
-        $lists['nr_jobs']           = $res[0]['nr_jobs'];
-        $lists['last_ads_placed']   = $res[0]['last_ad_date'];
-        $lists['first_ads_placed']  = $res[0]['first_ad_date'];
-        $lists['age']               = JobsHelperUser::getUserAge($userprofile->userid);
+        $lists['nr_jobs'] = $res[0]['nr_jobs'];
+        $lists['last_ads_placed'] = $res[0]['last_ad_date'];
+        $lists['first_ads_placed'] = $res[0]['first_ad_date'];
+        $lists['age'] = JobsHelperUser::getUserAge($userprofile->userid);
 
-        $lists['isCompany']         = JobsHelperTools::isCompany($userprofile->userid);
-        $lists['isCandidate']       = JobsHelperTools::isCandidate($userprofile->userid);
+        $lists['isCompany'] = JobsHelperTools::isCompany($userprofile->userid);
+        $lists['isCandidate'] = JobsHelperTools::isCandidate($userprofile->userid);
 
         if ($lists['isCompany']) {
             $editorAboutUs = JEditor::getInstance(JFactory::getConfig()->get('editor'));
@@ -1016,8 +997,8 @@ class JJobsfactoryAdminController extends JControllerLegacy
         }
 
         JTheFactoryHelper::modelIncludePath('payments');
-        $model      = JModelLegacy::getInstance('Balance', 'JTheFactoryModel');
-        $balance    = $model->getUserBalance($id);
+        $model = JModelLegacy::getInstance('Balance', 'JTheFactoryModel');
+        $balance = $model->getUserBalance($id);
 
         $view = $this->getView('users', 'html');
         $view->user = clone $userprofile;
@@ -1032,19 +1013,19 @@ class JJobsfactoryAdminController extends JControllerLegacy
         $db = JFactory::getDbo();
         $query = $db->getQuery(true);
         $app = JFactory::getApplication();
-        $where = array();
+        $where = [];
 
-        $context        = 'com_jobsfactory.reported_jobs';
-        $filter_order   = $app->getUserStateFromRequest($context . 'filter_order', 'filter_order', 'title', 'cmd');
-        $filter_order_Dir   = $app->getUserStateFromRequest($context . 'filter_order_Dir', 'filter_order_Dir', '', 'word');
-        $filter_progress    = $app->getUserStateFromRequest($context . 'filter_progress', 'filter_progress', '', 'string');
-        $filter_solved  = $app->getUserStateFromRequest($context . 'filter_solved', 'filter_solved', '0', 'string');
-        $search         = $app->getUserStateFromRequest($context . 'search', 'search', '', 'string');
-        $search         = \Joomla\String\StringHelper::strtolower($search);
-        $limit          = $app->getUserStateFromRequest('global.list.limit', 'limit', $app->get('list_limit'), 'int');
-        $limitstart     = $app->getUserStateFromRequest($context . 'limitstart', 'limitstart', 0, 'int');
+        $context = 'com_jobsfactory.reported_jobs';
+        $filter_order = $app->getUserStateFromRequest($context . 'filter_order', 'filter_order', 'title', 'cmd');
+        $filter_order_Dir = $app->getUserStateFromRequest($context . 'filter_order_Dir', 'filter_order_Dir', '', 'word');
+        $filter_progress = $app->getUserStateFromRequest($context . 'filter_progress', 'filter_progress', '', 'string');
+        $filter_solved = $app->getUserStateFromRequest($context . 'filter_solved', 'filter_solved', '0', 'string');
+        $search = $app->getUserStateFromRequest($context . 'search', 'search', '', 'string');
+        $search = \Joomla\String\StringHelper::strtolower($search);
+        $limit = $app->getUserStateFromRequest('global.list.limit', 'limit', $app->get('list_limit'), 'int');
+        $limitstart = $app->getUserStateFromRequest($context . 'limitstart', 'limitstart', 0, 'int');
         // In case limit has been changed, adjust limitstart accordingly
-        $limitstart     = ($limit != 0 ? (floor($limitstart / $limit) * $limit) : 0);
+        $limitstart = ($limit != 0 ? (floor($limitstart / $limit) * $limit) : 0);
 
         $order = ' ORDER BY ' . $filter_order . ' ' . $filter_order_Dir . '';
 
@@ -1102,55 +1083,52 @@ class JJobsfactoryAdminController extends JControllerLegacy
         $view->display('list_reported');
     }
 
+    public function unsolved()
+    {
+        $this->solved('unsolved');
+    }
 
-	public function solved($status = 'solved')
-	{
-		$app = JFactory::getApplication();
-		$cid = $app->input->get('cid', array(), 'array');
-		$database = JFactory::getDbo();
+    public function solved($status = 'solved')
+    {
+        $app = JFactory::getApplication();
+        $cid = $app->input->get('cid', [], 'array');
+        $database = JFactory::getDbo();
 
-		switch ($status) {
-			default:
-			case "solved":
-				$set = " solved=1, processing=0 ";
-				break;
-			case "unsolved":
-				$set = " solved=0 ";
-				break;
-			case "processing":
-				$set = " solved=0, processing=1 ";
-				break;
-			case "unprocessing":
-				$set = " processing=0 ";
-				break;
-		}
+        switch ($status) {
+            default:
+            case "solved":
+                $set = " solved=1, processing=0 ";
+                break;
+            case "unsolved":
+                $set = " solved=0 ";
+                break;
+            case "processing":
+                $set = " solved=0, processing=1 ";
+                break;
+            case "unprocessing":
+                $set = " processing=0 ";
+                break;
+        }
 
-		$cids = implode(',', $cid);
+        $cids = implode(',', $cid);
 
-		$query = "UPDATE #__jobsfactory_report_jobs"
-			. "\n SET $set "
-			. "\n WHERE job_id IN ( $cids )";
-		$database->setQuery($query);
+        $query = "UPDATE #__jobsfactory_report_jobs"
+            . "\n SET $set "
+            . "\n WHERE job_id IN ( $cids )";
+        $database->setQuery($query);
 
-		try
-		{
-			$database->execute();
-		}
-		catch (RuntimeException $e)
-		{
-			echo "<script type='text/javascript'> alert('" . $e->getMessage() . "'); window.history.go(-1); </script>\n";
-			exit();
-		}
+        try {
+            $database->execute();
+        }
+        catch (RuntimeException $e) {
+            echo "<script type='text/javascript'> alert('" . $e->getMessage() . "'); window.history.go(-1); </script>\n";
+            exit();
+        }
 
-		$this->setRedirect(JURI::root() . 'administrator/index.php?option=com_jobsfactory&task=reported_jobs', JText::_("COM_JOBS_REPORT_STATUS_CHANGED"));
-	}
+        $this->setRedirect(JURI::root() . 'administrator/index.php?option=com_jobsfactory&task=reported_jobs', JText::_("COM_JOBS_REPORT_STATUS_CHANGED"));
+    }
 
-	public function unsolved()
-	{
-		$this->solved('unsolved');
-	}
-
-	// Replaced by individual functions.
+    // Replaced by individual functions.
     /*function Change_Reported_Status()
     {
         $app = JFactory::getApplication();
@@ -1224,6 +1202,7 @@ class JJobsfactoryAdminController extends JControllerLegacy
         $job = JTable::getInstance('jobs', 'Table');
         if (!$job->load($job_id)) {
             $this->setRedirect("index.php?option=com_jobsfactory&task=$return_task", JText::_("COM_JOBS_ERROR__JOB_DOES_NOT_EXIST") . $job_id);
+
             return;
         }
 
@@ -1248,10 +1227,12 @@ class JJobsfactoryAdminController extends JControllerLegacy
 
         if (!$job->load($job_id)) {
             $this->setRedirect("index.php?option=com_jobsfactory&task=$return_task", JText::_("COM_JOBS_ERROR__JOB_DOES_NOT_EXIST") . $job_id);
+
             return;
         }
         if (!$message) {
             $this->setRedirect("index.php?option=com_jobsfactory&task=edit&cid=" . $job->id, JText::_("COM_JOBS_YOU_CAN_NOT_SEND_AN_EMPTY_MESSAGE"));
+
             return;
         }
 
@@ -1260,21 +1241,21 @@ class JJobsfactoryAdminController extends JControllerLegacy
 
         $owner = JFactory::getUser($job->userid);
 
-        $job->SendMails(array($owner), 'job_admin_message');
+        $job->SendMails([$owner], 'job_admin_message');
 
         $this->setRedirect("index.php?option=com_jobsfactory&task=edit&cid=" . $job->id, JText::_("COM_JOBS_MESSAGE_SENT"));
     }
 
     function ChangeProfileIntegration()
     {
-        $MyApp  = JTheFactoryApplication::getInstance();
-        $cfg    = JTheFactoryHelper::getConfig();
+        $MyApp = JTheFactoryApplication::getInstance();
+        $cfg = JTheFactoryHelper::getConfig();
         $cfg->profile_mode = $this->input->get('profile_mode');
 
         JTheFactoryHelper::modelIncludePath('config');
 
         $formxml = JPATH_ROOT . DS . "administrator" . DS . "components" . DS . APP_EXTENSION . DS . $MyApp->getIniValue('configxml');
-        $model = JModelLegacy::getInstance('Config', 'JTheFactoryModel', array('formxml' => $formxml));
+        $model = JModelLegacy::getInstance('Config', 'JTheFactoryModel', ['formxml' => $formxml]);
 
         $model->save($cfg);
 
@@ -1285,7 +1266,7 @@ class JJobsfactoryAdminController extends JControllerLegacy
     {
         $cfg = JTheFactoryHelper::getConfig();
 
-        $profile_modes = array();
+        $profile_modes = [];
         $profile_modes[] = JHTML::_('select.option', 'component', 'Component Profile');
         $profile_modes[] = JHTML::_('select.option', 'cb', 'Community Builder');
         $profile_modes[] = JHTML::_('select.option', 'love', 'Love Factory');
@@ -1304,10 +1285,10 @@ class JJobsfactoryAdminController extends JControllerLegacy
         if ($cfg->profile_mode == 'component') {
             $view = $this->getView('settingspanel', 'html');
             $view->display('integration');
+
             return;
         }
-        else
-        {
+        else {
             $MyApp = JTheFactoryApplication::getInstance();
             $integrationClass = 'JTheFactoryIntegration' . ucfirst($cfg->profile_mode);
             JLoader::register($integrationClass, $MyApp->app_path_admin . 'integration/' . $cfg->profile_mode . '.php');
@@ -1315,6 +1296,7 @@ class JJobsfactoryAdminController extends JControllerLegacy
             $controller_class = 'JTheFactoryIntegration' . $cfg->profile_mode . 'Controller';
             $controller = new $controller_class;
             $controller->execute('display');
+
             return;
         }
     }
@@ -1331,17 +1313,19 @@ class JJobsfactoryAdminController extends JControllerLegacy
                 $smarty = new JTheFactorySmarty();
                 $smarty->clear_compiled_tpl();
                 $this->setRedirect($requested_by, JText::_("COM_JOBS_CACHED_CLEARED"));
-            } else
+            }
+            else
                 $this->setRedirect($requested_by, JText::_("COM_JOBS_PERMISSION_UNAVAILABLE_FOR_THIS"));
-        } else
+        }
+        else
             $this->setRedirect($requested_by, JText::_("COM_JOBS_CACHE_FOLDER_DOESNT_EXIST"));
     }
 
     function Del_Comment()
     {
-        $cid    = $this->input->get('cid', array(), 'array');
+        $cid = $this->input->get('cid', [], 'array');
         if (empty($cid)) {
-            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"),'warning');
+            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"), 'warning');
         }
 
         foreach ($cid as $id) {
@@ -1355,9 +1339,9 @@ class JJobsfactoryAdminController extends JControllerLegacy
 
     function Toggle_Comment()
     {
-        $cid    = $this->input->get('cid', array(), 'array');
+        $cid = $this->input->get('cid', [], 'array');
         if (empty($cid)) {
-            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"),'warning');
+            JFactory::getApplication()->enqueueMessage(JText::_("JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST"), 'warning');
         }
 
         foreach ($cid as $id) {
@@ -1418,8 +1402,8 @@ class JJobsfactoryAdminController extends JControllerLegacy
             JFolder::move(JPATH_SITE . DS . 'components' . DS . 'com_jobsfactory' . DS . 'templates-dist',
                 JPATH_SITE . DS . 'components' . DS . 'com_jobsfactory' . DS . 'templates');
             $message = JText::_('COM_JOBS_TEMPLATES_OVERWRITTEN');
-        } else
-        {
+        }
+        else {
             $message = JText::_('COM_JOBS_NEW_TEMPLATES_NOT_FOUND_PLEASE_CHECK_INSTALLATION_KIT');
         }
 

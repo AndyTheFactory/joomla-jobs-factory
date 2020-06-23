@@ -1,50 +1,69 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
  * Websites: http://www.thePHPfactory.com
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
 class attachmentsModelAttachments extends jobsModelGeneric
 {
     var $_name = 'Attachments';
+
     var $name = 'Attachments';
+
     var $page = 'resumes';
+
     var $context = 'attachmentsModel';
 
-    var $order_fields = array(
-        'title' => "a.title",
+    var $order_fields = [
+        'title'    => "a.title",
         'username' => "u.username",
-        'hits' => "a.hits",
-        'id' => "a.id"
-    );
-    var $knownFilters = array(
-        'keyword' => array('type' => 'string'),
-        'in_description' => array('type' => 'int'),
-        'filter_archive' => array('type' => 'string'),
-        'PDFResume' => array('type' => 'string'),
-        'userid' => array('type' => 'int'),
-        'cat' => array('type' => 'int'),
-        'tag' => array('type' => 'string'),
-        'city' => array('type' => 'string'),
-        'country' => array('type' => 'string'),
-        'afterd' => array('type' => 'string'),
-        'befored' => array('type' => 'string')
-    );
+        'hits'     => "a.hits",
+        'id'       => "a.id",
+    ];
+
+    var $knownFilters = [
+        'keyword'        => ['type' => 'string'],
+        'in_description' => ['type' => 'int'],
+        'filter_archive' => ['type' => 'string'],
+        'PDFResume'      => ['type' => 'string'],
+        'userid'         => ['type' => 'int'],
+        'cat'            => ['type' => 'int'],
+        'tag'            => ['type' => 'string'],
+        'city'           => ['type' => 'string'],
+        'country'        => ['type' => 'string'],
+        'afterd'         => ['type' => 'string'],
+        'befored'        => ['type' => 'string'],
+    ];
+
+    function getTotal()
+    {
+        if (empty($this->total)) {
+            $db = JFactory::getDbo();
+            $query = $this->buildQuery();
+            $query->set('select', "count(distinct `a`.id)");
+            $query->set('order', null);
+            $query->set('group', null);
+            $db->setQuery((string)$query);
+            $this->total = $db->loadResult();
+        }
+
+        return $this->total;
+    }
 
     function buildQuery()
     {
-        $user   = JFactory::getUser();
-        $db     = JFactory::getDBO();
-        $task   = JFactory::getApplication()->input->getCmd('task');
-        $cfg    = JTheFactoryHelper::getConfig();
+        $user = JFactory::getUser();
+        $db = JFactory::getDBO();
+        $task = JFactory::getApplication()->input->getCmd('task');
+        $cfg = JTheFactoryHelper::getConfig();
         $config = JFactory::getConfig();
         $datenow = JFactory::getDate('now', $config->get('config.offset'));
 
@@ -63,7 +82,8 @@ class attachmentsModelAttachments extends jobsModelGeneric
         if ($user->id) {
             $query->select("IF ( `a`.`userid` = '" . (int)$user->id . "', 1, 0 ) AS `is_my_resume`");
             $query->select("`fav_table`.`id` AS favorite");
-        } else {
+        }
+        else {
             $query->select("0  AS `is_my_resume`");
             $query->select("null AS favorite");
         }
@@ -74,8 +94,7 @@ class attachmentsModelAttachments extends jobsModelGeneric
          *
          * */
 
-        switch ($task)
-        {
+        switch ($task) {
             //live resumes
             default:
             case 'watchlist':  //could be cvs seen by companies
@@ -84,10 +103,9 @@ class attachmentsModelAttachments extends jobsModelGeneric
         }
 
         if ($this->getState('filters.keyword')) {
-
             $keyword = $db->escape($this->getState('filters.keyword'));
 
-            $w = array();
+            $w = [];
             $w[] = 'a.title LIKE \'%' . $keyword . '%\'';
             if ($this->getState('filters.indesc')) {
                 $w[] = 'a.shortdescription LIKE \'%' . $keyword . '%\'';
@@ -132,8 +150,7 @@ class attachmentsModelAttachments extends jobsModelGeneric
         $queriedTables = $query->getQueriedTables();
         if ($this->getState('filters.country')) {
             $table = $profile->getFilterTable('country');
-            $field = $profile->getFilterField('country');
-            ;
+            $field = $profile->getFilterField('country');;
             $alias = array_search($table, $queriedTables);
             $query->where(' (`' . $alias . '`.`' . $field . '` =\'' . $db->escape($this->getState('filters.country')) . '\') ');
         }
@@ -146,21 +163,6 @@ class attachmentsModelAttachments extends jobsModelGeneric
         }
 
         return $query;
-    }
-
-    function getTotal()
-    {
-
-        if (empty($this->total)) {
-            $db = JFactory::getDbo();
-            $query = $this->buildQuery();
-            $query->set('select', "count(distinct `a`.id)");
-            $query->set('order', null);
-            $query->set('group', null);
-            $db->setQuery((string)$query);
-            $this->total = $db->loadResult();
-        }
-        return $this->total;
     }
 
 }

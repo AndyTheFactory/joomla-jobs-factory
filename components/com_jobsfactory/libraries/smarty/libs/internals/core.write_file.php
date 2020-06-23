@@ -1,6 +1,6 @@
 <?php
-    defined('_JEXEC') or die('Restricted access');
-    /** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
+defined('_JEXEC') or die('Restricted access');
+/** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
 
 /**
  * Smarty plugin
@@ -21,7 +21,7 @@ function smarty_core_write_file($params, &$smarty)
     $_dirname = dirname($params['filename']);
 
     if ($params['create_dirs']) {
-        $_params = array('dir' => $_dirname);
+        $_params = ['dir' => $_dirname];
         require_once(SMARTY_CORE_DIR . 'core.create_dir_structure.php');
         smarty_core_create_dir_structure($_params, $smarty);
     }
@@ -33,6 +33,7 @@ function smarty_core_write_file($params, &$smarty)
         $_tmp_file = $_dirname . DIRECTORY_SEPARATOR . uniqid('wrt');
         if (!($fd = @fopen($_tmp_file, 'wb'))) {
             $smarty->trigger_error("problem writing temporary file '$_tmp_file'");
+
             return false;
         }
     }

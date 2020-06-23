@@ -1,13 +1,12 @@
 <?php
-    defined('_JEXEC') or die('Restricted access');
-    /** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
+defined('_JEXEC') or die('Restricted access');
+/** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
 
 /**
  * Smarty plugin
  * @package Smarty
  * @subpackage plugins
  */
-
 
 /**
  * Smarty {popup} function plugin
@@ -25,7 +24,7 @@
 function smarty_function_popup($params, &$smarty)
 {
     $append = '';
-    foreach ($params as $_key=>$_value) {
+    foreach ($params as $_key => $_value) {
         switch ($_key) {
             case 'text':
             case 'trigger':
@@ -39,7 +38,7 @@ function smarty_function_popup($params, &$smarty)
             case 'caption':
             case 'closetext':
             case 'status':
-                $append .= ',' . strtoupper($_key) . ",'" . str_replace("'","\'",$_value) . "'";
+                $append .= ',' . strtoupper($_key) . ",'" . str_replace("'", "\'", $_value) . "'";
                 break;
 
             case 'fgcolor':
@@ -103,16 +102,18 @@ function smarty_function_popup($params, &$smarty)
 
     if (empty($text) && !isset($inarray) && empty($function)) {
         $smarty->trigger_error("overlib: attribute 'text' or 'inarray' or 'function' required");
+
         return false;
     }
 
-    if (empty($trigger)) { $trigger = "onmouseover"; }
+    if (empty($trigger)) {
+        $trigger = "onmouseover";
+    }
 
-    $retval = $trigger . '="return overlib(\''.preg_replace(array("!'!","![\r\n]!"),array("\'",'\r'),$text).'\'';
+    $retval = $trigger . '="return overlib(\'' . preg_replace(["!'!", "![\r\n]!"], ["\'", '\r'], $text) . '\'';
     $retval .= $append . ');"';
     if ($trigger == 'onmouseover')
-       $retval .= ' onmouseout="nd();"';
-
+        $retval .= ' onmouseout="nd();"';
 
     return $retval;
 }

@@ -1,20 +1,20 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
  * Websites: http://www.thePHPfactory.com
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 defined('_JEXEC') or die('Restricted access'); ?>
 
 <?php
-    $doc=JFactory::getDocument();
-    $doc->addScript("http://maps.googleapis.com/maps/api/js?key={$this->cfg->google_key}&sensor=false");
-    $doc->addScriptDeclaration("
+$doc = JFactory::getDocument();
+$doc->addScript("http://maps.googleapis.com/maps/api/js?key={$this->cfg->google_key}&sensor=false");
+$doc->addScriptDeclaration("
         window.addEvent('domready', function(){load_gmaps(); } ); 
         var map; 
     	var pointTox=this.opener.document.getElementById('googlemap_defx').value;
@@ -63,23 +63,27 @@ defined('_JEXEC') or die('Restricted access'); ?>
     
     ");
 ?>
-<h3 style="color:#FAA000; text-decoration:underline;"><?php echo "Google Map";?></h3>
+<h3 style="color:#FAA000; text-decoration:underline;"><?php echo "Google Map"; ?></h3>
 <div>
     <?php
-    if (!$this->cfg->google_key) { 
+    if (!$this->cfg->google_key) {
         echo JText::_("COM_JOBS_NO_API_KEY_DEFINED_SAVE_THE_KEY_FIRST");
-    }else{
+    }
+    else {
         ?>
         <div id="map_canvas" style="width: 500px; height: 300px"></div>
         <?php
-    }?>
-    
+    } ?>
+
 </div>
 
 <div style="text-align:center;width: 500px; ">
-	<input type="text" readonly="readonly" id="gmap_posx" name="gmap_posx" value=""/>
-	<input type="text" readonly="readonly" id="gmap_posy" name="gmap_posy" value=""/>
-	<br />
-    <h3><a href="#" style="color:#FAA000; font-weight:bold;" onclick="submit_gmap_coords()"><?php echo JText::_("COM_JOBS_SELECT_THIS_COORDINATES_AND_ZOOM_LEVEL");?></a></h3>
-    <?php echo JText::_("COM_JOBS_ZOOM_LEVEL"),": ";?><input type="text" readonly="readonly" id="txt_zoom" name="txt_zoom" value=""/>
+    <input type="text" readonly="readonly" id="gmap_posx" name="gmap_posx" value=""/>
+    <input type="text" readonly="readonly" id="gmap_posy" name="gmap_posy" value=""/>
+    <br/>
+    <h3><a href="#" style="color:#FAA000; font-weight:bold;"
+           onclick="submit_gmap_coords()"><?php echo JText::_("COM_JOBS_SELECT_THIS_COORDINATES_AND_ZOOM_LEVEL"); ?></a>
+    </h3>
+    <?php echo JText::_("COM_JOBS_ZOOM_LEVEL"), ": "; ?><input type="text" readonly="readonly" id="txt_zoom"
+                                                               name="txt_zoom" value=""/>
 </div>

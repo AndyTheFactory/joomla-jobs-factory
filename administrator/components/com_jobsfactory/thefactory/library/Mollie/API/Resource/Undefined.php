@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright (c) 2013, Mollie B.V.
  * All rights reserved.
@@ -29,16 +30,16 @@
  * @copyright   Mollie B.V.
  * @link        https://www.mollie.com
  *
- * @method stdClass[]|Mollie_API_Object_List all($offset = 0, $limit = 0, array $filters = array())
- * @method stdClass get($id, array $filters = array())
+ * @method stdClass[]|Mollie_API_Object_List all($offset = 0, $limit = 0, array $filters = [])
+ * @method stdClass get($id, array $filters = [])
  */
 class Mollie_API_Resource_Undefined extends Mollie_API_Resource_Base
 {
-	/**
-	 * @return stdClass
-	 */
-	protected function getResourceObject ()
-	{
-		return new stdClass;
-	}
+    /**
+     * @return stdClass
+     */
+    protected function getResourceObject()
+    {
+        return new stdClass;
+    }
 }

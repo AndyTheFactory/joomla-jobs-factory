@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright (c) 2013, Mollie B.V.
  * All rights reserved.
@@ -31,24 +32,24 @@
  */
 class Mollie_API_Object_List extends ArrayObject
 {
-	/**
-	 * Total number of available objects on the Mollie platform.
-	 *
-	 * @var int
-	 */
-	public $totalCount;
+    /**
+     * Total number of available objects on the Mollie platform.
+     *
+     * @var int
+     */
+    public $totalCount;
 
-	/**
-	 * Numeric offset from which this list of object was created.
-	 *
-	 * @var int
-	 */
-	public $offset;
+    /**
+     * Numeric offset from which this list of object was created.
+     *
+     * @var int
+     */
+    public $offset;
 
-	/**
-	 * Total number of retrieved objects.
-	 *
-	 * @var int
-	 */
-	public $count;
+    /**
+     * Total number of retrieved objects.
+     *
+     * @var int
+     */
+    public $count;
 }

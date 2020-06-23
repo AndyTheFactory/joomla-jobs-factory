@@ -1,13 +1,12 @@
 <?php
-    defined('_JEXEC') or die('Restricted access');
-    /** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
+defined('_JEXEC') or die('Restricted access');
+/** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
 
 /**
  * Smarty plugin
  * @package Smarty
  * @subpackage plugins
  */
-
 
 /**
  * Smarty count_characters modifier plugin
@@ -25,9 +24,9 @@
 function smarty_modifier_count_characters($string, $include_spaces = false)
 {
     if ($include_spaces)
-       return(strlen($string));
+        return (strlen($string));
 
-    return preg_match_all("/[^\s]/",$string, $match);
+    return preg_match_all("/[^\s]/", $string, $match);
 }
 
 /* vim: set expandtab: */

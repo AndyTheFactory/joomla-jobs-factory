@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright (c) 2015, Mollie B.V.
  * All rights reserved.
@@ -31,44 +32,44 @@
  */
 class Mollie_API_Object_Settlement
 {
-	/**
-	 * Id of the settlement.
-	 *
-	 * @var string
-	 */
-	public $id;
+    /**
+     * Id of the settlement.
+     *
+     * @var string
+     */
+    public $id;
 
-	/**
-	 * The settlement reference. This corresponds to an invoice that's in your Dashboard.
-	 *
-	 * @var string
-	 */
-	public $reference;
+    /**
+     * The settlement reference. This corresponds to an invoice that's in your Dashboard.
+     *
+     * @var string
+     */
+    public $reference;
 
-	/**
-	 * Total settlement amount in euros.
-	 *
-	 * @var double
-	 */
-	public $amount;
+    /**
+     * Total settlement amount in euros.
+     *
+     * @var double
+     */
+    public $amount;
 
-	/**
-	 * @var string
-	 */
-	public $settledDatetime;
+    /**
+     * @var string
+     */
+    public $settledDatetime;
 
-	/**
-	 * Revenues and costs nested per year, per month, and per payment method.
-	 *
-	 * @see https://www.mollie.com/en/docs/settlements#settlements-object
-	 * @var object
-	 */
-	public $periods;
+    /**
+     * Revenues and costs nested per year, per month, and per payment method.
+     *
+     * @see https://www.mollie.com/en/docs/settlements#settlements-object
+     * @var object
+     */
+    public $periods;
 
-	/**
-	 * Payment IDs that were settled (either paid out or reversed).
-	 *
-	 * @var string[]
-	 */
-	public $paymentIds;
+    /**
+     * Payment IDs that were settled (either paid out or reversed).
+     *
+     * @var string[]
+     */
+    public $paymentIds;
 }

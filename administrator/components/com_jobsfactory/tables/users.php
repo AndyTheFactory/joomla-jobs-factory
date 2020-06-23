@@ -1,69 +1,109 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
  * Websites: http://www.thePHPfactory.com
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
--------------------------------------------------------------------------*/ 
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
 class TableUsers extends FactoryFieldsTbl
 {
     var $id;
+
     var $userid;
+
     var $isCompany;
+
     var $name;
+
     var $surname;
+
     var $birth_date;
+
     var $gender;
+
     var $marital_status;
+
     var $address;
+
     var $city;
+
     var $country;
+
     var $phone;
+
     var $email;
+
     var $picture;
+
     var $googleMaps_x;
+
     var $googleMaps_y;
+
     var $shortdescription;
+
     var $about_us;
+
     var $website;
+
     var $activitydomain;
+
     var $contactname;
+
     var $contactposition;
+
     var $contactphone;
+
     var $contactemail;
+
     var $facebook;
+
     var $twitter;
+
     var $YM;
+
     var $Hotmail;
+
     var $Skype;
+
     var $linkedIN;
+
     var $total_experience;
+
     var $desired_salary;
+
     var $user_achievements;
+
     var $user_goals;
+
     var $user_hobbies;
+
     var $file_name;
+
     var $modified;
+
     var $verified;
+
     var $powerseller;
+
     var $isVisible;
+
     var $useruniqueid;
 
     function __construct(&$db)
     {
-    	parent::__construct( '#__jobsfactory_users', 'userid', $db );
+        parent::__construct('#__jobsfactory_users', 'userid', $db);
     }
 
     function isAllowedImage($ext)
     {
-        return in_array(strtoupper($ext), array('JPEG', 'JPG', 'GIF', 'PNG'));
+        return in_array(strtoupper($ext), ['JPEG', 'JPG', 'GIF', 'PNG']);
     }
 
     function isMyCompany()
@@ -102,7 +142,6 @@ class TableUsers extends FactoryFieldsTbl
 
     function SendMails($userlist, $mailtype)
     {
-
         $config = JFactory::getConfig(); //joomla config
         $cfg = JTheFactoryHelper::getConfig(); //jobs config
         $mail_from = $config->get("mailfrom");
@@ -119,7 +158,6 @@ class TableUsers extends FactoryFieldsTbl
         $user = clone JobsHelperTools::getUserProfileObject();
 
         foreach ($userlist as $u) {
-
             $user->getUserProfile($u->id);
             $dateformat = ($cfg->enable_hour) ? ($cfg->date_format . " " . $cfg->date_time_format) : ($cfg->date_format);
 
@@ -145,9 +183,10 @@ class TableUsers extends FactoryFieldsTbl
 
             if ($user->email) {
                 JFactory::getMailer()->sendMail($mail_from, $sitename, $user->email, $subj, $mess, true);
-            } else {
-               if ($user->contactemail)
-                   JFactory::getMailer()->sendMail($mail_from, $sitename, $user->contactemail, $subj, $mess, true);
+            }
+            else {
+                if ($user->contactemail)
+                    JFactory::getMailer()->sendMail($mail_from, $sitename, $user->contactemail, $subj, $mess, true);
             }
         }
     }
@@ -155,14 +194,6 @@ class TableUsers extends FactoryFieldsTbl
     public function bind($array, $ignore = '')
     {
         return parent::bind($array, $ignore);
-    }
-
-    function setCache($property, $value)
-    {
-        if (!isset($this->_cache) || !is_object($this->_cache)) {
-            $this->_cache = new StdClass();
-        }
-        $this->_cache->$property = $value;
     }
 
     public function get($property, $default = null)
@@ -174,6 +205,7 @@ class TableUsers extends FactoryFieldsTbl
             $method = 'get' . ucfirst($property);
             $res = self::$method($default);
             $this->setCache($property, $res);
+
             return $res;
         }
 
@@ -184,10 +216,18 @@ class TableUsers extends FactoryFieldsTbl
             array_shift($p);
             if (count($p) == 1) $p = $p[0];
             if (class_exists($class))
-                return call_user_func(array($class, 'get'), $this, $p);
+                return call_user_func([$class, 'get'], $this, $p);
         }
 
         return parent::get($property, $default);
+    }
+
+    function setCache($property, $value)
+    {
+        if (!isset($this->_cache) || !is_object($this->_cache)) {
+            $this->_cache = new StdClass();
+        }
+        $this->_cache->$property = $value;
     }
 
     function getUser_country($countryId)
@@ -198,6 +238,7 @@ class TableUsers extends FactoryFieldsTbl
         $id = (isset($countryId)) ? $countryId : $this->country;
 
         $db->setQuery("SELECT name FROM `#__jobsfactory_country` WHERE `id` = '{$id}' ");
+
         return $db->loadResult();
     }
 

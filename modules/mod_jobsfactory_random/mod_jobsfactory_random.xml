@@ -1,31 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="module" version="3.0" client="site" method="upgrade">
-	<name>jobsFactory Random Jobs</name>
+    <name>jobsFactory Random Jobs</name>
     <author>thePHPfactory</author>
-	<creationDate>December 2014</creationDate>
-	<copyright>SKEPSIS Consult SRL</copyright>
-	<license>http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL</license>
-	<authorEmail>contact@thephpfactory.com</authorEmail>
-	<authorUrl>http://www.thePHPfactory.com</authorUrl>
-	<version>1.5.0</version>
-   <description>Module for Jobs Factory Random Jobs</description>
+    <creationDate>December 2014</creationDate>
+    <copyright>SKEPSIS Consult SRL</copyright>
+    <license>http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL</license>
+    <authorEmail>contact@thephpfactory.com</authorEmail>
+    <authorUrl>http://www.thePHPfactory.com</authorUrl>
+    <version>1.5.0</version>
+    <description>Module for Jobs Factory Random Jobs</description>
     <files>
-    	<filename module="mod_jobsfactory_random">mod_jobsfactory_random.php</filename>
-		<filename>index.html</filename>
+        <filename module="mod_jobsfactory_random">mod_jobsfactory_random.php</filename>
+        <filename>index.html</filename>
         <folder>tmpl</folder>
     </files>
     <config>
         <fields name="params">
             <fieldset name="basic">
-            	<field name="force_itemid" type="text" default="" label="Force this ItemId" description="Force the itemid for all the links in this module" />
-            	<field name="nr_jobs_displayed" type="text" default="5" label="Number of jobs to display" description="Enter a Number of jobs to display in the list" />
+                <field name="force_itemid" type="text" default="" label="Force this ItemId"
+                       description="Force the itemid for all the links in this module"/>
+                <field name="nr_jobs_displayed" type="text" default="5" label="Number of jobs to display"
+                       description="Enter a Number of jobs to display in the list"/>
             </fieldset>
             <fieldset name="advanced">
-    			<field
-    				name="moduleclass_sfx"
-    				type="text"
-    				label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"
-    				description="COM_MODULES_FIELD_MODULECLASS_SFX_DESC" />
+                <field
+                        name="moduleclass_sfx"
+                        type="text"
+                        label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"
+                        description="COM_MODULES_FIELD_MODULECLASS_SFX_DESC"/>
             </fieldset>
         </fields>
     </config>

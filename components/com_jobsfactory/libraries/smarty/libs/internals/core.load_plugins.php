@@ -1,6 +1,6 @@
 <?php
-    defined('_JEXEC') or die('Restricted access');
-    /** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
+defined('_JEXEC') or die('Restricted access');
+/** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
 
 /**
  * Smarty plugin
@@ -18,7 +18,6 @@
 
 function smarty_core_load_plugins($params, &$smarty)
 {
-
     foreach ($params['plugins'] as $_plugin_info) {
         list($_type, $_name, $_tpl_file, $_tpl_line, $_delayed_loading) = $_plugin_info;
         $_plugin = &$smarty->_plugins[$_type][$_name];
@@ -37,7 +36,8 @@ function smarty_core_load_plugins($params, &$smarty)
             if (empty($_plugin[3])) {
                 if (!is_callable($_plugin[0])) {
                     $smarty->_trigger_fatal_error("[plugin] $_type '$_name' is not implemented", $_tpl_file, $_tpl_line, __FILE__, __LINE__);
-                } else {
+                }
+                else {
                     $_plugin[1] = $_tpl_file;
                     $_plugin[2] = $_tpl_line;
                     $_plugin[3] = true;
@@ -45,21 +45,22 @@ function smarty_core_load_plugins($params, &$smarty)
                 }
             }
             continue;
-        } else if ($_type == 'insert') {
+        }
+        else if ($_type == 'insert') {
             /*
              * For backwards compatibility, we check for insert functions in
              * the symbol table before trying to load them as a plugin.
              */
             $_plugin_func = 'insert_' . $_name;
             if (function_exists($_plugin_func)) {
-                $_plugin = array($_plugin_func, $_tpl_file, $_tpl_line, true, false);
+                $_plugin = [$_plugin_func, $_tpl_file, $_tpl_line, true, false];
                 continue;
             }
         }
 
         $_plugin_file = $smarty->_get_plugin_filepath($_type, $_name);
 
-        if (! $_found = ($_plugin_file != false)) {
+        if (!$_found = ($_plugin_file != false)) {
             $_message = "could not load plugin file '$_type.$_name.php'\n";
         }
 
@@ -98,15 +99,18 @@ function smarty_core_load_plugins($params, &$smarty)
                  */
                 if ($smarty->security && !in_array($_name, $smarty->security_settings['MODIFIER_FUNCS'])) {
                     $_message = "(secure mode) modifier '$_name' is not allowed";
-                } else {
+                }
+                else {
                     if (!function_exists($_name)) {
                         $_message = "modifier '$_name' is not implemented";
-                    } else {
+                    }
+                    else {
                         $_plugin_func = $_name;
                         $_found = true;
                     }
                 }
-            } else if ($_type == 'function') {
+            }
+            else if ($_type == 'function') {
                 /*
                  * This is a catch-all situation.
                  */
@@ -115,8 +119,9 @@ function smarty_core_load_plugins($params, &$smarty)
         }
 
         if ($_found) {
-            $smarty->_plugins[$_type][$_name] = array($_plugin_func, $_tpl_file, $_tpl_line, true, true);
-        } else {
+            $smarty->_plugins[$_type][$_name] = [$_plugin_func, $_tpl_file, $_tpl_line, true, true];
+        }
+        else {
             // output error
             $smarty->_trigger_fatal_error('[plugin] ' . $_message, $_tpl_file, $_tpl_line, __FILE__, __LINE__);
         }

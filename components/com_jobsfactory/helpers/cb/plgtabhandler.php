@@ -16,13 +16,11 @@ class jobsCbTabHandler extends cbTabHandler
      */
     public function __construct()
     {
-
         if (!file_exists(JPATH_SITE . '/components/com_jobsfactory/jobsfactory.php')) {
             return "<div>You must First install <a href='http://www.thePHPfactory.com/shop/joomla-components/jobs-factory.html'> Jobs Factory </a></div>";
         }
 
         //need the whole framework loaded so we can access the price_item classes, in order to get the correct price for current user (verified, powerseller,...)
-
 
         JTable::addIncludePath(JPATH_ADMINISTRATOR . '/components/com_jobsfactory/tables');
         JHTML::addIncludePath(JPATH_SITE . '/components/com_jobsfactory/helpers/html');
@@ -36,9 +34,9 @@ class jobsCbTabHandler extends cbTabHandler
         JFactory::getLanguage()->load('com_jobsfactory');
 
         require_once(JPATH_ADMINISTRATOR . '/components/com_jobsfactory/thefactory/application/application.class.php');
-        $myApp=JTheFactoryApplication::getInstance();
+        $myApp = JTheFactoryApplication::getInstance();
 
-       return parent::__construct();
+        return parent::__construct();
     }
 
     /**
@@ -50,7 +48,6 @@ class jobsCbTabHandler extends cbTabHandler
      */
     public function printDate($date)
     {
-
         $cfg = new JobsfactoryConfig();
 
         $dateformat = $cfg->date_format;

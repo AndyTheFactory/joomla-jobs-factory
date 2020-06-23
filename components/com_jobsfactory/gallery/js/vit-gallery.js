@@ -1,7 +1,6 @@
-(function(jQuery){
+(function (jQuery) {
 
-    jQuery.fn.vitGallery = function( options) {
-
+    jQuery.fn.vitGallery = function (options) {
 
         //Default settings
         var settings = jQuery.extend({
@@ -25,38 +24,36 @@
 
         }, options);
 
-
         //Default variables
         var $this = jQuery(this) // .gallery
-          , $galleryBlock // .gallery__block
-          , $imgBlock = $this.find('.'+ settings.imgBlockClass) // .gallery__img-block
-          , $controlsBlock = $this.find('.'+ settings.controlsClass) // .gallery__controls
-          , $prevButton // .gallery .prev
-          , $nextButton // .gallery .next
-          , $controlsItem // .gallery__controls__item
-          , $galleryInner // .gallery__inner
-          , $descriptionBlock // .gallery__description-block
-          , galleryInnerPosition // css left of gallery inner
-          , $currentBlock // .gallery__img-block.current
-          , currentBlockIndex // index of current block
-          , $galleryControlsUl
-          , $centerThumbnail
-          , $currentControlItem
-          , $galleryControlsInner
-          , controlsInnerPosition
-          , $fullscreenWrap
-          ;
-
+            , $galleryBlock // .gallery__block
+            , $imgBlock = $this.find('.' + settings.imgBlockClass) // .gallery__img-block
+            , $controlsBlock = $this.find('.' + settings.controlsClass) // .gallery__controls
+            , $prevButton // .gallery .prev
+            , $nextButton // .gallery .next
+            , $controlsItem // .gallery__controls__item
+            , $galleryInner // .gallery__inner
+            , $descriptionBlock // .gallery__description-block
+            , galleryInnerPosition // css left of gallery inner
+            , $currentBlock // .gallery__img-block.current
+            , currentBlockIndex // index of current block
+            , $galleryControlsUl
+            , $centerThumbnail
+            , $currentControlItem
+            , $galleryControlsInner
+            , controlsInnerPosition
+            , $fullscreenWrap
+        ;
 
         //Classess
         var _galleryInnerClass = 'gallery__inner'
-          , _galleryDescriptionClass = 'gallery__description-block'
-          , _thumbnailImgClass = 'gallery__thumbnail'
-          , _controlsClass = 'gallery__controls'
-          , _fullscreenWrapClass = 'gallery__fullscreen__wrap'
-          , _fullscreenButtonClass = 'gallery__fullscreen__bt'
-          , _fullscreenExitClass =  'gallery__fullscreen__exit'
-          ;
+            , _galleryDescriptionClass = 'gallery__description-block'
+            , _thumbnailImgClass = 'gallery__thumbnail'
+            , _controlsClass = 'gallery__controls'
+            , _fullscreenWrapClass = 'gallery__fullscreen__wrap'
+            , _fullscreenButtonClass = 'gallery__fullscreen__bt'
+            , _fullscreenExitClass = 'gallery__fullscreen__exit'
+        ;
 
         //Timer
         var sliderTimer;
@@ -67,7 +64,7 @@
             $galleryBlock = $this.find('.gallery__block');
             $prevButton = $this.find('.prev');
             $nextButton = $this.find('.next');
-            $controlsItem = ( $this.find('.gallery__thumbnail').length > 0 ) ? $this.find('.gallery__thumbnail') : $this.find('.gallery__controls__item');
+            $controlsItem = ($this.find('.gallery__thumbnail').length > 0) ? $this.find('.gallery__thumbnail') : $this.find('.gallery__controls__item');
             $galleryInner = $this.find('.gallery__inner');
             $currentBlock = $galleryInner.find('.gallery__img-block.current');
             $descriptionBlock = $imgBlock.find('.gallery__description-block__description');
@@ -85,8 +82,8 @@
             }
         }
 
-        function addClasses () {
-            $imgBlock.each(function(){
+        function addClasses() {
+            $imgBlock.each(function () {
                 jQuery(this).find('span').addClass('gallery__description-block__description');
                 jQuery(this).find('img').addClass('gallery__img-block__img');
             });
@@ -103,7 +100,7 @@
             if (settings.imgPadding && settings.imgPadding != 0) {
                 imgBlockWidth = ($imgBlock.length - 1) * settings.imgPadding;
             }
-            $imgBlock.each(function(){
+            $imgBlock.each(function () {
                 imgBlockWidth = imgBlockWidth + jQuery(this).outerWidth();
             });
 
@@ -125,10 +122,9 @@
 
         function setGalleryHeight() {
 
-            $imgBlock.each(function(){
+            $imgBlock.each(function () {
                 var img = jQuery(this).find('.gallery__img-block__img');
                 jQuery(this).addClass('load');
-
 
                 img.bindImageLoad(function () { //Plugin for load image (look at the end of page)
 
@@ -146,9 +142,9 @@
 
         function createControlsButton() {
             var prev = '<span class="prev"></span>'
-              , next = '<span class="next"></span>'
-              , buttonBlock = '<div class="gallery__controls-buttons"></div>'
-              ;
+                , next = '<span class="next"></span>'
+                , buttonBlock = '<div class="gallery__controls-buttons"></div>'
+            ;
 
             var newItem = $galleryBlock.append(jQuery(buttonBlock));
 
@@ -157,12 +153,14 @@
 
         function createFullscreen() {
             var $body = jQuery('body')
-              , fullscreenButton = '<span class="' + _fullscreenButtonClass + '"></span>'
-              , fullscreenWrap = '<div class="' + _fullscreenWrapClass + ' ' + 'fullscreen_' + $this.attr('class') + '"></div>'
-              , fullscreenClose = '<span class="' + _fullscreenExitClass + '"></span>'
-              , fakeBlock = '<div class="gallery__fake"></div>'
-              , fullScreenControls = '<div class="gallery__fullscreen__controls"><span class="prev"></span><span class="next"></span></div>'
-              ;
+                , fullscreenButton = '<span class="' + _fullscreenButtonClass + '"></span>'
+                ,
+                fullscreenWrap = '<div class="' + _fullscreenWrapClass + ' ' + 'fullscreen_' + $this.attr('class') + '"></div>'
+                , fullscreenClose = '<span class="' + _fullscreenExitClass + '"></span>'
+                , fakeBlock = '<div class="gallery__fake"></div>'
+                ,
+                fullScreenControls = '<div class="gallery__fullscreen__controls"><span class="prev"></span><span class="next"></span></div>'
+            ;
 
             $galleryBlock.append(fullscreenButton);
 
@@ -177,7 +175,7 @@
             var fullscreenThumbnailsBlock = $fullscreenWrap.find('.' + settings.controlsClass).addClass('fullscreen');
         }
 
-        function openCurrentImage () {
+        function openCurrentImage() {
             var currentImageSrc = $currentBlock.find('img').attr('src');
 
             $fullscreenWrap.append('<img src="' + currentImageSrc + '" class="gallery__fullscreen__img">');
@@ -210,12 +208,12 @@
 
                 var item = '<li class="gallery__controls__item"></li>';
 
-                for (var i=0; $imgBlock.length > i; i++) {
+                for (var i = 0; $imgBlock.length > i; i++) {
                     var newItem = $controlsBlock.append(item);
 
                 }
 
-                jQuery('.gallery__controls__item').each(function(index){
+                jQuery('.gallery__controls__item').each(function (index) {
                     jQuery(this).addClass('item_' + index);
                 });
 
@@ -230,9 +228,9 @@
 
         function createThumbnails() {
             var controlInner = '<div class="gallery__controls__inner"></div>'
-              , controlsThumbnailul = '<div class="gallery__controls__thumbnails-ul"></div>'
-              , newItem
-              ;
+                , controlsThumbnailul = '<div class="gallery__controls__thumbnails-ul"></div>'
+                , newItem
+            ;
 
             if (settings.controls) {
                 $controlsBlock = $this.find('.' + settings.controlsClass);
@@ -242,8 +240,7 @@
                 $galleryControlsUl = $galleryUl.find('.gallery__controls__thumbnails-ul');
                 $galleryControlsInner = jQuery('.gallery__controls__inner');
 
-
-                $imgBlock.each(function() {
+                $imgBlock.each(function () {
                     var $thumnailImg = jQuery(this).find('img');
                     var thumnailImgUrl = $thumnailImg.attr('thumb-url');
 
@@ -253,17 +250,17 @@
                     $galleryControlsInner.append(jQuery(newItem));
                 });
 
-                $galleryControlsInner.find('img').wrap('<span class="'+_thumbnailImgClass+'"></span>');
+                $galleryControlsInner.find('img').wrap('<span class="' + _thumbnailImgClass + '"></span>');
 
                 jQuery('.' + _thumbnailImgClass).width(settings.thumnailWidth)
-                                           .height(settings.thumnaiHeight)
-                                           .css('margin-right', settings.thumbnailMargin)
-                                           .attr('data-index', jQuery(this).index())
-                                           .last().css('margin-right', 0);
+                    .height(settings.thumnaiHeight)
+                    .css('margin-right', settings.thumbnailMargin)
+                    .attr('data-index', jQuery(this).index())
+                    .last().css('margin-right', 0);
                 jQuery('.' + _thumbnailImgClass).append('<i></i>');
 
                 $galleryControlsInner.css({
-                    width: ( jQuery('.' + _thumbnailImgClass).outerWidth() + settings.thumbnailMargin ) * jQuery('.' + _thumbnailImgClass).length - settings.thumbnailMargin,
+                    width: (jQuery('.' + _thumbnailImgClass).outerWidth() + settings.thumbnailMargin) * jQuery('.' + _thumbnailImgClass).length - settings.thumbnailMargin,
                     left: 0
                 });
 
@@ -273,10 +270,10 @@
 
         function getCenterThumbnail() {
             var containerWidth = $galleryControlsUl.outerWidth()
-              , $thumnail = jQuery('.gallery__thumbnail')
-              , thumnailWidth = $thumnail.outerWidth()
-              , countThumbInCont = Math.round( containerWidth / thumnailWidth ) / 2
-              ;
+                , $thumnail = jQuery('.gallery__thumbnail')
+                , thumnailWidth = $thumnail.outerWidth()
+                , countThumbInCont = Math.round(containerWidth / thumnailWidth) / 2
+            ;
 
             countThumbInCont = Math.round(countThumbInCont);
             $centerThumbnail = $thumnail.eq(countThumbInCont - 1);
@@ -287,7 +284,7 @@
             $galleryBlock.append('<div class="' + _galleryDescriptionClass + '"></div>');
 
             //console.log(currentBlockIndex);
-            $descriptionBlock.each(function() {
+            $descriptionBlock.each(function () {
                 jQuery('.' + _galleryDescriptionClass).append(jQuery(this));
             });
 
@@ -303,7 +300,7 @@
         }
 
         function showImg() {
-            $imgBlock.each(function(index){
+            $imgBlock.each(function (index) {
                 if (index != 0) {
                     jQuery(this).css('display', 'inline-block');
                 }
@@ -311,33 +308,33 @@
             updatevariables('showImg');
         }
 
-        function animateThumbnail (direction, currentIndex) {
+        function animateThumbnail(direction, currentIndex) {
 
             switch (direction) {
                 case 'next':
                     $controlsItem.eq(currentIndex)
-                        .find('i').css({left: 'auto', width: '100%'})
-                        .animate({width: 0}, settings.thumbnailAnimationSpeed, function() {
-                            jQuery(this).css({left: '', width: ''});
+                        .find('i').css({ left: 'auto', width: '100%' })
+                        .animate({ width: 0 }, settings.thumbnailAnimationSpeed, function () {
+                            jQuery(this).css({ left: '', width: '' });
                         });
 
                     $controlsItem.eq(currentIndex + 1)
-                        .find('i').css({right: 'auto', width: '0'})
-                        .animate({width: '100%'}, settings.thumbnailAnimationSpeed, function() {
-                            jQuery(this).css({right: '', width: ''});
+                        .find('i').css({ right: 'auto', width: '0' })
+                        .animate({ width: '100%' }, settings.thumbnailAnimationSpeed, function () {
+                            jQuery(this).css({ right: '', width: '' });
                         });
                     break;
 
                 case 'prev':
                     $controlsItem.eq(currentIndex)
-                        .find('i').css({right: 'auto', width: '100%'})
-                        .animate({width: '0'}, settings.thumbnailAnimationSpeed, function() {
-                            jQuery(this).css({right: '', width: ''});
+                        .find('i').css({ right: 'auto', width: '100%' })
+                        .animate({ width: '0' }, settings.thumbnailAnimationSpeed, function () {
+                            jQuery(this).css({ right: '', width: '' });
                         });
                     $controlsItem.eq(currentIndex - 1)
-                        .find('i').css({left: 'auto', width: '0'})
-                        .animate({width: '100%'}, settings.thumbnailAnimationSpeed, function() {
-                            jQuery(this).css({left: '', width: ''});
+                        .find('i').css({ left: 'auto', width: '0' })
+                        .animate({ width: '100%' }, settings.thumbnailAnimationSpeed, function () {
+                            jQuery(this).css({ left: '', width: '' });
                         });
                     break;
             }
@@ -346,12 +343,13 @@
         function nextSlide(callback) {
             if (!$currentBlock.is(':last-child')) {
 
-                if (settings.transition == 'slide'){
+                if (settings.transition == 'slide') {
                     $galleryInner.animate({
                         left: galleryInnerPosition - $imgBlock.width()
                     }, settings.animateSpeed);
                     galleryInnerPosition = galleryInnerPosition - $imgBlock.width();
-                } else if (settings.transition == 'crossfade') {
+                }
+                else if (settings.transition == 'crossfade') {
                     $currentBlock.animate({
                         opacity: 0
                     }, 150);
@@ -359,11 +357,12 @@
                     $currentBlock.animate({
                         opacity: 1
                     }, 150);
-                } else if (settings.transition == 'slide-blur') {
+                }
+                else if (settings.transition == 'slide-blur') {
 
                     $galleryInner.animate({
                         left: galleryInnerPosition - $imgBlock.width()
-                    }, settings.animateSpeed, function() {
+                    }, settings.animateSpeed, function () {
                         $imgBlock.removeClass('do-transition');
                     });
 
@@ -386,15 +385,15 @@
                 $controlsItem.eq(currentBlockIndex + 1).addClass('current');
 
                 if (settings.thumbnailAnimation) {
-                    animateThumbnail ('next', currentBlockIndex);
+                    animateThumbnail('next', currentBlockIndex);
                 }
 
-                if (settings.autoplay ) {
+                if (settings.autoplay) {
                     clearInterval(sliderTimer);
                     autoplay();
                 }
 
-                changeDescription(currentBlockIndex , currentBlockIndex + 1);
+                changeDescription(currentBlockIndex, currentBlockIndex + 1);
                 updateSlideVariables();
                 getCurrentSlide();
 
@@ -410,12 +409,13 @@
         function prevSlide(callback) {
             if (!$currentBlock.is(':first-child')) {
 
-                if (settings.transition == 'slide'){
+                if (settings.transition == 'slide') {
                     $galleryInner.animate({
                         left: galleryInnerPosition + $imgBlock.width()
                     }, settings.animateSpeed);
                     galleryInnerPosition = galleryInnerPosition + $imgBlock.width();
-                } else if (settings.transition == 'crossfade') {
+                }
+                else if (settings.transition == 'crossfade') {
                     $currentBlock.animate({
                         opacity: 0
                     }, 150);
@@ -423,11 +423,12 @@
                     $currentBlock.animate({
                         opacity: 1
                     }, 150);
-                } else if (settings.transition == 'slide-blur') {
+                }
+                else if (settings.transition == 'slide-blur') {
 
                     $galleryInner.animate({
                         left: galleryInnerPosition + $imgBlock.width()
-                    }, settings.animateSpeed, function() {
+                    }, settings.animateSpeed, function () {
                         $imgBlock.removeClass('do-transition');
                     });
 
@@ -451,10 +452,10 @@
                 $controlsItem.eq(currentBlockIndex - 1).addClass('current');
 
                 if (settings.thumbnailAnimation) {
-                    animateThumbnail ('prev', currentBlockIndex);
+                    animateThumbnail('prev', currentBlockIndex);
                 }
 
-                if (settings.autoplay ) {
+                if (settings.autoplay) {
                     clearInterval(sliderTimer);
                     autoplay();
                 }
@@ -463,7 +464,7 @@
                 updateSlideVariables();
                 getCurrentSlide();
 
-                if (settings.controls == 'thumbnails'){
+                if (settings.controls == 'thumbnails') {
                     var containerOffsetBegin = $galleryControlsUl.offset().left;
                     var firstItemOffset = $controlsItem.first().offset().left;
                 }
@@ -477,22 +478,24 @@
         }
 
         function goToSlide(thisIndex) {
-            if (settings.transition == 'slide'){
+            if (settings.transition == 'slide') {
                 if (currentBlockIndex < thisIndex) {
                     $galleryInner.animate({
-                        left: galleryInnerPosition - ( $imgBlock.width() * ( thisIndex -  currentBlockIndex))
+                        left: galleryInnerPosition - ($imgBlock.width() * (thisIndex - currentBlockIndex))
                     }, settings.animateSpeed);
 
-                    galleryInnerPosition = galleryInnerPosition - ( $imgBlock.width() * ( thisIndex -  currentBlockIndex))
+                    galleryInnerPosition = galleryInnerPosition - ($imgBlock.width() * (thisIndex - currentBlockIndex))
 
-                } else {
-                    $galleryInner.animate({
-                        left: - ( $imgBlock.width() * ( thisIndex +  currentBlockIndex) +  galleryInnerPosition)
-                    }, settings.animateSpeed);
-
-                    galleryInnerPosition = - ( $imgBlock.width() * ( thisIndex +  currentBlockIndex) +  galleryInnerPosition)
                 }
-            } else if (settings.transition == 'crossfade') {
+                else {
+                    $galleryInner.animate({
+                        left: -($imgBlock.width() * (thisIndex + currentBlockIndex) + galleryInnerPosition)
+                    }, settings.animateSpeed);
+
+                    galleryInnerPosition = -($imgBlock.width() * (thisIndex + currentBlockIndex) + galleryInnerPosition)
+                }
+            }
+            else if (settings.transition == 'crossfade') {
                 $galleryInner.find('.current').animate({
                     opacity: 0
                 }, 150);
@@ -500,28 +503,30 @@
                 $galleryInner.find('.current').animate({
                     opacity: 1
                 }, 150);
-            } else if (settings.transition == 'slide-blur'){
+            }
+            else if (settings.transition == 'slide-blur') {
                 if (currentBlockIndex < thisIndex) {
                     $galleryInner.animate({
-                        left: galleryInnerPosition - ( $imgBlock.width() * ( thisIndex -  currentBlockIndex))
-                    }, settings.animateSpeed, function() {
+                        left: galleryInnerPosition - ($imgBlock.width() * (thisIndex - currentBlockIndex))
+                    }, settings.animateSpeed, function () {
                         $imgBlock.removeClass('do-transition');
                     });
 
                     $imgBlock.addClass('do-transition');
 
-                    galleryInnerPosition = galleryInnerPosition - ( $imgBlock.width() * ( thisIndex -  currentBlockIndex))
+                    galleryInnerPosition = galleryInnerPosition - ($imgBlock.width() * (thisIndex - currentBlockIndex))
 
-                } else {
+                }
+                else {
                     $galleryInner.animate({
-                        left: - ( $imgBlock.width() * ( thisIndex +  currentBlockIndex) +  galleryInnerPosition)
-                    }, settings.animateSpeed, function() {
+                        left: -($imgBlock.width() * (thisIndex + currentBlockIndex) + galleryInnerPosition)
+                    }, settings.animateSpeed, function () {
                         $imgBlock.removeClass('do-transition');
                     });
 
                     $imgBlock.addClass('do-transition');
 
-                    galleryInnerPosition = - ( $imgBlock.width() * ( thisIndex +  currentBlockIndex) +  galleryInnerPosition)
+                    galleryInnerPosition = -($imgBlock.width() * (thisIndex + currentBlockIndex) + galleryInnerPosition)
                 }
             }
 
@@ -531,25 +536,24 @@
             $imgBlock.eq(thisIndex).addClass('current');
 
             if (settings.thumbnailAnimation) {
-                $controlsBlock.find('.current').find('i').css({width: '', left: '', right: ''});
+                $controlsBlock.find('.current').find('i').css({ width: '', left: '', right: '' });
 
                 if (currentBlockIndex - thisIndex == -1) {
-                    animateThumbnail ('next', currentBlockIndex);
-                } else if (currentBlockIndex - thisIndex == 1) {
-                    animateThumbnail ('prev', currentBlockIndex);
+                    animateThumbnail('next', currentBlockIndex);
+                }
+                else if (currentBlockIndex - thisIndex == 1) {
+                    animateThumbnail('prev', currentBlockIndex);
                 }
             }
 
             $controlsBlock.find('.current').removeClass('current');
 
-
             $controlsItem.eq(thisIndex).addClass('current');
-
 
             getCurrentSlide();
             updateSlideVariables();
 
-            if (settings.autoplay ) {
+            if (settings.autoplay) {
                 clearInterval(sliderTimer);
                 autoplay();
             }
@@ -566,12 +570,14 @@
 
             if (index == $controlsItem.length - 1) {
                 $this.find('.next').addClass('hide');
-            } else {
+            }
+            else {
                 $this.find('.next').removeClass('hide');
             }
             if (index == 0) {
                 $this.find('.prev').addClass('hide');
-            } else {
+            }
+            else {
                 $this.find('.prev').removeClass('hide');
             }
         }
@@ -582,11 +588,12 @@
 
             if (direction == 'back') {
                 $galleryControlsInner.animate({
-                    left: controlsInnerPosition - ( $controlsItem.outerWidth() + settings.thumbnailMargin)
+                    left: controlsInnerPosition - ($controlsItem.outerWidth() + settings.thumbnailMargin)
                 }, settings.animateSpeed)
-            } else if (direction == 'forward') {
+            }
+            else if (direction == 'forward') {
                 $galleryControlsInner.animate({
-                    left: controlsInnerPosition + ( $controlsItem.outerWidth() + settings.thumbnailMargin)
+                    left: controlsInnerPosition + ($controlsItem.outerWidth() + settings.thumbnailMargin)
                 }, settings.animateSpeed)
             }
 
@@ -596,12 +603,12 @@
         function autoplay() {
             var countSlides = $imgBlock.length;
             //console.log('autoplay');
-            sliderTimer = setInterval(function() {
+            sliderTimer = setInterval(function () {
 
-                if ( (currentBlockIndex + 1) / countSlides  == 1  ) {
+                if ((currentBlockIndex + 1) / countSlides == 1) {
                     clearInterval(sliderTimer);
 
-                    setTimeout(function() {
+                    setTimeout(function () {
                         goToSlide(0)
                     }, settings.autoplayDelay / 2);
                 }
@@ -617,33 +624,33 @@
             currentBlockIndex = $currentBlock.index();
             var clickCount = 0;
 
-            $prevButton.on('click', function(){
-                if (!jQuery(this).hasClass('hide')){
+            $prevButton.on('click', function () {
+                if (!jQuery(this).hasClass('hide')) {
                     clickCount++;
                     $currentBlock = $galleryInner.find('.gallery__img-block.current');
                     prevSlide();
                 }
             });
 
-            $nextButton.on('click', function(){
-                if (!jQuery(this).hasClass('hide')){
+            $nextButton.on('click', function () {
+                if (!jQuery(this).hasClass('hide')) {
                     $currentBlock = $galleryInner.find('.gallery__img-block.current');
                     nextSlide();
                 }
             });
 
-
-            $controlsItem.on('click', function() {
+            $controlsItem.on('click', function () {
                 goToSlide(jQuery(this).index());
 
             });
 
             if (settings.fullscreen) {
                 var $fullscreenButton = $this.find('.' + _fullscreenButtonClass)
-                  , $fullscreenExitButton = jQuery('.fullscreen_' + $this.attr('class')).find('.' + _fullscreenExitClass)
-                  ;
+                    ,
+                    $fullscreenExitButton = jQuery('.fullscreen_' + $this.attr('class')).find('.' + _fullscreenExitClass)
+                ;
 
-                $fullscreenButton.on('click', function() {
+                $fullscreenButton.on('click', function () {
                     $fullscreenWrap.addClass('open');
                     $controlsBlock.appendTo($fullscreenWrap);
                     if (settings.controls == 'thumbnails') {
@@ -654,7 +661,7 @@
 
                 });
 
-                $fullscreenExitButton.on('click', function() {
+                $fullscreenExitButton.on('click', function () {
                     $fullscreenWrap.removeClass('open');
                     $controlsBlock.appendTo($this);
                     if (settings.controls == 'thumbnails') {
@@ -667,52 +674,52 @@
                 })
             }
 
-            if (settings.controls == 'thumbnails'){
-                $galleryControlsInner.on('mousedown', function( e ) {
+            if (settings.controls == 'thumbnails') {
+                $galleryControlsInner.on('mousedown', function (e) {
                     var clickPosition = e.pageX
-                      , startPosition = $galleryControlsInner.css('left')
-                      , offsetLeft = jQuery(this).offset().left
-                      , offsetRight = jQuery(this).offset().left + jQuery(this).outerWidth()
-                      , oldX
-                      , newX
-                      ;
+                        , startPosition = $galleryControlsInner.css('left')
+                        , offsetLeft = jQuery(this).offset().left
+                        , offsetRight = jQuery(this).offset().left + jQuery(this).outerWidth()
+                        , oldX
+                        , newX
+                    ;
 
-                    jQuery(window).on('mousemove', function(e) {
+                    jQuery(window).on('mousemove', function (e) {
 
                         var delta = clickPosition - e.pageX;
                         var oldX = e.pageX;
 
-                        (function() {
-                            setTimeout(function() {
+                        (function () {
+                            setTimeout(function () {
                                 newX = e.pageX
                             }, 50)
                         })();
 
-                        if (oldX > newX ) {
+                        if (oldX > newX) {
                             $galleryControlsInner.css('left', parseInt(startPosition) - delta);
                         }
 
-                        if (oldX < newX){
+                        if (oldX < newX) {
                             $galleryControlsInner.css('left', parseInt(startPosition) - delta);
                         }
 
                         e.preventDefault();
-                    }).on('mouseup', function(e) {
+                    }).on('mouseup', function (e) {
 
                         e.preventDefault();
 
                         if ($galleryControlsInner.offset().left >= $galleryControlsInner.parent().offset().left) {
                             $galleryControlsInner.addClass('go-back').css('left', 0);
-                            setTimeout(function() {
+                            setTimeout(function () {
                                 $galleryControlsInner.removeClass('go-back')
-                            },300)
+                            }, 300)
                         }
 
-                        if ($galleryControlsInner.offset().left + $galleryControlsInner.outerWidth()  <= $galleryControlsInner.parent().offset().left + $galleryControlsInner.parent().outerWidth()) {
+                        if ($galleryControlsInner.offset().left + $galleryControlsInner.outerWidth() <= $galleryControlsInner.parent().offset().left + $galleryControlsInner.parent().outerWidth()) {
                             $galleryControlsInner.addClass('go-back').css('left', $galleryControlsInner.parent().outerWidth() - $galleryControlsInner.outerWidth());
-                            setTimeout(function() {
+                            setTimeout(function () {
                                 $galleryControlsInner.removeClass('go-back')
-                            },300)
+                            }, 300)
                         }
                         jQuery(this).unbind('mousemove');
                     });
@@ -720,8 +727,8 @@
                 })
             }
 
-            jQuery(window).on('resize', function() {
-                if (settings.autoplay ) {
+            jQuery(window).on('resize', function () {
+                if (settings.autoplay) {
                     clearInterval(sliderTimer);
                 }
                 setGalleryHeight();
@@ -729,9 +736,9 @@
                 setInnerWidth();
                 updateSlideVariables();
 
-                $galleryInner.css('left', - (currentBlockIndex * $currentBlock.width()));
-                galleryInnerPosition = - (currentBlockIndex * $currentBlock.width());
-                if (settings.autoplay ) {
+                $galleryInner.css('left', -(currentBlockIndex * $currentBlock.width()));
+                galleryInnerPosition = -(currentBlockIndex * $currentBlock.width());
+                if (settings.autoplay) {
                     autoplay();
                 }
             })
@@ -743,11 +750,11 @@
             if ($this.find('.current').length > 0) {
                 index = $this.find('.current').index();
 
-
-                if (settings.controls == 'thumbnails'){
+                if (settings.controls == 'thumbnails') {
                     var curentItemOffset = $controlsItem.eq(index).offset().left + (($controlsItem.outerWidth() + settings.thumbnailMargin) / 2)
-                      , centerItemOffset = $centerThumbnail.offset().left + (($controlsItem.outerWidth() + settings.thumbnailMargin) / 2)
-                      ;
+                        ,
+                        centerItemOffset = $centerThumbnail.offset().left + (($controlsItem.outerWidth() + settings.thumbnailMargin) / 2)
+                    ;
 
                     if ($controlsItem.eq(index).index() > $centerThumbnail.index() - 1 && $controlsItem.eq(index).index() <= $controlsItem.length - $centerThumbnail.index() - 2) {
                         $galleryControlsInner.animate({
@@ -758,11 +765,10 @@
                 }
 
                 $controlsItem.eq(index).addClass('current');
-                $galleryInner.css('left', - (index * $imgBlock.width()));
+                $galleryInner.css('left', -(index * $imgBlock.width()));
 
-
-
-            } else {
+            }
+            else {
                 $imgBlock.first().addClass('current');
                 $controlsItem.first().addClass('current');
             }
@@ -783,10 +789,10 @@
             setInnerWidth();
             showImg();
 
-
-            if (settings.controls == 'points'){
+            if (settings.controls == 'points') {
                 createControls();
-            } else if (settings.controls == 'thumbnails') {
+            }
+            else if (settings.controls == 'thumbnails') {
                 createThumbnails();
                 getCenterThumbnail();
             }
@@ -803,7 +809,7 @@
 
             bindEvents();
 
-            if (settings.autoplay ) {
+            if (settings.autoplay) {
                 autoplay();
             }
         }
@@ -826,15 +832,15 @@
         }
 
         return this.each(function () {
-        /*
-            var ele = jQuery(this);
-            if (ele.is("img") && jQuery.isFunction(callback)) {
-                ele.one("load", callback);
-                if (isImageLoaded(this)) {
-                    ele.trigger("load");
+            /*
+                var ele = jQuery(this);
+                if (ele.is("img") && jQuery.isFunction(callback)) {
+                    ele.one("load", callback);
+                    if (isImageLoaded(this)) {
+                        ele.trigger("load");
+                    }
                 }
-            }
-           */
+               */
         });
     };
 })(jQuery);

@@ -6,23 +6,23 @@
     {/if}
 
     {import_js_block}
-     {literal}
+    {literal}
         window.addEvent('domready', function () {
-            var loaded = false;
+        var loaded = false;
 
-            $$('ul#jobdetail-pane.nav.nav-tabs li a').addEvent('click',function(){
-                if (loaded == false) {
-                    load_gmaps();
-                }
-                gmap_showmap.delay(500);
-                loaded = true;
-            });
+        $$('ul#jobdetail-pane.nav.nav-tabs li a').addEvent('click',function(){
+        if (loaded == false) {
+        load_gmaps();
+        }
+        gmap_showmap.delay(500);
+        loaded = true;
         });
-     {/literal}
+        });
+    {/literal}
     {/import_js_block}
 
-   {starttab  name="jobdetail-pane" id="tab2" text="COM_JOBS_LOCATION_ON_MAP"|translate}
-        {*<div id="map_canvas" style="width: {$cfg->googlemap_gx|default:250}px; height: {$cfg->googlemap_gy|default:250}px"></div>*}
-    <div id = "map_canvas" class="maps_detail_jobs"></div>
-   {endtab}
+    {starttab  name="jobdetail-pane" id="tab2" text="COM_JOBS_LOCATION_ON_MAP"|translate}
+    {*<div id="map_canvas" style="width: {$cfg->googlemap_gx|default:250}px; height: {$cfg->googlemap_gy|default:250}px"></div>*}
+    <div id="map_canvas" class="maps_detail_jobs"></div>
+    {endtab}
 {/if}

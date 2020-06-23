@@ -1,16 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <form>
-	<fieldset>
-		<field name = "merchantnumber" type = "text" label = "ePay Merchant ID" description = "" class = "inputbox" size = "30" required = "true" default = "" />
-		<field name = "Dankort/VISA Dankort" type = "checkbox" label = "Dankort/VISA Dankort" description = "" class = "inputbox" required = "false" default = "1" />
-		<field name = "VISA / VISA Electron" type = "checkbox" label = "VISA / VISA Electron" description = "" class = "inputbox" required = "false" default = "1" />
-		<field name = "Mastercard" type = "checkbox" label = "Mastercard" description = "" class = "inputbox" required = "false" default = "1" />
-		<field name = "JCB" type = "checkbox" label = "JCB" description = "" class = "inputbox" required = "false" default = "1" />
-		<field name = "Maestro" type = "checkbox" label = "Maestro" description = "" class = "inputbox" required = "false" default = "1" />
-		<field name = "Diners Club" type = "checkbox" label = "Diners Club" description = "" class = "inputbox" required = "false" default = "1" />
-		<field name = "American Express" type = "checkbox" label = "American Express" description = "" class = "inputbox" required = "false" default = "1" />
-		<field name = "Forbrugsforeningen" type = "checkbox" label = "Forbrugsforeningen" description = "" class = "inputbox" required = "false" default = "1" />
-	</fieldset>
+    <fieldset>
+        <field name="merchantnumber" type="text" label="ePay Merchant ID" description="" class="inputbox" size="30"
+               required="true" default=""/>
+        <field name="Dankort/VISA Dankort" type="checkbox" label="Dankort/VISA Dankort" description="" class="inputbox"
+               required="false" default="1"/>
+        <field name="VISA / VISA Electron" type="checkbox" label="VISA / VISA Electron" description="" class="inputbox"
+               required="false" default="1"/>
+        <field name="Mastercard" type="checkbox" label="Mastercard" description="" class="inputbox" required="false"
+               default="1"/>
+        <field name="JCB" type="checkbox" label="JCB" description="" class="inputbox" required="false" default="1"/>
+        <field name="Maestro" type="checkbox" label="Maestro" description="" class="inputbox" required="false"
+               default="1"/>
+        <field name="Diners Club" type="checkbox" label="Diners Club" description="" class="inputbox" required="false"
+               default="1"/>
+        <field name="American Express" type="checkbox" label="American Express" description="" class="inputbox"
+               required="false" default="1"/>
+        <field name="Forbrugsforeningen" type="checkbox" label="Forbrugsforeningen" description="" class="inputbox"
+               required="false" default="1"/>
+    </fieldset>
 </form>
 

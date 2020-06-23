@@ -1,7 +1,7 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
@@ -9,7 +9,7 @@ com_jobsfactory - Jobs Factory 1.6.5
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
  * @subpackage: Pay per listing
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
@@ -19,15 +19,10 @@ jimport('joomla.html.parameter');
 class JobsfactoryPricingModelListing extends JModelLegacy
 {
     var $name = "listing";
-    var $description = "Pay per listing";
-    var $context = 'listing';
 
-    function loadPricingObject()
-    {
-        $db = JFactory::getDbo();
-        $db->setQuery("select * from `#__" . APP_PREFIX . "_pricing` where `itemname`='" . $this->name . "'");
-        return $db->loadObject();
-    }
+    var $description = "Pay per listing";
+
+    var $context = 'listing';
 
     function getItemPrices()
     {
@@ -45,8 +40,58 @@ class JobsfactoryPricingModelListing extends JModelLegacy
         $db->setQuery("select category,price from `#__" . APP_PREFIX . "_pricing_categories` where `itemname`='" . $this->name . "'");
         $res->category_pricing = $db->loadAssocList('category');
 
-
         return $res;
+    }
+
+    function loadPricingObject()
+    {
+        $db = JFactory::getDbo();
+        $db->setQuery("select * from `#__" . APP_PREFIX . "_pricing` where `itemname`='" . $this->name . "'");
+
+        return $db->loadObject();
+    }
+
+    function saveItemPrices($d)
+    {
+        $params = new JRegistry();
+        $params->set('price_powerseller', \Joomla\Utilities\ArrayHelper::getValue($d, 'price_powerseller'));
+        $params->set('price_verified', \Joomla\Utilities\ArrayHelper::getValue($d, 'price_verified'));
+        $params->set('category_pricing_enabled', \Joomla\Utilities\ArrayHelper::getValue($d, 'category_pricing_enabled'));
+        $p = $params->toString('INI');
+        $price = \Joomla\Utilities\ArrayHelper::getValue($d, 'default_price');
+        $currency = \Joomla\Utilities\ArrayHelper::getValue($d, 'currency');
+
+        $db = JFactory::getDbo();
+        $db->setQuery("update `#__" . APP_PREFIX . "_pricing`
+            set `price`='$price',`currency`='$currency',
+            `params`='$p'
+            where `itemname`='listing'");
+        $db->execute();
+
+        $db->setQuery("delete from `#__" . APP_PREFIX . "_pricing_categories` where `itemname`='" . $this->name . "'");
+        $db->execute();
+
+        $category_pricing = \Joomla\Utilities\ArrayHelper::getValue($d, 'category_pricing', [], 'array');
+        foreach ($category_pricing as $k => $v)
+            if (!empty($v) || ($v === '0')) {
+                $db->setQuery("insert into `#__" . APP_PREFIX . "_pricing_categories` (`category`,`price`,`itemname`) values ('$k','$v','" . $this->name . "')");
+                $db->execute();
+            }
+    }
+
+    function getOderitem($job)
+    {
+        $price = $this->getItemPrice($job->cat);
+        $item = new stdClass();
+        $item->itemname = $this->name;
+        $item->itemdetails = JText::_($this->description);
+        $item->iteminfo = $job->id;
+        $item->price = $price->price;
+        $item->currency = $price->currency;
+        $item->quantity = 1;
+        $item->params = '';
+
+        return $item;
     }
 
     function getItemPrice($category)
@@ -72,47 +117,5 @@ class JobsfactoryPricingModelListing extends JModelLegacy
         $res->currency = $r->currency;
 
         return $res;
-    }
-
-    function saveItemPrices($d)
-    {
-        $params = new JRegistry();
-        $params->set('price_powerseller', \Joomla\Utilities\ArrayHelper::getValue($d, 'price_powerseller'));
-        $params->set('price_verified', \Joomla\Utilities\ArrayHelper::getValue($d, 'price_verified'));
-        $params->set('category_pricing_enabled', \Joomla\Utilities\ArrayHelper::getValue($d, 'category_pricing_enabled'));
-        $p = $params->toString('INI');
-        $price = \Joomla\Utilities\ArrayHelper::getValue($d, 'default_price');
-        $currency = \Joomla\Utilities\ArrayHelper::getValue($d, 'currency');
-
-        $db = JFactory::getDbo();
-        $db->setQuery("update `#__" . APP_PREFIX . "_pricing`
-            set `price`='$price',`currency`='$currency',
-            `params`='$p'
-            where `itemname`='listing'");
-        $db->execute();
-
-        $db->setQuery("delete from `#__" . APP_PREFIX . "_pricing_categories` where `itemname`='" . $this->name . "'");
-        $db->execute();
-
-        $category_pricing = \Joomla\Utilities\ArrayHelper::getValue($d, 'category_pricing', array(), 'array');
-        foreach ($category_pricing as $k => $v)
-            if (!empty($v) || ($v === '0')) {
-                $db->setQuery("insert into `#__" . APP_PREFIX . "_pricing_categories` (`category`,`price`,`itemname`) values ('$k','$v','" . $this->name . "')");
-                $db->execute();
-            }
-    }
-
-    function getOderitem($job)
-    {
-        $price = $this->getItemPrice($job->cat);
-        $item = new stdClass();
-        $item->itemname = $this->name;
-        $item->itemdetails = JText::_($this->description);
-        $item->iteminfo = $job->id;
-        $item->price = $price->price;
-        $item->currency = $price->currency;
-        $item->quantity = 1;
-        $item->params = '';
-        return $item;
     }
 }

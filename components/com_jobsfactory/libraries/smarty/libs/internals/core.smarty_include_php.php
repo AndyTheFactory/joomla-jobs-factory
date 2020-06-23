@@ -1,6 +1,6 @@
 <?php
-    defined('_JEXEC') or die('Restricted access');
-    /** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
+defined('_JEXEC') or die('Restricted access');
+/** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
 
 /**
  * Smarty plugin
@@ -23,7 +23,7 @@
 
 function smarty_core_smarty_include_php($params, &$smarty)
 {
-    $_params = array('resource_name' => $params['smarty_file']);
+    $_params = ['resource_name' => $params['smarty_file']];
     require_once(SMARTY_CORE_DIR . 'core.get_php_resource.php');
     smarty_core_get_php_resource($_params, $smarty);
     $_smarty_resource_type = $_params['resource_type'];
@@ -33,20 +33,22 @@ function smarty_core_smarty_include_php($params, &$smarty)
         ob_start();
         if ($_smarty_resource_type == 'file') {
             $smarty->_include($_smarty_php_resource, $params['smarty_once'], $params['smarty_include_vars']);
-        } else {
+        }
+        else {
             $smarty->_eval($_smarty_php_resource, $params['smarty_include_vars']);
         }
         $smarty->assign($params['smarty_assign'], ob_get_contents());
         ob_end_clean();
-    } else {
+    }
+    else {
         if ($_smarty_resource_type == 'file') {
             $smarty->_include($_smarty_php_resource, $params['smarty_once'], $params['smarty_include_vars']);
-        } else {
+        }
+        else {
             $smarty->_eval($_smarty_php_resource, $params['smarty_include_vars']);
         }
     }
 }
-
 
 /* vim: set expandtab: */
 

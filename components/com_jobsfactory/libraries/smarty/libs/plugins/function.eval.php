@@ -1,12 +1,11 @@
 <?php
-    defined('_JEXEC') or die('Restricted access');
-    /** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
+defined('_JEXEC') or die('Restricted access');
+/** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
 /**
  * Smarty plugin
  * @package Smarty
  * @subpackage plugins
  */
-
 
 /**
  * Smarty {eval} function plugin
@@ -22,13 +21,13 @@
  */
 function smarty_function_eval($params, &$smarty)
 {
-
     if (!isset($params['var'])) {
         $smarty->trigger_error("eval: missing 'var' parameter");
+
         return;
     }
 
-    if($params['var'] == '') {
+    if ($params['var'] == '') {
         return;
     }
 
@@ -41,7 +40,8 @@ function smarty_function_eval($params, &$smarty)
 
     if (!empty($params['assign'])) {
         $smarty->assign($params['assign'], $_contents);
-    } else {
+    }
+    else {
         return $_contents;
     }
 }

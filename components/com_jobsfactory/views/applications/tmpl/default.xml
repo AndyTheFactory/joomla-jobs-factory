@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <metadata>
-        <layout title="COM_JOBSFACTORY_APPLICATIONS_VIEW_DEFAULT_TITLE" option="COM_JOBSFACTORY_APPLICATIONS_VIEW_DEFAULT_OPTION">
-                <message>
-                        <![CDATA[COM_JOBSFACTORY_APPLICATIONS_VIEW_DEFAULT_DESC]]>
-                </message>
-        </layout>
+    <layout title="COM_JOBSFACTORY_APPLICATIONS_VIEW_DEFAULT_TITLE"
+            option="COM_JOBSFACTORY_APPLICATIONS_VIEW_DEFAULT_OPTION">
+        <message>
+            <![CDATA[COM_JOBSFACTORY_APPLICATIONS_VIEW_DEFAULT_DESC]]>
+        </message>
+    </layout>
     <fields name="request">
         <fieldset name="request" label="Basic Parameters">
-            <field name="task" type="hidden" default="myapplications" />
+            <field name="task" type="hidden" default="myapplications"/>
             <field name="controller" type="hidden" default="applications"/>
         </fieldset>
     </fields>

@@ -1,13 +1,12 @@
 <?php
-    defined('_JEXEC') or die('Restricted access');
-    /** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
+defined('_JEXEC') or die('Restricted access');
+/** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
 
 /**
  * Smarty plugin
  * @package Smarty
  * @subpackage plugins
  */
-
 
 /**
  * Smarty indent modifier plugin
@@ -23,9 +22,9 @@
  * @param string
  * @return string
  */
-function smarty_modifier_indent($string,$chars=4,$char=" ")
+function smarty_modifier_indent($string, $chars = 4, $char = " ")
 {
-    return preg_replace('!^!m',str_repeat($char,$chars),$string);
+    return preg_replace('!^!m', str_repeat($char, $chars), $string);
 }
 
 ?>

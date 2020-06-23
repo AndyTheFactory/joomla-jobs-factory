@@ -1,104 +1,104 @@
 <?php
-	/**------------------------------------------------------------------------
-	 * thefactory - The Factory Class Library - v 3.0.0
-	 * ------------------------------------------------------------------------
-	 *
-	 * @author    thePHPfactory
-	 * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
-	 * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
-	 *            Websites: http://www.thePHPfactory.com
-	 *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
-	 * @build     : 01/04/2012
-	 * @package   : thefactory
-	 * @subpackage: config
-	 *            -------------------------------------------------------------------------*/
+/**------------------------------------------------------------------------
+ * thefactory - The Factory Class Library - v 3.0.0
+ * ------------------------------------------------------------------------
+ *
+ * @author    thePHPfactory
+ * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
+ * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
+ *            Websites: http://www.thePHPfactory.com
+ *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
+ * @build     : 01/04/2012
+ * @package   : thefactory
+ * @subpackage: config
+ *            -------------------------------------------------------------------------*/
 
-	defined('_JEXEC') or die('Restricted access');
+defined('_JEXEC') or die('Restricted access');
 
-	jimport('joomla.application.component.model');
-	jimport('joomla.application.component.helper');
+jimport('joomla.application.component.model');
+jimport('joomla.application.component.helper');
 
-	class JTheFactoryModelConfig extends JModelLegacy
-	{
-		var $context = 'config';
-		var $formxml = NULL;
+class JTheFactoryModelConfig extends JModelLegacy
+{
+    var $context = 'config';
 
-		public function __construct($config)
-		{
-			parent::__construct($config);
-			$this->context = APP_EXTENSION . "_config.";
-			$this->formxml = $config['formxml'];
-		}
+    var $formxml = NULL;
 
-		public function getDataFromRequest()
-		{
-			jimport('joomla.form.form');
-			$data = JTheFactoryHelper::getRequestArray('post', 'html');
-			unset($data['option']);
-			unset($data['task']);
-			foreach ($data as $k => $d)
-				if (strpos($k, '_') === 0)
-					unset($data[$k]);
+    public function __construct($config)
+    {
+        parent::__construct($config);
+        $this->context = APP_EXTENSION . "_config.";
+        $this->formxml = $config['formxml'];
+    }
 
-			$form = JForm::getInstance('thefactory_component_config', $this->formxml);
+    public function getDataFromRequest()
+    {
+        jimport('joomla.form.form');
+        $data = JTheFactoryHelper::getRequestArray('post', 'html');
+        unset($data['option']);
+        unset($data['task']);
+        foreach ($data as $k => $d)
+            if (strpos($k, '_') === 0)
+                unset($data[$k]);
 
-			$fields = $form->getFieldset();
-			foreach ($fields as $field)
-				if ($field->type == 'Checkbox')
-					$data[$field->name] = array_key_exists($field->name, $data) ? intval($data[$field->name]) : 0;
+        $form = JForm::getInstance('thefactory_component_config', $this->formxml);
 
-			return $data;
-		}
+        $fields = $form->getFieldset();
+        foreach ($fields as $field)
+            if ($field->type == 'Checkbox')
+                $data[$field->name] = array_key_exists($field->name, $data) ? intval($data[$field->name]) : 0;
 
-		public function save($data)
-		{
-			// Get the previous configuration.
-			if (is_object($data)) {
-				$data = Joomla\Utilities\ArrayHelper::fromObject($data);
-			}
+        return $data;
+    }
 
-			$prev = JTheFactoryHelper::getConfig();
-			$prev = Joomla\Utilities\ArrayHelper::fromObject($prev);
-			$data = array_merge($prev, $data);
+    public function save($data)
+    {
+        // Get the previous configuration.
+        if (is_object($data)) {
+            $data = Joomla\Utilities\ArrayHelper::fromObject($data);
+        }
 
-			// Remove form token from data
-			foreach($data as $k => $v){
-				if ($k == JSession::getFormToken()) {
-					unset($data[$k]);
-				}
-			}
+        $prev = JTheFactoryHelper::getConfig();
+        $prev = Joomla\Utilities\ArrayHelper::fromObject($prev);
+        $data = array_merge($prev, $data);
 
-			$configfile = JTheFactoryAdminHelper::getConfigFile();
+        // Remove form token from data
+        foreach ($data as $k => $v) {
+            if ($k == JSession::getFormToken()) {
+                unset($data[$k]);
+            }
+        }
 
-			$config = new Joomla\Registry\Registry('thefactory_component_config');
-			$config->loadArray($data);
+        $configfile = JTheFactoryAdminHelper::getConfigFile();
 
-			jimport('joomla.filesystem.path');
-			jimport('joomla.filesystem.file');
-			jimport('joomla.client.helper');
+        $config = new Joomla\Registry\Registry('thefactory_component_config');
+        $config->loadArray($data);
 
-			// Get the new FTP credentials.
-			$ftp = JClientHelper::getCredentials('ftp', TRUE);
+        jimport('joomla.filesystem.path');
+        jimport('joomla.filesystem.file');
+        jimport('joomla.client.helper');
 
-			// Attempt to make the file writeable if using FTP.
-			if (!$ftp['enabled'] && JPath::isOwner($configfile) && !JPath::setPermissions($configfile, '0644')) {
-				JFactory::getApplication()->enqueueMessage(JText::_("FACTORY_SETTINGS_FILE_IS_NOT_WRITABLE"), 'error');
+        // Get the new FTP credentials.
+        $ftp = JClientHelper::getCredentials('ftp', TRUE);
 
-			}
+        // Attempt to make the file writeable if using FTP.
+        if (!$ftp['enabled'] && JPath::isOwner($configfile) && !JPath::setPermissions($configfile, '0644')) {
+            JFactory::getApplication()->enqueueMessage(JText::_("FACTORY_SETTINGS_FILE_IS_NOT_WRITABLE"), 'error');
+        }
 
-			// Attempt to write the configuration file as a PHP class named JConfig.
-			$configString = $config->toString('PHP', array('class' => ucfirst(APP_PREFIX) . "Config", 'closingtag' => FALSE));
-			if (!JFile::write($configfile, $configString)) {
-				JFactory::getApplication()->enqueueMessage(JText::_("FACTORY_SETTINGS_FILE_WRITE_FAILED"), 'error');
+        // Attempt to write the configuration file as a PHP class named JConfig.
+        $configString = $config->toString('PHP', ['class' => ucfirst(APP_PREFIX) . "Config", 'closingtag' => FALSE]);
+        if (!JFile::write($configfile, $configString)) {
+            JFactory::getApplication()->enqueueMessage(JText::_("FACTORY_SETTINGS_FILE_WRITE_FAILED"), 'error');
 
-				return FALSE;
-			}
+            return FALSE;
+        }
 
-			// Attempt to make the file unwriteable if using FTP.
-			if (!$ftp['enabled'] && JPath::isOwner($configfile) && !JPath::setPermissions($configfile, '0444')) {
-				JFactory::getApplication()->enqueueMessage(JText::_("FACTORY_SETTINGS_FILE_IS_NOT_WRITABLE"), 'error');
-			}
+        // Attempt to make the file unwriteable if using FTP.
+        if (!$ftp['enabled'] && JPath::isOwner($configfile) && !JPath::setPermissions($configfile, '0444')) {
+            JFactory::getApplication()->enqueueMessage(JText::_("FACTORY_SETTINGS_FILE_IS_NOT_WRITABLE"), 'error');
+        }
 
-			return TRUE;
-		}
-	}
+        return TRUE;
+    }
+}

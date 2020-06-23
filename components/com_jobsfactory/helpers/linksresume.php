@@ -1,27 +1,50 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
  * Websites: http://www.thePHPfactory.com
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
 class JobsHelperLinksResume
 {
 
+    function get($resume, $params)
+    {
+        $linktype = $params;
+        if (is_array($params)) $linktype = $params[0];
+        if (!$linktype) {
+            //JError::raiseNotice(113, JText::sprintf("Link Type '%s' is unknown!", $linktype));
+            if (JDEBUG)
+                JFactory::getApplication()->enqueueMessage("Link Type $linktype is unknown!", 'notice');
+
+            return "";
+        }
+        $links = self::getLinks($resume);
+        if (isset($links[$linktype]))
+            return $links[$linktype];
+        else {
+            //JError::raiseNotice(113, JText::sprintf("Link Type '%s' is unknown!", $linktype));
+            if (JDEBUG)
+                JFactory::getApplication()->enqueueMessage("Link Type $linktype is unknown!", 'notice');
+
+            return "";
+        }
+    }
+
     function getLinks($resume)
     {
         static $links;
-        if (!$resume->id) return array();
+        if (!$resume->id) return [];
         if (isset($links[$resume->id])) return $links[$resume->id];
 
-        $links[$resume->id] = array();
+        $links[$resume->id] = [];
         $links[$resume->id]['resumes'] = JobsHelperRoute::getResumeDetailRoute($resume->id);
         $links[$resume->id]['edit'] = JobsHelperRoute::getResumeEditRoute($resume->id);
         $links[$resume->id]['cancel'] = JobsHelperRoute::getResumeCancelRoute($resume->id);
@@ -43,32 +66,8 @@ class JobsHelperLinksResume
                 $href = JobsHelperRoute::getTagsRoute($tags[$i]);
                 $links[$resume->id]['tags'] .= "<span class='job_tag'><a href='$href'>" . $tags[$i] . "</a>" . (($i + 1 < count($tags)) ? "," : "") . "</span>";
             }
+
         return $links[$resume->id];
-    }
-
-    function get($resume, $params)
-    {
-        $linktype = $params;
-        if (is_array($params)) $linktype = $params[0];
-        if (!$linktype) {
-            //JError::raiseNotice(113, JText::sprintf("Link Type '%s' is unknown!", $linktype));
-            if (JDEBUG)
-                JFactory::getApplication()->enqueueMessage("Link Type $linktype is unknown!", 'notice');
-
-            return "";
-
-        }
-        $links = self::getLinks($resume);
-        if (isset($links[$linktype]))
-            return $links[$linktype];
-        else
-        {
-            //JError::raiseNotice(113, JText::sprintf("Link Type '%s' is unknown!", $linktype));
-            if (JDEBUG)
-                JFactory::getApplication()->enqueueMessage("Link Type $linktype is unknown!", 'notice');
-            return "";
-
-        }
     }
 
 }

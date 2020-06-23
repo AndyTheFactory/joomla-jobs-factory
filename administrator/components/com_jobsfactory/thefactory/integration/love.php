@@ -1,69 +1,70 @@
 <?php
-	/**------------------------------------------------------------------------
-	 * thefactory - The Factory Class Library - v 3.0.0
-	 * ------------------------------------------------------------------------
-	 *
-	 * @author    thePHPfactory
-	 * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
-	 * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
-	 *            Websites: http://www.thePHPfactory.com
-	 *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
-	 * @build     : 01/04/2012
-	 * @package   : thefactory
-	 * @subpackage: integration
-	 *            -------------------------------------------------------------------------*/
+/**------------------------------------------------------------------------
+ * thefactory - The Factory Class Library - v 3.0.0
+ * ------------------------------------------------------------------------
+ *
+ * @author    thePHPfactory
+ * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
+ * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
+ *            Websites: http://www.thePHPfactory.com
+ *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
+ * @build     : 01/04/2012
+ * @package   : thefactory
+ * @subpackage: integration
+ *            -------------------------------------------------------------------------*/
 
-	defined('_JEXEC') or die('Restricted access');
+defined('_JEXEC') or die('Restricted access');
 
-	/**
-	 * Class JTheFactoryIntegrationLove
-	 */
-	class JTheFactoryIntegrationLove extends JTheFactoryIntegration
-	{
-		/**
-		 * mode
-		 *
-		 * @var string
-		 */
-		var $mode = "love";
-		/**
-		 * table
-		 *
-		 * @var string
-		 */
-		var $table = "#__lovefactory_profiles";
-		/**
-		 * keyfield
-		 *
-		 * @var string
-		 */
-		var $keyfield = "user_id";
+/**
+ * Class JTheFactoryIntegrationLove
+ */
+class JTheFactoryIntegrationLove extends JTheFactoryIntegration
+{
+    /**
+     * mode
+     *
+     * @var string
+     */
+    var $mode = "love";
 
+    /**
+     * table
+     *
+     * @var string
+     */
+    var $table = "#__lovefactory_profiles";
 
-		/**
-		 * detectIntegration
-		 *
-		 * @return bool
-		 */
-		public static function detectIntegration()
-		{
-			$database = JFactory::getDBO();
-			$database->setQuery("SELECT count(*) FROM `#__extensions` WHERE `element`='com_lovefactory'");
+    /**
+     * keyfield
+     *
+     * @var string
+     */
+    var $keyfield = "user_id";
 
-			return $database->loadResult() > 0;
-		}
+    /**
+     * detectIntegration
+     *
+     * @return bool
+     */
+    public static function detectIntegration()
+    {
+        $database = JFactory::getDBO();
+        $database->setQuery("SELECT count(*) FROM `#__extensions` WHERE `element`='com_lovefactory'");
 
-		/**
-		 * getUserProfile
-		 *
-		 * @param int $userid
-		 *
-		 * @return array
-		 */
-		public function getUserProfile($userid = 0)
-		{
-			$db    = JFactory::getDBO();
-			$query = "SELECT `p`.*,
+        return $database->loadResult() > 0;
+    }
+
+    /**
+     * getUserProfile
+     *
+     * @param int $userid
+     *
+     * @return array
+     */
+    public function getUserProfile($userid = 0)
+    {
+        $db = JFactory::getDBO();
+        $query = "SELECT `p`.*,
 					   `u`.`username`,
 					   `m`.`title`,
 					   `m`.`title` AS `testering`,
@@ -78,209 +79,204 @@
 				   WHERE `p`.`user_id` = '{$userid}'
 				   GROUP BY `p`.`user_id`
 				 ";
-			// Rows removed from query because table  #__lovefactory_geo no longer exist
-			// ,
-			// IF (`g`.`lat` IS NOT NULL, `g`.`lat`, 0) AS `googleX`,
-			// IF (`g`.`lng` IS NOT NULL, `g`.`lng`, 0) AS `googleY`
-			// LEFT JOIN `#__lovefactory_geo` AS `g` ON `g`.`user_id` = `p`.`user_id`
-			$db->setQuery($query);
-			$userdata = $db->loadObject();
-			// Trick inserted for compatibility with all of the others thefactory components
-			// where is used userid instead of user_id used by lovefactory
-			$userdata->userid = isset($userdata->user_id) ? $userdata->user_id : NULL;
+        // Rows removed from query because table  #__lovefactory_geo no longer exist
+        // ,
+        // IF (`g`.`lat` IS NOT NULL, `g`.`lat`, 0) AS `googleX`,
+        // IF (`g`.`lng` IS NOT NULL, `g`.`lng`, 0) AS `googleY`
+        // LEFT JOIN `#__lovefactory_geo` AS `g` ON `g`.`user_id` = `p`.`user_id`
+        $db->setQuery($query);
+        $userdata = $db->loadObject();
+        // Trick inserted for compatibility with all of the others thefactory components
+        // where is used userid instead of user_id used by lovefactory
+        $userdata->userid = isset($userdata->user_id) ? $userdata->user_id : NULL;
 
+        // Get country name by its id stored in lovefactory_profile
+        $fieldsMap = $this->getIntegrationArray();
+        $countryMapField = $fieldsMap['country'];
+        $countryCFId = filter_var($countryMapField, FILTER_SANITIZE_NUMBER_INT);
+        $query_CF_love = "SELECT `params` FROM `#__lovefactory_fields` WHERE `id`='" . $countryCFId . "'";
+        $db->setQuery($query_CF_love);
+        $countriesObj = json_decode($db->loadResult());
+        // Replace here country id with corespondent country name
+        if (isset($userdata->$countryMapField)) {
+            $userdata->$countryMapField = $countriesObj->choices->default[$userdata->$countryMapField];
+        }
 
-			// Get country name by its id stored in lovefactory_profile
-			$fieldsMap       = $this->getIntegrationArray();
-			$countryMapField = $fieldsMap['country'];
-			$countryCFId     = filter_var($countryMapField, FILTER_SANITIZE_NUMBER_INT);
-			$query_CF_love   = "SELECT `params` FROM `#__lovefactory_fields` WHERE `id`='" . $countryCFId . "'";
-			$db->setQuery($query_CF_love);
-			$countriesObj = json_decode($db->loadResult());
-			// Replace here country id with corespondent country name
-			if (isset($userdata->$countryMapField)) {
-				$userdata->$countryMapField = $countriesObj->choices->default[$userdata->$countryMapField];
-			}
+        if ($userdata) {
+            foreach ($userdata as $k => $v) {
+                // Ignore other fields than custom fields
+                $pos_1 = strpos($k, 'field_');
+                $pos_2 = strpos($k, '_visibility');
+                if (FALSE === $pos_1 || FALSE !== $pos_2) {
+                    continue;
+                }
+                $fieldId = filter_var($k, FILTER_SANITIZE_NUMBER_INT);
+                // Get correspondent field name for this user data profile field from #__lovefactory_field
+                $query = "SELECT `title` FROM `#__lovefactory_fields` WHERE `id` = '{$fieldId}'";
+                $db->setQuery($query);
 
+                $replacedKey = str_replace(' ', '_', strtolower($db->loadResult()));
+                $userdata->$replacedKey = $v;
+            }
 
-			if ($userdata) {
+            return get_object_vars($userdata);
+        }
+        else {
+            return [];
+        }
+    }
 
-				foreach ($userdata as $k => $v) {
-					// Ignore other fields than custom fields
-					$pos_1 = strpos($k, 'field_');
-					$pos_2 = strpos($k, '_visibility');
-					if (FALSE === $pos_1 || FALSE !== $pos_2) {
-						continue;
-					}
-					$fieldId = filter_var($k, FILTER_SANITIZE_NUMBER_INT);
-					// Get correspondent field name for this user data profile field from #__lovefactory_field
-					$query = "SELECT `title` FROM `#__lovefactory_fields` WHERE `id` = '{$fieldId}'";
-					$db->setQuery($query);
+    /**
+     * getIntegrationArray
+     *
+     * @return array
+     */
+    public static function getIntegrationArray()
+    {
+        $MyApp = JTheFactoryApplication::getInstance();
+        $tablename = $MyApp->getIniValue("field_map_table", "profile-integration");
+        $fieldmap = [];
 
-					$replacedKey            = str_replace(' ', '_', strtolower($db->loadResult()));
-					$userdata->$replacedKey = $v;
+        $database = JFactory::getDBO();
+        $database->setQuery("SELECT `field`, `assoc_field` FROM `" . $tablename . "`");
+        $r = $database->loadAssocList();
 
-				}
+        for ($i = 0; $i < count($r); $i++) {
+            $fieldmap[$r[$i]['field']] = $r[$i]['assoc_field'];
+        }
 
-				return get_object_vars($userdata);
-			} else {
-				return array();
-			}
-		}
+        return $fieldmap;
+    }
 
-		/**
-		 * getIntegrationArray
-		 *
-		 * @return array
-		 */
-		public static function getIntegrationArray()
-		{
-			$MyApp     = JTheFactoryApplication::getInstance();
-			$tablename = $MyApp->getIniValue("field_map_table", "profile-integration");
-			$fieldmap  = array();
+    /**
+     * getProfileLink
+     *
+     * @param $userid
+     *
+     * @return string
+     */
+    public function getProfileLink($userid)
+    {
+        $link = JURI::root() . "index.php?option=com_lovefactory&view=profile";
+        if ($userid) {
+            $link .= "&user_id=" . $userid;
+        }
 
-			$database = JFactory::getDBO();
-			$database->setQuery("SELECT `field`, `assoc_field` FROM `" . $tablename . "`");
-			$r = $database->loadAssocList();
+        return $link;
+    }
 
-			for ($i = 0; $i < count($r); $i++) {
-				$fieldmap[$r[$i]['field']] = $r[$i]['assoc_field'];
-			}
+    /**
+     * getUserList
+     *
+     * @param int $limitstart
+     * @param int $limit
+     * @param null $filters
+     * @param null $ordering
+     *
+     * @return mixed
+     */
+    public function getUserList($limitstart = 0, $limit = 30, $filters = NULL, $ordering = NULL)
+    {
+        $db = JFactory::getDBO();
+        $integrationArray = $this->getIntegrationArray();
+        $integrationFields = $this->getIntegrationFields();
 
-			return $fieldmap;
+        $colums = ['u.username', 'profile.*'];
 
-		}
+        foreach ($integrationFields as $field) {
+            if ($field == 'googleX' || $field == 'googleY') continue;
+            if ($integrationArray[$field]) $colums[] = 'profile.' . $integrationArray[$field] . " as `{$field}`";
+            else
+                $colums[] = "'' AS `{$field}`"; //field not defined, thus provided empty
+        }
+        //$colums[]=" `g`.`lat` AS `googleX`";
+        //$colums[]=" `g`.`lng` AS `googleY`";
 
-		/**
-		 * getProfileLink
-		 *
-		 * @param $userid
-		 *
-		 * @return string
-		 */
-		public function getProfileLink($userid)
-		{
-			$link = JURI::root() . "index.php?option=com_lovefactory&view=profile";
-			if ($userid) {
-				$link .= "&user_id=" . $userid;
-			}
+        $query = "SELECT " . implode(',', $colums);
 
-			return $link;
-		}
+        $query .= " FROM `#__users` AS `u` ";
+        $query .= " LEFT JOIN `#__lovefactory_profiles` AS `profile` ON `u`.`id` = `profile`.`user_id` ";
+        //$query.=" LEFT JOIN `#__lovefactory_geo` AS `g` ON `u`.`id` = `g`.`user_id` ";
 
-		/**
-		 * _buildWhere
-		 *
-		 * @param $filters
-		 *
-		 * @return array
-		 */
-		public function _buildWhere($filters)
-		{
-			$integrationArray = $this->getIntegrationArray();
-			$where            = array();
-			$w                = array();
+        $where = $this->_buildWhere($filters);
 
-			if (count($filters)) foreach ($filters as $key => $value) {
-				if (is_array($value)) {
-					foreach ($value as $k => $v) if (isset($integrationArray[$k])) {
-						if (strpos($v, '%') !== FALSE) $w[] = 'profile.' . $integrationArray[$k] . " LIKE '$v'";
-						else
-							$w[] = 'profile.' . $integrationArray[$k] . "='$v'";
-					}
-					if (count($w)) $where[] = '(' . implode(' OR ', $w) . ')';
+        if (count($where)) $query .= " WHERE " . implode(',', $where);
 
-				} elseif (isset($integrationArray[$key])) {
-					if (strpos($value, '%') !== FALSE) $where[] = 'profile.' . $integrationArray[$key] . " LIKE '$value'";
-					else
-						$where[] = 'profile.' . $integrationArray[$key] . "='$value'";
-				}
-			}
+        if (count($ordering)) $query .= " ORDER BY " . implode(',', $ordering);
 
-			return $where;
-		}
+        $db->setQuery($query, $limitstart, $limit);
+        $list = $db->loadObjectList();
 
-		/**
-		 * getUserList
-		 *
-		 * @param int  $limitstart
-		 * @param int  $limit
-		 * @param null $filters
-		 * @param null $ordering
-		 *
-		 * @return mixed
-		 */
-		public function getUserList($limitstart = 0, $limit = 30, $filters = NULL, $ordering = NULL)
-		{
-			$db                = JFactory::getDBO();
-			$integrationArray  = $this->getIntegrationArray();
-			$integrationFields = $this->getIntegrationFields();
+        return $list;
+    }
 
-			$colums = array('u.username', 'profile.*');
+    /**
+     * _buildWhere
+     *
+     * @param $filters
+     *
+     * @return array
+     */
+    public function _buildWhere($filters)
+    {
+        $integrationArray = $this->getIntegrationArray();
+        $where = [];
+        $w = [];
 
-			foreach ($integrationFields as $field) {
-				if ($field == 'googleX' || $field == 'googleY') continue;
-				if ($integrationArray[$field]) $colums[] = 'profile.' . $integrationArray[$field] . " as `{$field}`";
-				else
-					$colums[] = "'' AS `{$field}`"; //field not defined, thus provided empty
-			}
-			//$colums[]=" `g`.`lat` AS `googleX`";
-			//$colums[]=" `g`.`lng` AS `googleY`";
+        if (count($filters)) foreach ($filters as $key => $value) {
+            if (is_array($value)) {
+                foreach ($value as $k => $v) if (isset($integrationArray[$k])) {
+                    if (strpos($v, '%') !== FALSE) $w[] = 'profile.' . $integrationArray[$k] . " LIKE '$v'";
+                    else
+                        $w[] = 'profile.' . $integrationArray[$k] . "='$v'";
+                }
+                if (count($w)) $where[] = '(' . implode(' OR ', $w) . ')';
+            }
+            elseif (isset($integrationArray[$key])) {
+                if (strpos($value, '%') !== FALSE) $where[] = 'profile.' . $integrationArray[$key] . " LIKE '$value'";
+                else
+                    $where[] = 'profile.' . $integrationArray[$key] . "='$value'";
+            }
+        }
 
-			$query = "SELECT " . implode(',', $colums);
+        return $where;
+    }
 
-			$query .= " FROM `#__users` AS `u` ";
-			$query .= " LEFT JOIN `#__lovefactory_profiles` AS `profile` ON `u`.`id` = `profile`.`user_id` ";
-			//$query.=" LEFT JOIN `#__lovefactory_geo` AS `g` ON `u`.`id` = `g`.`user_id` ";
+    /**
+     * getUserListCount
+     *
+     * @param null $filters
+     *
+     * @return mixed
+     */
+    public function getUserListCount($filters = NULL)
+    {
+        $db = JFactory::getDBO();
+        $query = "SELECT COUNT(*) ";
 
-			$where = $this->_buildWhere($filters);
+        $query .= " FROM `#__users` AS `u` ";
+        $query .= " LEFT JOIN `#__lovefactory_profiles` AS `profile` ON `u`.`id` = `profile`.`user_id` ";
 
-			if (count($where)) $query .= " WHERE " . implode(',', $where);
+        $where = $this->_buildWhere($filters);
 
-			if (count($ordering)) $query .= " ORDER BY " . implode(',', $ordering);
+        if (count($where)) $query .= " WHERE " . implode(',', $where);
 
-			$db->setQuery($query, $limitstart, $limit);
-			$list = $db->loadObjectList();
+        $db->setQuery($query);
+        $total = $db->loadResult();
 
-			return $list;
+        return $total;
+    }
 
-		}
+    /**
+     * checkProfile
+     *
+     * @param null $userid
+     *
+     * @return bool
+     */
+    public function checkProfile($userid = NULL)
+    {
+        return TRUE;
+    }
 
-		/**
-		 * getUserListCount
-		 *
-		 * @param null $filters
-		 *
-		 * @return mixed
-		 */
-		public function getUserListCount($filters = NULL)
-		{
-			$db    = JFactory::getDBO();
-			$query = "SELECT COUNT(*) ";
-
-			$query .= " FROM `#__users` AS `u` ";
-			$query .= " LEFT JOIN `#__lovefactory_profiles` AS `profile` ON `u`.`id` = `profile`.`user_id` ";
-
-			$where = $this->_buildWhere($filters);
-
-			if (count($where)) $query .= " WHERE " . implode(',', $where);
-
-			$db->setQuery($query);
-			$total = $db->loadResult();
-
-			return $total;
-		}
-
-		/**
-		 * checkProfile
-		 *
-		 * @param null $userid
-		 *
-		 * @return bool
-		 */
-		public function checkProfile($userid = NULL)
-		{
-			return TRUE;
-		}
-
-	} // End Class
+} // End Class

@@ -1,282 +1,284 @@
 <?php
-	/**------------------------------------------------------------------------
-	 * thefactory - The Factory Class Library - v 3.0.0
-	 * ------------------------------------------------------------------------
-	 *
-	 * @author    thePHPfactory
-	 * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
-	 * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
-	 *            Websites: http://www.thePHPfactory.com
-	 *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
-	 * @build     : 01/04/2012
-	 * @package   : thefactory
-	 * @subpackage: themes
-	 *            -------------------------------------------------------------------------*/
+/**------------------------------------------------------------------------
+ * thefactory - The Factory Class Library - v 3.0.0
+ * ------------------------------------------------------------------------
+ *
+ * @author    thePHPfactory
+ * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
+ * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
+ *            Websites: http://www.thePHPfactory.com
+ *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
+ * @build     : 01/04/2012
+ * @package   : thefactory
+ * @subpackage: themes
+ *            -------------------------------------------------------------------------*/
 
-	defined('_JEXEC') or die('Restricted access');
+defined('_JEXEC') or die('Restricted access');
 
-	/**
-	 * Class JTheFactoryThemesController
-	 */
-	class JTheFactoryThemesController extends JTheFactoryController
-	{
-		/**
-		 * name
-		 *
-		 * @var string
-		 */
-		var $name = 'Themes';
-		/**
-		 * _name
-		 *
-		 * @var string
-		 */
-		var $_name = 'Themes';
-		/**
-		 * modulename
-		 *
-		 * @var string
-		 */
-		var $modulename = 'Themes';
+/**
+ * Class JTheFactoryThemesController
+ */
+class JTheFactoryThemesController extends JTheFactoryController
+{
+    /**
+     * name
+     *
+     * @var string
+     */
+    var $name = 'Themes';
 
-		/**
-		 * listThemes
-		 *
-		 */
-		public function listThemes()
-		{
-			$themefiles = JTheFactoryThemesHelper::getThemeList();
-			$themes     = array();
+    /**
+     * _name
+     *
+     * @var string
+     */
+    var $_name = 'Themes';
 
-			foreach ($themefiles as $themefile) $themes[] = JTheFactoryThemesHelper::getThemeHeader($themefile);
+    /**
+     * modulename
+     *
+     * @var string
+     */
+    var $modulename = 'Themes';
 
-			// TODO Factory: compatibility with J2.5
-			$jVersion = new JVersion();
-			$sideBar  = JHtmlSidebar::render();
+    /**
+     * listThemes
+     *
+     */
+    public function listThemes()
+    {
+        $themefiles = JTheFactoryThemesHelper::getThemeList();
+        $themes = [];
 
-			$view          = $this->getView('themes');
-			$view->sidebar = $sideBar;
-			$view->themes  = $themes;
+        foreach ($themefiles as $themefile) $themes[] = JTheFactoryThemesHelper::getThemeHeader($themefile);
 
-			$view->display('list');
-		}
+        // TODO Factory: compatibility with J2.5
+        $jVersion = new JVersion();
+        $sideBar = JHtmlSidebar::render();
 
-		/**
-		 * cloneTheme
-		 *
-		 * @return bool
-		 */
-		public function cloneTheme()
-		{
-			$themename = JFactory::getApplication()->input->get('theme', array(0), 'array');
+        $view = $this->getView('themes');
+        $view->sidebar = $sideBar;
+        $view->themes = $themes;
 
-			if (is_array($themename)) $themename = $themename[0];
+        $view->display('list');
+    }
 
-			$themedir = JTheFactoryThemesHelper::getThemeDir();
+    /**
+     * cloneTheme
+     *
+     * @return bool
+     */
+    public function cloneTheme()
+    {
+        $themename = JFactory::getApplication()->input->get('theme', [0], 'array');
 
-			if (!JTheFactoryThemesHelper::isThemeFile("{$themedir}/{$themename}/theme.xml")) {
-				$this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes", JText::_("FACTORY_THEME_IS_NOT_VALID")." - ".$themename, 'error');
+        if (is_array($themename)) $themename = $themename[0];
 
-				return TRUE;
-			}
+        $themedir = JTheFactoryThemesHelper::getThemeDir();
 
-			$theme = JTheFactoryThemesHelper::getThemeHeader("{$themedir}/{$themename}/theme.xml");
+        if (!JTheFactoryThemesHelper::isThemeFile("{$themedir}/{$themename}/theme.xml")) {
+            $this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes", JText::_("FACTORY_THEME_IS_NOT_VALID") . " - " . $themename, 'error');
 
-			$view            = $this->getView('themes');
-			$view->theme     = $theme;
-			$view->themename = $themename;
+            return TRUE;
+        }
 
-			$view->display('clone');
-		}
+        $theme = JTheFactoryThemesHelper::getThemeHeader("{$themedir}/{$themename}/theme.xml");
 
-		/**
-		 * doclone
-		 *
-		 * @return bool
-		 */
-		public function doclone()
-		{
-			$input          = JFactory::getApplication()->input;
-			$themename      = $input->getString('themename', '');
-			$newname        = $input->getString('name', '');
-			$newfolder      = strtolower($input->getString('themefolder', ''));
-			$newdescription = $input->getHtml('description', '');
-			jimport('joomla.filesystem.folder');
-			jimport('joomla.filesystem.file');
+        $view = $this->getView('themes');
+        $view->theme = $theme;
+        $view->themename = $themename;
 
-			if (is_array($themename)) $themename = $themename[0];
+        $view->display('clone');
+    }
 
-			$themedir = JTheFactoryThemesHelper::getThemeDir();
+    /**
+     * doclone
+     *
+     * @return bool
+     */
+    public function doclone()
+    {
+        $input = JFactory::getApplication()->input;
+        $themename = $input->getString('themename', '');
+        $newname = $input->getString('name', '');
+        $newfolder = strtolower($input->getString('themefolder', ''));
+        $newdescription = $input->getHtml('description', '');
+        jimport('joomla.filesystem.folder');
+        jimport('joomla.filesystem.file');
 
-			if (!JTheFactoryThemesHelper::isThemeFile("{$themedir}/{$themename}/theme.xml")) {
-				$this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes", JText::_("FACTORY_THEME_IS_NOT_VALID")." - ".$themename, 'error');
+        if (is_array($themename)) $themename = $themename[0];
 
-				return TRUE;
-			}
+        $themedir = JTheFactoryThemesHelper::getThemeDir();
 
-			if (JFolder::exists($themedir . "/" . $newfolder)) {
-				$this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes", JText::_("FACTORY_FOLDER_ALREADY_EXISTS") . " " . $newfolder, 'error');
+        if (!JTheFactoryThemesHelper::isThemeFile("{$themedir}/{$themename}/theme.xml")) {
+            $this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes", JText::_("FACTORY_THEME_IS_NOT_VALID") . " - " . $themename, 'error');
 
-				return TRUE;
-			}
+            return TRUE;
+        }
 
-			JFolder::copy($themedir . "/" . $themename, $themedir . "/" . $newfolder);
-			$manifest_file = $themedir . "/" . $newfolder . "/theme.xml";
-			$xml           = simplexml_load_file($manifest_file);
+        if (JFolder::exists($themedir . "/" . $newfolder)) {
+            $this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes", JText::_("FACTORY_FOLDER_ALREADY_EXISTS") . " " . $newfolder, 'error');
 
-			unset($xml['priority']);
-			$xml['folder']     = $newfolder;
-			$xml->name         = $newname;
-			$xml->description  = $newdescription;
-			$xml->creationDate = date('Y-m-d');
+            return TRUE;
+        }
 
-			$xmlcontent = $xml->asXML();
-			JFile::write($manifest_file, $xmlcontent);
+        JFolder::copy($themedir . "/" . $themename, $themedir . "/" . $newfolder);
+        $manifest_file = $themedir . "/" . $newfolder . "/theme.xml";
+        $xml = simplexml_load_file($manifest_file);
 
-			$this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes", JText::_("FACTORY_THEME_SAVED"));
-		}
+        unset($xml['priority']);
+        $xml['folder'] = $newfolder;
+        $xml->name = $newname;
+        $xml->description = $newdescription;
+        $xml->creationDate = date('Y-m-d');
 
-		/**
-		 * cancel
-		 *
-		 */
-		public function cancel()
-		{
-			$this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes");
-		}
+        $xmlcontent = $xml->asXML();
+        JFile::write($manifest_file, $xmlcontent);
 
-		/**
-		 * delete
-		 *
-		 * @return bool
-		 */
-		public function delete()
-		{
-			$themename = JFactory::getApplication()->input->get('theme', array(0), 'array');
+        $this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes", JText::_("FACTORY_THEME_SAVED"));
+    }
 
-			if (is_array($themename)) $themename = $themename[0];
+    /**
+     * cancel
+     *
+     */
+    public function cancel()
+    {
+        $this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes");
+    }
 
-			$themedir = JTheFactoryThemesHelper::getThemeDir();
+    /**
+     * delete
+     *
+     * @return bool
+     */
+    public function delete()
+    {
+        $themename = JFactory::getApplication()->input->get('theme', [0], 'array');
 
-			if (JTheFactoryThemesHelper::isCurrentTheme($themename)) {
-				$this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes", JText::_("FACTORY_THEME_DELETE_CURRENT_THEME"), 'error');
+        if (is_array($themename)) $themename = $themename[0];
 
-				return TRUE;
-			}
+        $themedir = JTheFactoryThemesHelper::getThemeDir();
 
-			if (!JTheFactoryThemesHelper::isThemeFile("{$themedir}/{$themename}/theme.xml")) {
-				$this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes", JText::_("FACTORY_THEME_IS_NOT_VALID"), 'error');
+        if (JTheFactoryThemesHelper::isCurrentTheme($themename)) {
+            $this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes", JText::_("FACTORY_THEME_DELETE_CURRENT_THEME"), 'error');
 
-				return TRUE;
-			}
+            return TRUE;
+        }
 
-			if (JTheFactoryThemesHelper::isCoreTheme("{$themedir}/{$themename}/theme.xml")) {
-				$this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes", JText::_("FACTORY_THEME_IS_CORE_AND_CAN_NOT_BE_DELETED"), 'error');
+        if (!JTheFactoryThemesHelper::isThemeFile("{$themedir}/{$themename}/theme.xml")) {
+            $this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes", JText::_("FACTORY_THEME_IS_NOT_VALID"), 'error');
 
-				return TRUE;
-			}
+            return TRUE;
+        }
 
-			jimport('joomla.filesystem.folder');
-			JFolder::delete($themedir . "/" . $themename);
+        if (JTheFactoryThemesHelper::isCoreTheme("{$themedir}/{$themename}/theme.xml")) {
+            $this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes", JText::_("FACTORY_THEME_IS_CORE_AND_CAN_NOT_BE_DELETED"), 'error');
 
-			$this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes", JText::_("FACTORY_THEME_DELETED"));
-		}
+            return TRUE;
+        }
 
-		/**
-		 * upload
-		 *
-		 */
-		public function upload()
-		{
-			$view = $this->getView('themes');
-			$view->display('upload');
-		}
+        jimport('joomla.filesystem.folder');
+        JFolder::delete($themedir . "/" . $themename);
 
-		/**
-		 * doupload
-		 *
-		 * @return bool
-		 */
-		public function doupload()
-		{
-			// Get the uploaded file information
-			$userfile = JFactory::getApplication()->input->files->get('theme', null, 'raw');
+        $this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes", JText::_("FACTORY_THEME_DELETED"));
+    }
 
-			// Make sure that file uploads are enabled in php
-			if (!(bool)ini_get('file_uploads')) {
-				$this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.upload", JText::_('COM_INSTALLER_MSG_INSTALL_WARNINSTALLFILE'), 'error');
+    /**
+     * upload
+     *
+     */
+    public function upload()
+    {
+        $view = $this->getView('themes');
+        $view->display('upload');
+    }
 
-				return TRUE;
-			}
+    /**
+     * doupload
+     *
+     * @return bool
+     */
+    public function doupload()
+    {
+        // Get the uploaded file information
+        $userfile = JFactory::getApplication()->input->files->get('theme', null, 'raw');
 
-			// Make sure that zlib is loaded so that the package can be unpacked
-			if (!extension_loaded('zlib')) {
-				$this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.upload", JText::_('COM_INSTALLER_MSG_INSTALL_WARNINSTALLZLIB'), 'error');
+        // Make sure that file uploads are enabled in php
+        if (!(bool)ini_get('file_uploads')) {
+            $this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.upload", JText::_('COM_INSTALLER_MSG_INSTALL_WARNINSTALLFILE'), 'error');
 
-				return TRUE;
-			}
+            return TRUE;
+        }
 
-			// If there is no uploaded file, we have a problem...
-			if (!is_array($userfile)) {
-				$this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.upload", JText::_('COM_INSTALLER_MSG_INSTALL_NO_FILE_SELECTED'), 'error');
+        // Make sure that zlib is loaded so that the package can be unpacked
+        if (!extension_loaded('zlib')) {
+            $this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.upload", JText::_('COM_INSTALLER_MSG_INSTALL_WARNINSTALLZLIB'), 'error');
 
-				return TRUE;
-			}
+            return TRUE;
+        }
 
-			// Check if there was a problem uploading the file.
-			if ($userfile['error'] || $userfile['size'] < 1) {
-				$this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.upload", JText::_('COM_INSTALLER_MSG_INSTALL_WARNINSTALLUPLOADERROR'), 'error');
+        // If there is no uploaded file, we have a problem...
+        if (!is_array($userfile)) {
+            $this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.upload", JText::_('COM_INSTALLER_MSG_INSTALL_NO_FILE_SELECTED'), 'error');
 
-				return TRUE;
-			}
+            return TRUE;
+        }
 
-			// Build the appropriate paths
-			$config   = JFactory::getConfig();
-			$tmp_dest = $config->get('tmp_path') . '/' . $userfile['name'];
-			$tmp_src  = $userfile['tmp_name'];
+        // Check if there was a problem uploading the file.
+        if ($userfile['error'] || $userfile['size'] < 1) {
+            $this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.upload", JText::_('COM_INSTALLER_MSG_INSTALL_WARNINSTALLUPLOADERROR'), 'error');
 
-			// Move uploaded file
-			jimport('joomla.filesystem.file');
-			JFile::upload($tmp_src, $tmp_dest);
-			jimport('joomla.installer.helper');
+            return TRUE;
+        }
 
-			$package = JTheFactoryThemesHelper::unpackTheme($tmp_dest);
+        // Build the appropriate paths
+        $config = JFactory::getConfig();
+        $tmp_dest = $config->get('tmp_path') . '/' . $userfile['name'];
+        $tmp_src = $userfile['tmp_name'];
 
-			// Was the package unpacked?
-			if (!$package) {
-				$this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.upload", JText::_('COM_INSTALLER_UNABLE_TO_FIND_INSTALL_PACKAGE'), 'error');
+        // Move uploaded file
+        jimport('joomla.filesystem.file');
+        JFile::upload($tmp_src, $tmp_dest);
+        jimport('joomla.installer.helper');
 
-				return TRUE;
-			}
+        $package = JTheFactoryThemesHelper::unpackTheme($tmp_dest);
 
-			JTheFactoryThemesHelper::installTheme($package['dir']);
+        // Was the package unpacked?
+        if (!$package) {
+            $this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.upload", JText::_('COM_INSTALLER_UNABLE_TO_FIND_INSTALL_PACKAGE'), 'error');
 
-			if (!is_file($package['packagefile'])) {
-				$config                 = JFactory::getConfig();
-				$package['packagefile'] = $config->get('tmp_path') . '/' . $package['packagefile'];
-			}
+            return TRUE;
+        }
 
-			JInstallerHelper::cleanupInstall($package['packagefile'], $package['extractdir']);
+        JTheFactoryThemesHelper::installTheme($package['dir']);
 
-			$this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes", JText::_("FACTORY_THEME_INSTALLED"));
-		}
+        if (!is_file($package['packagefile'])) {
+            $config = JFactory::getConfig();
+            $package['packagefile'] = $config->get('tmp_path') . '/' . $package['packagefile'];
+        }
 
-		/**
-		 * setDefault
-		 *
-		 */
-		public function setDefault()
-		{
-			$themename = JFactory::getApplication()->input->get('theme', array(), 'array');
+        JInstallerHelper::cleanupInstall($package['packagefile'], $package['extractdir']);
 
-			if (is_array($themename)) $themename = $themename[0];
+        $this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes", JText::_("FACTORY_THEME_INSTALLED"));
+    }
 
-			JTheFactoryThemesHelper::setCurrentTheme($themename);
+    /**
+     * setDefault
+     *
+     */
+    public function setDefault()
+    {
+        $themename = JFactory::getApplication()->input->get('theme', [], 'array');
 
-			$smarty = new JTheFactorySmarty();
-			$smarty->clear_compiled_tpl();
+        if (is_array($themename)) $themename = $themename[0];
 
-			$this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes", JText::_("FACTORY_CURRENT_THEME_SET"));
-		}
-	}
+        JTheFactoryThemesHelper::setCurrentTheme($themename);
+
+        $smarty = new JTheFactorySmarty();
+        $smarty->clear_compiled_tpl();
+
+        $this->setRedirect("index.php?option=" . APP_EXTENSION . "&task=themes.listthemes", JText::_("FACTORY_CURRENT_THEME_SET"));
+    }
+}
  

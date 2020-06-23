@@ -1,6 +1,6 @@
 <?php
-    defined('_JEXEC') or die('Restricted access');
-    /** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
+defined('_JEXEC') or die('Restricted access');
+/** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
 
 /*
 *  Module written/ported by Xavier Noguer <xnoguer@rezebra.com>
@@ -37,21 +37,20 @@
 require_once 'Writer/Workbook.php';
 
 /**
-* Class for writing Excel Spreadsheets. This class should change COMPLETELY.
-*
-* @author   Xavier Noguer <xnoguer@rezebra.com>
-* @category FileFormats
-* @package  Spreadsheet_Excel_Writer
-*/
-
+ * Class for writing Excel Spreadsheets. This class should change COMPLETELY.
+ *
+ * @author   Xavier Noguer <xnoguer@rezebra.com>
+ * @category FileFormats
+ * @package  Spreadsheet_Excel_Writer
+ */
 class Spreadsheet_Excel_Writer extends Spreadsheet_Excel_Writer_Workbook
 {
     /**
-    * The constructor. It just creates a Workbook
-    *
-    * @param string $filename The optional filename for the Workbook.
-    * @return Spreadsheet_Excel_Writer_Workbook The Workbook created
-    */
+     * The constructor. It just creates a Workbook
+     *
+     * @param string $filename The optional filename for the Workbook.
+     * @return Spreadsheet_Excel_Writer_Workbook The Workbook created
+     */
     function __construct($filename = '')
     {
         $this->_filename = $filename;
@@ -59,11 +58,11 @@ class Spreadsheet_Excel_Writer extends Spreadsheet_Excel_Writer_Workbook
     }
 
     /**
-    * Send HTTP headers for the Excel file.
-    *
-    * @param string $filename The filename to use for HTTP headers
-    * @access public
-    */
+     * Send HTTP headers for the Excel file.
+     *
+     * @param string $filename The filename to use for HTTP headers
+     * @access public
+     */
     function send($filename)
     {
         header("Content-type: application/vnd.ms-excel");
@@ -74,15 +73,15 @@ class Spreadsheet_Excel_Writer extends Spreadsheet_Excel_Writer_Workbook
     }
 
     /**
-    * Utility function for writing formulas
-    * Converts a cell's coordinates to the A1 format.
-    *
-    * @access public
-    * @static
-    * @param integer $row Row for the cell to convert (0-indexed).
-    * @param integer $col Column for the cell to convert (0-indexed).
-    * @return string The cell identifier in A1 format
-    */
+     * Utility function for writing formulas
+     * Converts a cell's coordinates to the A1 format.
+     *
+     * @access public
+     * @static
+     * @param integer $row Row for the cell to convert (0-indexed).
+     * @param integer $col Column for the cell to convert (0-indexed).
+     * @return string The cell identifier in A1 format
+     */
     function rowcolToCell($row, $col)
     {
         if ($col > 255) { //maximum column value exceeded
@@ -103,4 +102,5 @@ class Spreadsheet_Excel_Writer extends Spreadsheet_Excel_Writer_Workbook
         return $chr1 . $chr2 . $row;
     }
 }
+
 ?>

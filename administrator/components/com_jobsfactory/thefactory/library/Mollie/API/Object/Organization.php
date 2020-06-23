@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright (c) 2013, Mollie B.V.
  * All rights reserved.
@@ -31,60 +32,60 @@
  */
 class Mollie_API_Object_Organization
 {
-	/**
-	 * Id of the organization.
-	 *
-	 * @var string
-	 */
-	public $id;
+    /**
+     * Id of the organization.
+     *
+     * @var string
+     */
+    public $id;
 
-	/**
-	 * @var string
-	 */
-	public $name;
+    /**
+     * @var string
+     */
+    public $name;
 
-	/**
-	 * @var string
-	 */
-	public $email;
+    /**
+     * @var string
+     */
+    public $email;
 
-	/**
-	 * @var string
-	 */
-	public $postalCode;
+    /**
+     * @var string
+     */
+    public $postalCode;
 
-	/**
-	 * @var string
-	 */
-	public $city;
+    /**
+     * @var string
+     */
+    public $city;
 
-	/**
-	 * @var string
-	 */
-	public $country;
+    /**
+     * @var string
+     */
+    public $country;
 
-	/**
-	 * @var string
-	 */
-	public $countryCode;
+    /**
+     * @var string
+     */
+    public $countryCode;
 
-	/**
-	 * @var string
-	 */
-	public $registrationType;
+    /**
+     * @var string
+     */
+    public $registrationType;
 
-	/**
-	 * @var string
-	 */
-	public $registrationNumber;
+    /**
+     * @var string
+     */
+    public $registrationNumber;
 
-	/**
-	 * @var string
-	 */
-	public $registrationDatetime;
+    /**
+     * @var string
+     */
+    public $registrationDatetime;
 
-	/**
-	 * @var string
-	 */
-	public $verifiedDatetime;
+    /**
+     * @var string
+     */
+    public $verifiedDatetime;
 }

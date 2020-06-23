@@ -1,14 +1,14 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
  * Websites: http://www.thePHPfactory.com
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
@@ -21,9 +21,10 @@ jimport('joomla.application.component.helper');
 class jobsModelLocation extends JModelLegacy
 {
     var $_name = 'location';
+
     var $name = 'location';
 
-    function getJobsLocationTree($root_location = 1, $max_depth = null, $watchlist_user = null,$main=true)
+    function getJobsLocationTree($root_location = 1, $max_depth = null, $watchlist_user = null, $main = true)
     {
         $db = JFactory::getDbo();
         $config = JFactory::getConfig();

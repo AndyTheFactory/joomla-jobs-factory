@@ -15,24 +15,23 @@
 defined('_JEXEC') or die('Restricted access');
 
 JFormHelper::loadFieldClass('list');
- 
+
 class JFormFieldFieldTypes extends JFormFieldList
 {
-	protected $type = 'FieldTypes';
+    protected $type = 'FieldTypes';
 
-	protected function getOptions()
-	{
-		
-        $field_types   = CustomFieldsFactory::getFieldTypesList();
+    protected function getOptions()
+    {
+        $field_types = CustomFieldsFactory::getFieldTypesList();
 
-		$options = array();
-		foreach ($field_types as $typename) {
-			$item   = CustomFieldsFactory::getFieldType($typename);
-			$options[] = JHTML::_('select.option', $item->class_name, $item->type_name);
-		}
-            
-		reset($options);    
-		return $options;
-        
-	}
+        $options = [];
+        foreach ($field_types as $typename) {
+            $item = CustomFieldsFactory::getFieldType($typename);
+            $options[] = JHTML::_('select.option', $item->class_name, $item->type_name);
+        }
+
+        reset($options);
+
+        return $options;
+    }
 }

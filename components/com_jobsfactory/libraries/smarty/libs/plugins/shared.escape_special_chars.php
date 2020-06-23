@@ -1,12 +1,11 @@
 <?php
-    defined('_JEXEC') or die('Restricted access');
-    /** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
+defined('_JEXEC') or die('Restricted access');
+/** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
 /**
  * Smarty shared plugin
  * @package Smarty
  * @subpackage plugins
  */
-
 
 /**
  * escape_special_chars common function
@@ -14,17 +13,18 @@
  * Function: smarty_function_escape_special_chars<br>
  * Purpose:  used by other smarty functions to escape
  *           special chars except for already escaped ones
- * @author   Monte Ohrt <monte at ohrt dot com>
  * @param string
  * @return string
+ * @author   Monte Ohrt <monte at ohrt dot com>
  */
 function smarty_function_escape_special_chars($string)
 {
-    if(!is_array($string)) {
+    if (!is_array($string)) {
         $string = preg_replace('!&(#?\w+);!', '%%%SMARTY_START%%%\\1%%%SMARTY_END%%%', $string);
         $string = htmlspecialchars($string);
-        $string = str_replace(array('%%%SMARTY_START%%%','%%%SMARTY_END%%%'), array('&',';'), $string);
+        $string = str_replace(['%%%SMARTY_START%%%', '%%%SMARTY_END%%%'], ['&', ';'], $string);
     }
+
     return $string;
 }
 

@@ -1,7 +1,7 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
@@ -9,23 +9,23 @@ com_jobsfactory - Jobs Factory 1.6.5
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
  * @subpackage: location
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 jimport('joomla.application.component.view');
 
-    class JJobsfactoryAdminViewMaps extends JViewLegacy
-	{
-		public function display($tpl = null)
-		{
-            JHtml::_('behavior.framework');
+class JJobsfactoryAdminViewMaps extends JViewLegacy
+{
+    public function display($tpl = null)
+    {
+        JHtml::_('behavior.framework');
 
-			$doc =  JFactory::getDocument();
-            $cfg = JTheFactoryHelper::getConfig();
+        $doc = JFactory::getDocument();
+        $cfg = JTheFactoryHelper::getConfig();
 
-			if ($cfg->google_key != "") {
-				$doc->addScript("http://maps.googleapis.com/maps/api/js?key=" . $cfg->google_key . "&sensor=false");
-				$doc->addScriptDeclaration("
+        if ($cfg->google_key != "") {
+            $doc->addScript("http://maps.googleapis.com/maps/api/js?key=" . $cfg->google_key . "&sensor=false");
+            $doc->addScriptDeclaration("
 
 				var zoom = " . $cfg->googlemap_default_zoom . ";
 				var map;
@@ -89,11 +89,10 @@ jimport('joomla.application.component.view');
 					this.close();
 				}
 		");
+        }
 
-			}
+        parent::display($tpl);
+    }
 
-			parent::display($tpl);
-		}
-
-	}
+}
 

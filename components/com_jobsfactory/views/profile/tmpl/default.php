@@ -8,7 +8,7 @@ com_jobsfactory - Jobs Factory 1.6.5
  * Websites: http://www.thePHPfactory.com
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
--------------------------------------------------------------------------*/ 
+-------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 

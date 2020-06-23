@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <form>
-<fieldset>
-    <field name = "culture" type = "text" label = "Language" description = "Available cultures are 'fi_FI', 'sv_SE' and 'en_US'. The default culture is always 'fi_FI'."
-           class = "inputbox" size = "100" default = "en_US" />
-    <field name = "merchant_id" type = "text" label = "Merchant ID*" description = "Required"
-           class = "inputbox" size = "100" default = "13466" />
-    <field name = "merchant_secret" type = "text" label = "Merchant Secret*" description = "Required"
-           class = "inputbox" size = "100" default = "6pKF4jkv97zmqBJ3ZL8gUw5DfT2NMQ" />
-</fieldset>
+    <fieldset>
+        <field name="culture" type="text" label="Language"
+               description="Available cultures are 'fi_FI', 'sv_SE' and 'en_US'. The default culture is always 'fi_FI'."
+               class="inputbox" size="100" default="en_US"/>
+        <field name="merchant_id" type="text" label="Merchant ID*" description="Required"
+               class="inputbox" size="100" default="13466"/>
+        <field name="merchant_secret" type="text" label="Merchant Secret*" description="Required"
+               class="inputbox" size="100" default="6pKF4jkv97zmqBJ3ZL8gUw5DfT2NMQ"/>
+    </fieldset>
 </form>

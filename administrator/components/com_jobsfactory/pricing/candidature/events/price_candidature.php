@@ -1,7 +1,7 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
@@ -9,36 +9,17 @@ com_jobsfactory - Jobs Factory 1.6.5
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
  * @subpackage: Pay per application
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
 class JTheFactoryEventPrice_Candidature extends JTheFactoryEvents
 {
-    function getItemName()
-    {
-        return "candidature";
-    }
-
-    function getContext()
-    {
-        return APP_PREFIX . "." . self::getItemName();
-    }
-
-    function &getModel()
-    {
-        jimport('joomla.application.component.model');
-        JModelLegacy::addIncludePath(JPATH_COMPONENT_ADMINISTRATOR . DS . 'pricing' . DS . self::getItemName() . DS . 'models');
-        $model = JModelLegacy::getInstance(self::getItemName(), 'JobsPricingModel');
-        return $model;
-    }
-
-
     function onBeforeDisplay($task, $smarty)
     {
         if (!is_object($smarty))
             return;
-        if (!in_array($task, array('viewapplications', 'details')))
+        if (!in_array($task, ['viewapplications', 'details']))
             return;
         $id = JFactory::getApplication()->input->getInt("id");
         $job = $smarty->get_template_vars('job');
@@ -48,11 +29,25 @@ class JTheFactoryEventPrice_Candidature extends JTheFactoryEvents
         $price = $model->getItemPrice($job->cat);
         if (!floatval($price->price)) {
             return;
-        } else {
+        }
+        else {
             $priceinfo = JText::_("COM_JOBS_PRICE_PER_APPLICATION") . " " . number_format($price->price, 2) . " " . $price->currency;
         }
         $smarty->assign('payment_items_header', $curent_info . $priceinfo);
+    }
 
+    function &getModel()
+    {
+        jimport('joomla.application.component.model');
+        JModelLegacy::addIncludePath(JPATH_COMPONENT_ADMINISTRATOR . DS . 'pricing' . DS . self::getItemName() . DS . 'models');
+        $model = JModelLegacy::getInstance(self::getItemName(), 'JobsPricingModel');
+
+        return $model;
+    }
+
+    function getItemName()
+    {
+        return "candidature";
     }
 
     function onAfterSaveApplication($job, $application)
@@ -71,12 +66,10 @@ class JTheFactoryEventPrice_Candidature extends JTheFactoryEvents
         $price = $model->getItemPrice($job->cat);
         if (!floatval($price->price)) return; // Free publishing
 
-
         $modelbalance = JTheFactoryPricingHelper::getModel('balance');
         $balance = $modelbalance->getUserBalance();
 
-
-        if (JobsHelperPrices::comparePrices($price, array("price" => $balance->balance, "currency" => $balance->currency)) > 0) {
+        if (JobsHelperPrices::comparePrices($price, ["price" => $balance->balance, "currency" => $balance->currency]) > 0) {
             //insufficient funds
             //hide application
             $application->cancel = 0;
@@ -87,6 +80,7 @@ class JTheFactoryEventPrice_Candidature extends JTheFactoryEvents
             $order = $modelorder->createNewOrder($item, $price->price, $price->currency, null, 'P');
             $session = JFactory::getSession();
             $session->set('checkout-order', $order->id, self::getContext());
+
             return;
         }
         //get funds from account, create confirmed order
@@ -97,7 +91,11 @@ class JTheFactoryEventPrice_Candidature extends JTheFactoryEvents
         $modelorder = JTheFactoryPricingHelper::getModel('orders');
         $item = $model->getOderitem($application);
         $order = $modelorder->createNewOrder($item, $price->price, $price->currency, null, 'C');
+    }
 
+    function getContext()
+    {
+        return APP_PREFIX . "." . self::getItemName();
     }
 
     function onAfterExecuteTask($controller)
@@ -107,7 +105,6 @@ class JTheFactoryEventPrice_Candidature extends JTheFactoryEvents
         $session->set('checkout-order', null, self::getContext());
         $session->clear('checkout-order', self::getContext());
         if ($orderid) $controller->setRedirect(JobsHelperRoute::getCheckoutRoute($orderid));
-
     }
 
     function onPaymentForOrder($paylog, $order)
@@ -117,9 +114,9 @@ class JTheFactoryEventPrice_Candidature extends JTheFactoryEvents
         $items = $modelorder->getOrderItems($order->id, self::getItemName());
         if (!is_array($items) || !count($items)) return; //no Listing items in order
 
-        $date           = new JDate();
-        $candidature    = JTable::getInstance('candidates', 'Table');
-        $job            = JTable::getInstance('jobs', 'Table');
+        $date = new JDate();
+        $candidature = JTable::getInstance('candidates', 'Table');
+        $job = JTable::getInstance('jobs', 'Table');
 
         foreach ($items as $item) {
             if (!$item->iteminfo) continue; //JobID is stored in iteminfo
@@ -130,10 +127,9 @@ class JTheFactoryEventPrice_Candidature extends JTheFactoryEvents
             $candidature->cancel = 0;
             $candidature->store();
             $job->load($candidature->job_id);
-            JTheFactoryEventsHelper::triggerEvent('onAfterSaveApplication', array($job, $candidature)); //for email notifications
+            JTheFactoryEventsHelper::triggerEvent('onAfterSaveApplication', [$job, $candidature]); //for email notifications
 
         }
-
     }
 
     /**
@@ -163,12 +159,12 @@ class JTheFactoryEventPrice_Candidature extends JTheFactoryEvents
          * *****************************************************/
 
         // Convert prices to new default currency
-        $itemPrices = array(
-            'default_price' => number_format(JobsHelperPrices::convertToDefaultCurrency($r->default_price, $r->default_currency), 2),
-            'currency' => $default_currency,
+        $itemPrices = [
+            'default_price'     => number_format(JobsHelperPrices::convertToDefaultCurrency($r->default_price, $r->default_currency), 2),
+            'currency'          => $default_currency,
             'price_powerseller' => number_format(JobsHelperPrices::convertToDefaultCurrency($r->price_powerseller, $r->default_currency), 2),
-            'price_verified' => number_format(JobsHelperPrices::convertToDefaultCurrency($r->price_verified, $r->default_currency), 2)
-        );
+            'price_verified'    => number_format(JobsHelperPrices::convertToDefaultCurrency($r->price_verified, $r->default_currency), 2),
+        ];
         // Save converted prices
         $modelApp->saveItemPrices($itemPrices);
     }

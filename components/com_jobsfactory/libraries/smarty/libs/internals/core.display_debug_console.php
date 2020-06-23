@@ -1,6 +1,6 @@
 <?php
-    defined('_JEXEC') or die('Restricted access');
-    /** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
+defined('_JEXEC') or die('Restricted access');
+/** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
 
 /**
  * Smarty plugin
@@ -22,10 +22,10 @@ function smarty_core_display_debug_console($params, &$smarty)
     // we must force compile the debug template in case the environment
     // changed between separate applications.
 
-    if(empty($smarty->debug_tpl)) {
+    if (empty($smarty->debug_tpl)) {
         // set path to debug template from SMARTY_DIR
         $smarty->debug_tpl = SMARTY_DIR . 'debug.tpl';
-        if($smarty->security && is_file($smarty->debug_tpl)) {
+        if ($smarty->security && is_file($smarty->debug_tpl)) {
             $smarty->secure_dir[] = realpath($smarty->debug_tpl);
         }
         $smarty->debug_tpl = 'file:' . SMARTY_DIR . 'debug.tpl';
@@ -41,13 +41,13 @@ function smarty_core_display_debug_console($params, &$smarty)
     $smarty->_compile_id = null;
 
     $_compile_path = $smarty->_get_compile_path($smarty->debug_tpl);
-    if ($smarty->_compile_resource($smarty->debug_tpl, $_compile_path))
-    {
+    if ($smarty->_compile_resource($smarty->debug_tpl, $_compile_path)) {
         ob_start();
         $smarty->_include($_compile_path);
         $_results = ob_get_contents();
         ob_end_clean();
-    } else {
+    }
+    else {
         $_results = '';
     }
 

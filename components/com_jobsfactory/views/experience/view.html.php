@@ -8,7 +8,7 @@ com_jobsfactory - Jobs Factory 1.6.5
  * Websites: http://www.thePHPfactory.com
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
--------------------------------------------------------------------------*/ 
+-------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
@@ -18,29 +18,28 @@ class jobsViewExperience extends JobsSmartyView
 {
     function display($template)
     {
-        $model  = JModelLegacy::getInstance('Jobs','jobsModel');
+        $model = JModelLegacy::getInstance('Jobs', 'jobsModel');
 
         JHTML::_("behavior.modal");
         JTheFactoryHelper::tableIncludePath('category');
 
         $items = $model->loadItems();
 
-        $jobs_list=array();
+        $jobs_list = [];
 
-        for ($key=0; $key < count($items); $key++)
-        {
-            $job = JTable::getInstance('Jobs','Table');
+        for ($key = 0; $key < count($items); $key++) {
+            $job = JTable::getInstance('Jobs', 'Table');
             $job->bind($items[$key]);
             $job->setCacheObject($items[$key]);
             $jobs_list[] = $job;
         }
 
-        $filter_order_Dir   = $model->getState( 'filters.filter_order_Dir');
-        $filter_order       = $model->getState( 'filters.filter_order');
-        $filter_archive     = $model->getState('filters.filter_archive');
-        $filter_myjobs      = $model->getState('filters.filter_myjobs');
-        $pagination         = $model->get('pagination');
-        $filters            = $model->getFilters();
+        $filter_order_Dir = $model->getState('filters.filter_order_Dir');
+        $filter_order = $model->getState('filters.filter_order');
+        $filter_archive = $model->getState('filters.filter_archive');
+        $filter_myjobs = $model->getState('filters.filter_myjobs');
+        $pagination = $model->get('pagination');
+        $filters = $model->getFilters();
 
         $this->assign("job_rows", $jobs_list);
 
@@ -50,8 +49,8 @@ class jobsViewExperience extends JobsSmartyView
         $this->assign("filter_myjobs", $filter_myjobs);
         $this->assign("pagination", $pagination);
 
-        $this->assign('inputsHiddenFilters', JHTML::_('listJobs.inputsHiddenFilters', $filters ));
-        $this->assign('htmlLabelFilters', JHTML::_('listJobs.htmlLabelFilters', $filters, false ));
+        $this->assign('inputsHiddenFilters', JHTML::_('listJobs.inputsHiddenFilters', $filters));
+        $this->assign('htmlLabelFilters', JHTML::_('listJobs.htmlLabelFilters', $filters, false));
 
         parent::display($template);
     }

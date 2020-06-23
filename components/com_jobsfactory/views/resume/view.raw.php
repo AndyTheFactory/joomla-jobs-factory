@@ -8,7 +8,7 @@ com_jobsfactory - Jobs Factory 1.6.5
  * Websites: http://www.thePHPfactory.com
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
--------------------------------------------------------------------------*/ 
+-------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
@@ -21,7 +21,7 @@ class jobsViewResume extends JobsSmartyView
         JHTML::_("behavior.modal");
         JHtml::_('behavior.framework', true);
         JHtml::_('behavior.calendar');
-        JHtml::script("jquery.noconflict.js",'components/com_jobsfactory/js/jquery/');
+        JHtml::script("jquery.noconflict.js", 'components/com_jobsfactory/js/jquery/');
 
         parent::display($template);
     }

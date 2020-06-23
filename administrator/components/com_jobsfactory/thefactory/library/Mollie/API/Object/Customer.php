@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright (c) 2015, Mollie B.V.
  * All rights reserved.
@@ -31,52 +32,52 @@
  */
 class Mollie_API_Object_Customer
 {
-	/**
-	 * @var string
-	 */
-	public $resource;
+    /**
+     * @var string
+     */
+    public $resource;
 
-	/**
-	 * Id of the customer.
-	 *
-	 * @var string
-	 */
-	public $id;
+    /**
+     * Id of the customer.
+     *
+     * @var string
+     */
+    public $id;
 
-	/**
-	 * Either "live" or "test". Indicates this being a test or a live (verified) customer.
-	 *
-	 * @var string
-	 */
-	public $mode;
+    /**
+     * Either "live" or "test". Indicates this being a test or a live (verified) customer.
+     *
+     * @var string
+     */
+    public $mode;
 
-	/**
-	 * @var string
-	 */
-	public $name;
+    /**
+     * @var string
+     */
+    public $name;
 
-	/**
-	 * @var string
-	 */
-	public $email;
+    /**
+     * @var string
+     */
+    public $email;
 
-	/**
-	 * @var string|null
-	 */
-	public $locale;
+    /**
+     * @var string|null
+     */
+    public $locale;
 
-	/**
-	 * @var object|mixed|null
-	 */
-	public $metadata;
+    /**
+     * @var object|mixed|null
+     */
+    public $metadata;
 
-	/**
-	 * @var string[]|array
-	 */
-	public $recentlyUsedMethods;
+    /**
+     * @var string[]|array
+     */
+    public $recentlyUsedMethods;
 
-	/**
-	 * @var string
-	 */
-	public $createdDatetime;
+    /**
+     * @var string
+     */
+    public $createdDatetime;
 }

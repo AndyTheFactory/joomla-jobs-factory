@@ -1,50 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
 <form>
-	<groups name = "main" label = "FACTORY_MAIN_SETTINGS">
-        <fieldset name = "main" label = "FACTORY_MAIN_SETTINGS">
-            <field name = "name" type = "text" default = "" label = "FACTORY_FIELD_LABEL" description = "" required="true"/>
-            <field name = "db_name" type = "text" default = "" label = "FACTORY_DATABASE_FIELD_NAME" description = "FACTORY_F_FIELDDBNAME_HELP" required="true"/>
+    <groups name="main" label="FACTORY_MAIN_SETTINGS">
+        <fieldset name="main" label="FACTORY_MAIN_SETTINGS">
+            <field name="name" type="text" default="" label="FACTORY_FIELD_LABEL" description="" required="true"/>
+            <field name="db_name" type="text" default="" label="FACTORY_DATABASE_FIELD_NAME"
+                   description="FACTORY_F_FIELDDBNAME_HELP" required="true"/>
 
-            <field name = "ftype" type = "fieldtypes" default = "" label = "FACTORY_FIELD_TYPE" description = "" required="true"/>
-            <field name = "page" type = "fieldpages" default = "" label = "FACTORY_FIELD_TYPE" description = "" required="true"/>
-			
-			<field name = "help" type="textarea" default="" label="FACTORY_FIELD_DESCRIPTION_OR_HELP_TEXT_FOR_USERS" description="" rows="2" cols="40"/>
-			
-			<field name = "status" type="radio" default="1" label="FACTORY_FIELD_ENABLED" description="FACTORY_F_ENABLED_HELP" class="btn-group btn-group-yesno">
-				<option value="1">JYES</option>
-				<option value="0">JNO</option>
-			</field>
-			
-		</fieldset>
-	</groups>
-	<groups name = "behaviour" label = "FACTORY_FIELD_BEHAVIOUR">
-        <fieldset name = "behaviour" label = "FACTORY_FIELD_BEHAVIOUR">
-            <field name = "compulsory" type = "radio" default = "0" label = "FACTORY_COMPULSORY_FIELD" description = "FACTORY_F_COMPULSORY_HELP"  class="btn-group btn-group-yesno">
-				<option value="1">JYES</option>
-				<option value="0">JNO</option>
-			</field>
-            <field name = "validate_type" type = "fieldvalidators" default = "" label = "FACTORY_FIELD_VALIDATOR" description = "" />
-            <field name = "search" type = "radio" default = "0" label = "FACTORY_SEARCHABLE_FIELD" description = "FACTORY_F_SEARCH_HELP"  class="btn-group btn-group-yesno">
-				<option value="1">JYES</option>
-				<option value="0">JNO</option>
-			</field>
-            <field name = "ordering" type = "text" default = "" label = "FACTORY_ORDERING" description = "" size="1"/>
-		</fieldset>
-	</groups>
-	<groups name = "htmlcss" label = "FACTORY_HTML_INPUT_FORM_DISPLAY_SETTINGS">
-        <fieldset name = "htmlcss" label = "FACTORY_HTML_INPUT_FORM_DISPLAY_SETTINGS">
-            <field name = "field_id" type = "text" readonly="true" default = "" label = "FACTORY_HTML_FIELD_ID" description = "FACTORY_F_FIELDID_HELP" />
-            <field name = "css_class" type = "text"  default = "" label = "FACTORY_CSS_CLASS" description = "" />
-            <field name = "style_attr" type = "textarea"  default = "" label = "FACTORY_INLINE_CSS_STYLE_ATTRIBUTES" description = ""  rows="2" cols="40"/>
-		</fieldset>
-	</groups>
-	<groups name = "category" label = "FACTORY_CATEGORY_AVAILABILITY">
-        <fieldset name = "category" label = "FACTORY_CATEGORY_AVAILABILITY">
-            <field name = "categoryfilter" type = "radio" default = "0" label = "FACTORY_ENABLE_FIELD_JUST_FOR_SPECIFIC_CATEGORIES" description = ""  class="btn-group btn-group-yesno">
-				<option value="1">JYES</option>
-				<option value="0">JNO</option>
-			</field>
-            <field name = "parent" type = "fieldcategories" default = "" label = "FACTORY_AVAILABLE_FOR_CATEGORIES" description = "" />
-		</fieldset>
-	</groups>
+            <field name="ftype" type="fieldtypes" default="" label="FACTORY_FIELD_TYPE" description="" required="true"/>
+            <field name="page" type="fieldpages" default="" label="FACTORY_FIELD_TYPE" description="" required="true"/>
+
+            <field name="help" type="textarea" default="" label="FACTORY_FIELD_DESCRIPTION_OR_HELP_TEXT_FOR_USERS"
+                   description="" rows="2" cols="40"/>
+
+            <field name="status" type="radio" default="1" label="FACTORY_FIELD_ENABLED"
+                   description="FACTORY_F_ENABLED_HELP" class="btn-group btn-group-yesno">
+                <option value="1">JYES</option>
+                <option value="0">JNO</option>
+            </field>
+
+        </fieldset>
+    </groups>
+    <groups name="behaviour" label="FACTORY_FIELD_BEHAVIOUR">
+        <fieldset name="behaviour" label="FACTORY_FIELD_BEHAVIOUR">
+            <field name="compulsory" type="radio" default="0" label="FACTORY_COMPULSORY_FIELD"
+                   description="FACTORY_F_COMPULSORY_HELP" class="btn-group btn-group-yesno">
+                <option value="1">JYES</option>
+                <option value="0">JNO</option>
+            </field>
+            <field name="validate_type" type="fieldvalidators" default="" label="FACTORY_FIELD_VALIDATOR"
+                   description=""/>
+            <field name="search" type="radio" default="0" label="FACTORY_SEARCHABLE_FIELD"
+                   description="FACTORY_F_SEARCH_HELP" class="btn-group btn-group-yesno">
+                <option value="1">JYES</option>
+                <option value="0">JNO</option>
+            </field>
+            <field name="ordering" type="text" default="" label="FACTORY_ORDERING" description="" size="1"/>
+        </fieldset>
+    </groups>
+    <groups name="htmlcss" label="FACTORY_HTML_INPUT_FORM_DISPLAY_SETTINGS">
+        <fieldset name="htmlcss" label="FACTORY_HTML_INPUT_FORM_DISPLAY_SETTINGS">
+            <field name="field_id" type="text" readonly="true" default="" label="FACTORY_HTML_FIELD_ID"
+                   description="FACTORY_F_FIELDID_HELP"/>
+            <field name="css_class" type="text" default="" label="FACTORY_CSS_CLASS" description=""/>
+            <field name="style_attr" type="textarea" default="" label="FACTORY_INLINE_CSS_STYLE_ATTRIBUTES"
+                   description="" rows="2" cols="40"/>
+        </fieldset>
+    </groups>
+    <groups name="category" label="FACTORY_CATEGORY_AVAILABILITY">
+        <fieldset name="category" label="FACTORY_CATEGORY_AVAILABILITY">
+            <field name="categoryfilter" type="radio" default="0"
+                   label="FACTORY_ENABLE_FIELD_JUST_FOR_SPECIFIC_CATEGORIES" description=""
+                   class="btn-group btn-group-yesno">
+                <option value="1">JYES</option>
+                <option value="0">JNO</option>
+            </field>
+            <field name="parent" type="fieldcategories" default="" label="FACTORY_AVAILABLE_FOR_CATEGORIES"
+                   description=""/>
+        </fieldset>
+    </groups>
 </form>

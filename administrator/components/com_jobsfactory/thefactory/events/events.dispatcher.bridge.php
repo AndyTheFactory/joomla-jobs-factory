@@ -26,49 +26,48 @@ jimport('joomla.event.dispatcher');
  */
 class JTheFactoryDispatcherBridge
 {
-	/**
-	 * dispatcher
-	 *
-	 * @var
-	 */
-	protected $dispatcher;
+    /**
+     * dispatcher
+     *
+     * @var
+     */
+    protected $dispatcher;
 
-	/**
-	 *
-	 */
-	public function __construct()
-	{
-		$this->setDispatcher();
-	}
+    /**
+     *
+     */
+    public function __construct()
+    {
+        $this->setDispatcher();
+    }
 
-	/**
-	 * setDispatcher
-	 *
-	 * @return JEventDispatcher
-	 */
-	public function setDispatcher()
-	{
+    /**
+     * setDispatcher
+     *
+     * @return JEventDispatcher
+     */
+    public function setDispatcher()
+    {
         $this->dispatcher = JEventDispatcher::getInstance();
-	}
+    }
 
-	/**
-	 * __call magic method
-	 *
-	 * @param string $name
-	 * @param array  $arguments
-	 *
-	 * @throws Exception
-	 * @access public
-	 * @return mixed
-	 */
-	public function __call($name, array $arguments)
-	{
+    /**
+     * __call magic method
+     *
+     * @param string $name
+     * @param array $arguments
+     *
+     * @return mixed
+     * @throws Exception
+     * @access public
+     */
+    public function __call($name, array $arguments)
+    {
+        if (method_exists($this->dispatcher, $name)) {
+            return call_user_func_array([$this->dispatcher, $name], $arguments);
+        }
 
-		if (method_exists($this->dispatcher, $name)) {
-			return call_user_func_array(array($this->dispatcher, $name), $arguments);
-		}
-
-		throw new Exception('No such method to load: ' . $name);
-	}
+        throw new Exception('No such method to load: ' . $name);
+    }
 
 }

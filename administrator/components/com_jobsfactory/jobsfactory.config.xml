@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <form>
-	<groups name="fieldgroup1" label="General settings">
+    <groups name="fieldgroup1" label="General settings">
         <fieldset name="datetime_settings" label="Date and Time">
             <field name="date_format" type="dateformat" default="" label="Date Format"
                    description="">
@@ -9,7 +9,7 @@
                    description="h:iA for 12 hour format, H:i for 24 hours format.">
             </field>
             <field name="enable_hour" type="radio" default="1" label="Set Expiration Hour" class="radio btn-group"
-                   description = "Allow users to specify an expiration hour for jobs (if off, the ad expires at midnight)">
+                   description="Allow users to specify an expiration hour for jobs (if off, the ad expires at midnight)">
                 <option value="1">Yes</option>
                 <option value="0">No</option>
             </field>
@@ -34,49 +34,55 @@
             </field>
         </fieldset>
         <fieldset name="price" label="Sallary">
-            <field name = "decimal_symbol" type = "decimalsymbol" class="radio btn-group" default = "comma" label = "Decimal symbol"
-                   description = "Pick the Decimal symbol">
+            <field name="decimal_symbol" type="decimalsymbol" class="radio btn-group" default="comma"
+                   label="Decimal symbol"
+                   description="Pick the Decimal symbol">
             </field>
-            <field name = "decimals_number" type = "text" default = "2" label = "Decimals number"
-                   description = "Set number of decimals">
+            <field name="decimals_number" type="text" default="2" label="Decimals number"
+                   description="Set number of decimals">
             </field>
         </fieldset>
-        <fieldset name = "cron_settings" label = "CRON">
-            <field name = "cron_password" type = "texttourl" url="index.php?option=com_jobsfactory&amp;task=cronjob_info" url_text="CRON Info" default = "pass" label = "Password"
-                   description = "Password used when calling the cron script.">
+        <fieldset name="cron_settings" label="CRON">
+            <field name="cron_password" type="texttourl" url="index.php?option=com_jobsfactory&amp;task=cronjob_info"
+                   url_text="CRON Info" default="pass" label="Password"
+                   description="Password used when calling the cron script.">
             </field>
         </fieldset>
         <fieldset name="listings_settings" label="Listing settings">
             <field name="nr_items_per_page" type="text" default="10" label="Items per page"
-                    description="Default number of jobs per page for all listings">
+                   description="Default number of jobs per page for all listings">
             </field>
-            <field name = "inner_categories" type = "radio" default = "1" label = "Filter includes Subcategories"
-                   class="radio btn-group" description = "Include jobs from the Subcategories when a Category Filter is used in the listing pages.">
+            <field name="inner_categories" type="radio" default="1" label="Filter includes Subcategories"
+                   class="radio btn-group"
+                   description="Include jobs from the Subcategories when a Category Filter is used in the listing pages.">
                 <option value="1">Yes</option>
                 <option value="0">No</option>
             </field>
-            <field name = "enable_countdown" type = "radio" default = "1" label = "Show Countdown" class="radio btn-group"
-                   description = "A Javascript countdown will be displayed for the ads in the lists and details page.">
+            <field name="enable_countdown" type="radio" default="1" label="Show Countdown" class="radio btn-group"
+                   description="A Javascript countdown will be displayed for the ads in the lists and details page.">
                 <option value="1">Show</option>
                 <option value="0">Hide</option>
             </field>
         </fieldset>
         <fieldset name="attachment_settings" label="Attachments">
-            <field name="uploadresume_option" type="radio" value="1" default="1" label="Enable Candidate Resume Attachment" class="radio btn-group"
-                    description="Allow candidates to upload a PDF or text resume.">
+            <field name="uploadresume_option" type="radio" value="1" default="1"
+                   label="Enable Candidate Resume Attachment" class="radio btn-group"
+                   description="Allow candidates to upload a PDF or text resume.">
                 <option value="1">Enable</option>
                 <option value="0">Disable</option>
             </field>
-            <field name = "enable_attach" type = "radio" default = "1" label = "Enable Job Attachment Files" class="radio btn-group"
-                   description = "Enable employers to attach a file to a job.">
+            <field name="enable_attach" type="radio" default="1" label="Enable Job Attachment Files"
+                   class="radio btn-group"
+                   description="Enable employers to attach a file to a job.">
                 <option value="1">Enable</option>
                 <option value="0">Disable</option>
             </field>
             <field name="resume_extensions" type="text" default="pdf,txt" label="Allowed resume attachment extensions"
-                    description="Only these file extensions are allowed for resume attachment files">
+                   description="Only these file extensions are allowed for resume attachment files">
             </field>
-            <field name="attach_extensions" type="text" default="zip,rar,txt" label="Allowed Job Offer Attachment Extensions"
-                    description="Only these File Extensions are allowed for job offer attachment files">
+            <field name="attach_extensions" type="text" default="zip,rar,txt"
+                   label="Allowed Job Offer Attachment Extensions"
+                   description="Only these File Extensions are allowed for job offer attachment files">
             </field>
             <field name="attach_max_size" type="text" default="1024" label="Max attachment size (kB)"
                    description="Maximum attachment files">
@@ -86,32 +92,33 @@
         </fieldset>
     </groups>
     <groups name="fieldgroup2" label="Job Listing Settings">
-        <fieldset name = "flow_settings2" label = "Workflow">
-            <field name = "workflow" type = "radio" default = "quick" label = "New Job posting steps" class="radio btn-group"
-                   description = "One step posting - the form is shown in one page. &lt;br&gt;Two steps posting - choose a category first, then complete the rest of the form.">
+        <fieldset name="flow_settings2" label="Workflow">
+            <field name="workflow" type="radio" default="quick" label="New Job posting steps" class="radio btn-group"
+                   description="One step posting - the form is shown in one page. &lt;br&gt;Two steps posting - choose a category first, then complete the rest of the form.">
                 <option value="quick">One Step</option>
                 <option value="catpage">Two Step</option>
             </field>
-            <field name = "admin_approval" type = "radio" class="radio btn-group" default = "0" label = "Admin Approval"
-                   description = "If enabled, every listing will be pending until the administrator will approve them in the backend">
+            <field name="admin_approval" type="radio" class="radio btn-group" default="0" label="Admin Approval"
+                   description="If enabled, every listing will be pending until the administrator will approve them in the backend">
                 <option value="1">Enable</option>
                 <option value="0">Disable</option>
             </field>
         </fieldset>
-        <fieldset name = "duration_settings" label = "Duration and Archive">
-            <field name = "availability" type = "text" default = "3" label = "Publish for Max Months"
-                   description = "Max Number of months a Job is allowed to be published. Enter 0 for unlimited time.">
+        <fieldset name="duration_settings" label="Duration and Archive">
+            <field name="availability" type="text" default="3" label="Publish for Max Months"
+                   description="Max Number of months a Job is allowed to be published. Enter 0 for unlimited time.">
             </field>
-            <field name = "archive" type = "text" default = "3" label = "Months to keep in Archive "
-                   description = "Number of months to keep the expired/closed jobs in archive before deleting it. Choose 0 to keep the jobs indefinetly">
+            <field name="archive" type="text" default="3" label="Months to keep in Archive "
+                   description="Number of months to keep the expired/closed jobs in archive before deleting it. Choose 0 to keep the jobs indefinetly">
             </field>
-            <field name = "default_end_date_offset" type = "text" default = "7" label = "Default End Date offset"
-                   description = "The number of DAYS to offset the default end date from the current date. Take into account that timezone differences may affect this offset.">
+            <field name="default_end_date_offset" type="text" default="7" label="Default End Date offset"
+                   description="The number of DAYS to offset the default end date from the current date. Take into account that timezone differences may affect this offset.">
             </field>
         </fieldset>
 
         <fieldset name="global_settings" label="Form and Fields">
-            <field name="employervisibility_enable" type="radio" default="1" label="Set Job Visibility" class="radio btn-group"
+            <field name="employervisibility_enable" type="radio" default="1" label="Set Job Visibility"
+                   class="radio btn-group"
                    description="If enabled, public or confidential jobs can be set by the employer. Otherwise you must set a default visibility.">
                 <option value="1">Yes</option>
                 <option value="0">No</option>
@@ -139,7 +146,8 @@
             <field name="max_nr_tags" type="text" default="5" label="Max number of tags"
                    description="Maximum number of tags allowed for a listing">
             </field>
-            <field name="enable_location_management" type="radio" default="1" label="Use location management" class="radio btn-group"
+            <field name="enable_location_management" type="radio" default="1" label="Use location management"
+                   class="radio btn-group"
                    description="If enabled, Allow users to select state and city from predefined locations.">
                 <option value="1">Yes</option>
                 <option value="0">No</option>
@@ -150,110 +158,119 @@
         <fieldset name="image_settings" label="Profile images">
             <field name="gd_version" type="infogdversion">
             </field>
-            <field name = "enable_images" type = "radio" class="radio btn-group" default = "0" value = "1" label = "Enable Images"
-                   description = "Enable Images for listings. If disabled, there will be no gallery, and no fields to upload images.">
+            <field name="enable_images" type="radio" class="radio btn-group" default="0" value="1" label="Enable Images"
+                   description="Enable Images for listings. If disabled, there will be no gallery, and no fields to upload images.">
                 <option value="1">Enable</option>
                 <option value="0">Disable</option>
             </field>
         </fieldset>
         <fieldset name="listing_image_settings" label="Profile options">
             <field name="max_picture_size" type="text" default="1024" size="6" label="Maximum picture size"
-                description="Maximum size allowed for uploaded pictures">
+                   description="Maximum size allowed for uploaded pictures">
             </field>
-            <field name = "main_picture_require" type = "radio" class="radio btn-group" default = "1" value = "1" label = "Require Main Picture for User Profile"
-                   description = "The main Picture is required for all user profiles.">
-                <option value = "1">Yes</option>
-                <option value = "0">No</option>
+            <field name="main_picture_require" type="radio" class="radio btn-group" default="1" value="1"
+                   label="Require Main Picture for User Profile"
+                   description="The main Picture is required for all user profiles.">
+                <option value="1">Yes</option>
+                <option value="0">No</option>
             </field>
 
         </fieldset>
         <fieldset name="image_thumb" label="Listing Thumbnail">
-            <field name = "thumb_width" type = "text" default = "50" size = "5" label = "Width resize"
-                   description = "Image thumbnail will be resized to this width" />
-            <field name = "thumb_height" type = "text" default = "50" size = "5" label = "Height resize"
-                   description = "Image thumbnail will be resized to this height" />
+            <field name="thumb_width" type="text" default="50" size="5" label="Width resize"
+                   description="Image thumbnail will be resized to this width"/>
+            <field name="thumb_height" type="text" default="50" size="5" label="Height resize"
+                   description="Image thumbnail will be resized to this height"/>
         </fieldset>
     </groups>
     <groups name="fieldgroup4" label="ACL">
         <fieldset name="acl_settings" label="User Groups">
-            <field name="candidate_groups" type="usergroup" default="" multiple="true" size="10" label="Candidate groups"
-                description="Choose the groups that are allowed to post CV">
+            <field name="candidate_groups" type="usergroup" default="" multiple="true" size="10"
+                   label="Candidate groups"
+                   description="Choose the groups that are allowed to post CV">
             </field>
             <field name="company_groups" type="usergroup" default="" multiple="true" size="10" label="Company groups"
-                description="Choose the groups that are allowed to post jobs">
+                   description="Choose the groups that are allowed to post jobs">
             </field>
         </fieldset>
     </groups>
-    <groups name = "fieldgroup5" label = "Google Maps">
-        <fieldset name = "googlemaps_settings" label = "Google Maps API">
-            <field name = "google_key" type = "text" default = "" size = "80" label = "Google Maps API key (&lt;a href='https://developers.google.com/maps/documentation/javascript/get-api-key' target='_blank'&gt;Get API Key&lt;/a&gt;)"
-                   description = "Put in your Domain specific Google MAP Key" />
-            <field name = "googlemap_defx" type = "text" default = "" size = "20" label = "Google Maps X (&lt;a onclick=&quot;window.open('index.php?option=com_jobsfactory&amp;controller=maps&amp;task=googlemap_tool&amp;tmpl=component','SelectGoogleMap','width=650,height=500');return false&quot; href='javascript:void(0)'&gt;Pick Position&lt;/a&gt;)"
-                   description = "Latitude" />
-            <field name = "googlemap_defy" type = "text" default = "" size = "20" label = "Google Maps Y"
-                   description = "Longitude" />
-            <field name = "googlemap_default_zoom" type = "text" default = "7" size = "4" label = "Google Maps Zoom Level"
-                   description = "Zoom 1-10" />
-            <field name = "googlemap_distance" type = "list" default = "0" label = "Distance Unit"
-                   description = "">
-                <option value = "0">Miles</option>
-                <option value = "1">Kilometers</option>
+    <groups name="fieldgroup5" label="Google Maps">
+        <fieldset name="googlemaps_settings" label="Google Maps API">
+            <field name="google_key" type="text" default="" size="80"
+                   label="Google Maps API key (&lt;a href='https://developers.google.com/maps/documentation/javascript/get-api-key' target='_blank'&gt;Get API Key&lt;/a&gt;)"
+                   description="Put in your Domain specific Google MAP Key"/>
+            <field name="googlemap_defx" type="text" default="" size="20"
+                   label="Google Maps X (&lt;a onclick=&quot;window.open('index.php?option=com_jobsfactory&amp;controller=maps&amp;task=googlemap_tool&amp;tmpl=component','SelectGoogleMap','width=650,height=500');return false&quot; href='javascript:void(0)'&gt;Pick Position&lt;/a&gt;)"
+                   description="Latitude"/>
+            <field name="googlemap_defy" type="text" default="" size="20" label="Google Maps Y"
+                   description="Longitude"/>
+            <field name="googlemap_default_zoom" type="text" default="7" size="4" label="Google Maps Zoom Level"
+                   description="Zoom 1-10"/>
+            <field name="googlemap_distance" type="list" default="0" label="Distance Unit"
+                   description="">
+                <option value="0">Miles</option>
+                <option value="1">Kilometers</option>
             </field>
-            <field name = "googlemap_unit_available" type = "text" default = "5,25,60,100,150" size = "30" label = "Google Maps Distance Units"
-                   description = "" />
+            <field name="googlemap_unit_available" type="text" default="5,25,60,100,150" size="30"
+                   label="Google Maps Distance Units"
+                   description=""/>
         </fieldset>
-        <fieldset name = "googlemaps_indetails_settings" label = "Google Maps in Ad Details">
-            <field name = "map_in_job_details" type = "radio" class="radio btn-group" default = "0" value = "1" label = "Google Maps in Ad Details"
-                   description = "Google Maps will show in every Ad Details page" >
+        <fieldset name="googlemaps_indetails_settings" label="Google Maps in Ad Details">
+            <field name="map_in_job_details" type="radio" class="radio btn-group" default="0" value="1"
+                   label="Google Maps in Ad Details"
+                   description="Google Maps will show in every Ad Details page">
                 <option value="1">Enable</option>
                 <option value="0">Disable</option>
             </field>
-            <field name = "googlemap_gx" type = "text" default = "450" size = "5" label = "Map Width"
-                   description = "" />
-            <field name = "googlemap_gy" type = "text" default = "450" size = "5" label = "Map Height"
-                   description = "" />
-            <field name = "googlemap_maptype" type = "list" default = "" label = "Map Type" size = "1"
-                   description = "Google Map Type">
-                <option value = "ROADMAP">Roadmap</option>
-                <option value = "HYBRID">Hybrid</option>
-                <option value = "SATELLITE">Satellite</option>
-                <option value = "TERRAIN">Terrain</option>
+            <field name="googlemap_gx" type="text" default="450" size="5" label="Map Width"
+                   description=""/>
+            <field name="googlemap_gy" type="text" default="450" size="5" label="Map Height"
+                   description=""/>
+            <field name="googlemap_maptype" type="list" default="" label="Map Type" size="1"
+                   description="Google Map Type">
+                <option value="ROADMAP">Roadmap</option>
+                <option value="HYBRID">Hybrid</option>
+                <option value="SATELLITE">Satellite</option>
+                <option value="TERRAIN">Terrain</option>
             </field>
         </fieldset>
     </groups>
     <groups name="fieldgroup6" label="Spam protection">
-        <fieldset name = "spam_email_settings" label = "Email Spam Protection">
-            <field name = "enable_antispam_bot" type = "radio" class="radio btn-group" default = "0" value = "1" label = "Enable Email Spam protection"
-                   description = "Wherever an email is shown, it can be obfuscated so spammers can not easily crawl it and add it to their spam lists.">
+        <fieldset name="spam_email_settings" label="Email Spam Protection">
+            <field name="enable_antispam_bot" type="radio" class="radio btn-group" default="0" value="1"
+                   label="Enable Email Spam protection"
+                   description="Wherever an email is shown, it can be obfuscated so spammers can not easily crawl it and add it to their spam lists.">
                 <option value="1">Enable</option>
                 <option value="0">Disable</option>
             </field>
-            <field name = "choose_antispam_bot" type = "list" default = "" label = "Choose Email Spam plugin"
-                   description = "The type of email spam protection.">
-                <option value = "joomla">Joomla</option>
-                <option value = "smarty">Smarty</option>
-                <option value = "recaptcha">reCaptcha Mailhide</option>
+            <field name="choose_antispam_bot" type="list" default="" label="Choose Email Spam plugin"
+                   description="The type of email spam protection.">
+                <option value="joomla">Joomla</option>
+                <option value="smarty">Smarty</option>
+                <option value="recaptcha">reCaptcha Mailhide</option>
             </field>
-            <field name = "mailcaptcha_public_key" type = "text" default = "" size = "50" label = "reCaptcha Mailhide Public Key (&lt;a href='http://www.google.com/recaptcha/mailhide/apikey' target='_blank'&gt;Get it here&lt;/a&gt;)"
-                   description = "" />
-            <field name = "mailcaptcha_private_key" type = "text" default = "" size = "50" label = "reCaptcha Mailhide Private Key"
-                   description = "" />
+            <field name="mailcaptcha_public_key" type="text" default="" size="50"
+                   label="reCaptcha Mailhide Public Key (&lt;a href='http://www.google.com/recaptcha/mailhide/apikey' target='_blank'&gt;Get it here&lt;/a&gt;)"
+                   description=""/>
+            <field name="mailcaptcha_private_key" type="text" default="" size="50"
+                   label="reCaptcha Mailhide Private Key"
+                   description=""/>
         </fieldset>
     </groups>
     <groups name="fieldgroup7" label="Terms and conditions">
         <fieldset name="terms_and_conditions_settings" label="Terms and conditions text" hidelabel="1">
             <field name="terms_and_conditions" type="editor" filter="safehtml" label="Terms and conditions HTML"
-                description=""/>
+                   description=""/>
         </fieldset>
     </groups>
     <groups name="fieldgroup8" label="System info">
         <fieldset name="system_info" label="System information" hidelabel="1">
-            <field name="system_info" type="systeminfo"  label="System info" hidelabel="1"
-                description=""/>
+            <field name="system_info" type="systeminfo" label="System info" hidelabel="1"
+                   description=""/>
         </fieldset>
         <fieldset name="cache_info" label="Cache information" hidelabel="1">
-            <field name="cache_info" type="cacheinfo"  label="Cache info/management" hidelabel="1"
-                description="">
+            <field name="cache_info" type="cacheinfo" label="Cache info/management" hidelabel="1"
+                   description="">
             </field>
         </fieldset>
     </groups>

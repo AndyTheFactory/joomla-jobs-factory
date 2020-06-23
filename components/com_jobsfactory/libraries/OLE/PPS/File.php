@@ -1,6 +1,6 @@
 <?php
-    defined('_JEXEC') or die('Restricted access');
-    /** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
+defined('_JEXEC') or die('Restricted access');
+/** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
 
 /* vim: set expandtab tabstop=4 shiftwidth=4: */
 // +----------------------------------------------------------------------+
@@ -22,29 +22,30 @@
 //
 // $Id: File.php,v 1.8 2003/12/12 21:10:10 xnoguer Exp $
 
-require_once JPATH_COMPONENT_SITE.DS.'libraries'.DS.'OLE'.DS.'PPS.php';
+require_once JPATH_COMPONENT_SITE . DS . 'libraries' . DS . 'OLE' . DS . 'PPS.php';
+
 /**
-* Class for creating File PPS's for OLE containers
-*
-* @author   Xavier Noguer <xnoguer@php.net>
-* @category Structures
-* @package  OLE
-*/
+ * Class for creating File PPS's for OLE containers
+ *
+ * @author   Xavier Noguer <xnoguer@php.net>
+ * @category Structures
+ * @package  OLE
+ */
 class OLE_PPS_File extends OLE_PPS
 {
     /**
-    * The temporary dir for storing the OLE file
-    * @var string
-    */
+     * The temporary dir for storing the OLE file
+     * @var string
+     */
     var $_tmp_dir;
 
     /**
-    * The constructor
-    *
-    * @access public
-    * @param string $name The name of the file (in Unicode)
-    * @see OLE::Asc2Ucs()
-    */
+     * The constructor
+     *
+     * @access public
+     * @param string $name The name of the file (in Unicode)
+     * @see OLE::Asc2Ucs()
+     */
     function __construct($name)
     {
         $this->_tmp_dir = '';
@@ -58,31 +59,33 @@ class OLE_PPS_File extends OLE_PPS
             null,
             null,
             '',
-            array());
+            []);
     }
 
     /**
-    * Sets the temp dir used for storing the OLE file
-    *
-    * @access public
-    * @param string $dir The dir to be used as temp dir
-    * @return true if given dir is valid, false otherwise
-    */
+     * Sets the temp dir used for storing the OLE file
+     *
+     * @access public
+     * @param string $dir The dir to be used as temp dir
+     * @return true if given dir is valid, false otherwise
+     */
     function setTempDir($dir)
     {
         if (is_dir($dir)) {
             $this->_tmp_dir = $dir;
+
             return true;
         }
+
         return false;
     }
 
     /**
-    * Initialization method. Has to be called right after OLE_PPS_File().
-    *
-    * @access public
-    * @return mixed true on success. PEAR_Error on failure
-    */
+     * Initialization method. Has to be called right after OLE_PPS_File().
+     *
+     * @access public
+     * @return mixed true on success. PEAR_Error on failure
+     */
     function init()
     {
         $this->_tmp_filename = tempnam($this->_tmp_dir, "OLE_PPS_File");
@@ -95,13 +98,13 @@ class OLE_PPS_File extends OLE_PPS
             fseek($this->_PPS_FILE, 0);
         }
     }
-    
+
     /**
-    * Append data to PPS
-    *
-    * @access public
-    * @param string $data The data to append
-    */
+     * Append data to PPS
+     *
+     * @access public
+     * @param string $data The data to append
+     */
     function append($data)
     {
         if ($this->_PPS_FILE) {
@@ -112,4 +115,5 @@ class OLE_PPS_File extends OLE_PPS
         }
     }
 }
+
 ?>

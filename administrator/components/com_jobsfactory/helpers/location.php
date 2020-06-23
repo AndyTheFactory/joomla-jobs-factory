@@ -1,41 +1,42 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
  * Websites: http://www.thePHPfactory.com
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 defined('_JEXEC') or die('Restricted access');
 
 class JTheFactoryLocationHelper
 {
-	function getFirstSpaces($string)
-	{
-		$count = 0;
-		$nr=strlen($string);
-		if(!$nr){
-			return $count;
-		}
-		for($i=0; $i<=$nr; $i++){
-			if(' ' == $string[$i]){
-				$count++;
-			}
-			else{
-				break;
-			}
-		}
-		return $count;
-	}    
+    function getFirstSpaces($string)
+    {
+        $count = 0;
+        $nr = strlen($string);
+        if (!$nr) {
+            return $count;
+        }
+        for ($i = 0; $i <= $nr; $i++) {
+            if (' ' == $string[$i]) {
+                $count++;
+            }
+            else {
+                break;
+            }
+        }
 
-    function getLocationName($locationid) {
+        return $count;
+    }
 
+    function getLocationName($locationid)
+    {
         $location = '';
         $database = JFactory::getDbo();
-        $database->setQuery("SELECT locname FROM `#__jobsfactory_locations` WHERE id='".$locationid."' ");
+        $database->setQuery("SELECT locname FROM `#__jobsfactory_locations` WHERE id='" . $locationid . "' ");
         $location = $database->loadResult();
 
         return $location;

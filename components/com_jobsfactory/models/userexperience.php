@@ -1,14 +1,14 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
  * Websites: http://www.thePHPfactory.com
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
@@ -19,6 +19,7 @@ class userexperienceModelUserexperience extends JModelLegacy
 {
 
     var $_name = 'userexperience';
+
     var $name = 'userexperience';
 
     function saveUserexperience($userexperience)
@@ -30,76 +31,23 @@ class userexperienceModelUserexperience extends JModelLegacy
 
         if (!$e = $userexperience->store()) {
             $error[] = $e;
+
             return $error;
         }
 
         return $error;
     }
 
-    function bindUserexperience(&$userexperience)
-    {
-        $cfg = JTheFactoryHelper::getConfig();
-        $date = new JDate();
-        $app = JFactory::getApplication();
-
-        $userexperience->id = $app->input->getInt('id', null);
-
-        if ($userexperience->id) {
-            $userexperience->load($userexperience->id);
-        }
-        $posted_val = $app->input->getArray($_POST);;
-        $userexperience->bind($posted_val);
-
-        if (isset($posted_val['exp_start_date']) && isset($posted_val['exp_end_date']) ) {
-            $userexperience->start_date = JobsHelperDateTime::DateToIso($posted_val['exp_start_date']);
-            $userexperience->end_date = JobsHelperDateTime::DateToIso($posted_val['exp_end_date']);
-
-            $userexperience->start_date = JobsHelperDateTime::isoDateToUTC($userexperience->start_date); //store all in UTC
-            $userexperience->end_date = JobsHelperDateTime::isoDateToUTC($userexperience->end_date); //store all in UTC
-        }
-
-        $user = JFactory::getUser();
-        $userexperience->userid = $user->id;
-        $userexperience->exp_description = $app->input->getHtml('exp_description', '');//??
-
-        if ($userexperience->id) {
-            // edit custom field prep
-            $old_exp = JTable::getInstance('userexperience', 'Table');
-            $old_exp->load($userexperience->id);
-            // do not edit these fields
-            $userexperience->start_date = JobsHelperDateTime::DateToIso($posted_val['start_date'.$userexperience->id]); //start_date22
-            $userexperience->end_date = JobsHelperDateTime::DateToIso($posted_val['end_date'.$userexperience->id]);
-
-            $userexperience->start_date = JobsHelperDateTime::isoDateToUTC($userexperience->start_date); //store all in UTC
-            $userexperience->end_date = JobsHelperDateTime::isoDateToUTC($userexperience->end_date); //store all in UTC
-        }
-    }
-
-    public function deleteUserexperience($experience_id,$userid)
-    {
-        $database = JFactory::getDbo();
-        $user = JFactory::getUser();
-
-        if (($user->id == $userid) && $experience_id != "") {
-            $database->setQuery("DELETE FROM `#__jobsfactory_userexperience` WHERE `userid` = '" . $user->id .
-                "' AND `id` = '" . (int)$experience_id . "'");
-            $database->execute();
-        }
-        return $database->getAffectedRows();
-    }
-
     function validateSave($item)
     {
-
         $cfg = JTheFactoryHelper::getConfig();
-        $error = array();
+        $error = [];
         // Title validation
         if ($item->position == "" || !isset($item->position))
             $error[] = JText::_("COM_JOBS_POSITION_CAN_NOT_BE_EMPTY");
 
         // Dates validations
         if (!$item->id) {
-
             $start_date = $item->start_date;
             $end_date = $item->end_date;
 
@@ -110,12 +58,12 @@ class userexperienceModelUserexperience extends JModelLegacy
                 $error[] = JText::_("COM_JOBS_ERR_END_DATE_VALID");
             }
 
-            $year       = date("Y", strtotime($start_date));
-            $month      = date("m", strtotime($start_date));
-            $day        = date("d", strtotime($start_date));
-            $year_end   = date("Y", strtotime($end_date));
-            $month_end  = date("m", strtotime($end_date));
-            $day_end    = date("d", strtotime($end_date));
+            $year = date("Y", strtotime($start_date));
+            $month = date("m", strtotime($start_date));
+            $day = date("d", strtotime($start_date));
+            $year_end = date("Y", strtotime($end_date));
+            $month_end = date("m", strtotime($end_date));
+            $day_end = date("d", strtotime($end_date));
 
             if ($year < 1900 && $year > date('Y')) {
                 $error[] = JText::_("COM_JOBS_ERR_START_DATE_VALID") . "<br />";
@@ -157,16 +105,68 @@ class userexperienceModelUserexperience extends JModelLegacy
         if (!$item->check())
             $error = array_merge($error, $item->_validation_errors);
 
-
         return $error;
+    }
+
+    function bindUserexperience(&$userexperience)
+    {
+        $cfg = JTheFactoryHelper::getConfig();
+        $date = new JDate();
+        $app = JFactory::getApplication();
+
+        $userexperience->id = $app->input->getInt('id', null);
+
+        if ($userexperience->id) {
+            $userexperience->load($userexperience->id);
+        }
+        $posted_val = $app->input->getArray($_POST);;
+        $userexperience->bind($posted_val);
+
+        if (isset($posted_val['exp_start_date']) && isset($posted_val['exp_end_date'])) {
+            $userexperience->start_date = JobsHelperDateTime::DateToIso($posted_val['exp_start_date']);
+            $userexperience->end_date = JobsHelperDateTime::DateToIso($posted_val['exp_end_date']);
+
+            $userexperience->start_date = JobsHelperDateTime::isoDateToUTC($userexperience->start_date); //store all in UTC
+            $userexperience->end_date = JobsHelperDateTime::isoDateToUTC($userexperience->end_date); //store all in UTC
+        }
+
+        $user = JFactory::getUser();
+        $userexperience->userid = $user->id;
+        $userexperience->exp_description = $app->input->getHtml('exp_description', '');//??
+
+        if ($userexperience->id) {
+            // edit custom field prep
+            $old_exp = JTable::getInstance('userexperience', 'Table');
+            $old_exp->load($userexperience->id);
+            // do not edit these fields
+            $userexperience->start_date = JobsHelperDateTime::DateToIso($posted_val['start_date' . $userexperience->id]); //start_date22
+            $userexperience->end_date = JobsHelperDateTime::DateToIso($posted_val['end_date' . $userexperience->id]);
+
+            $userexperience->start_date = JobsHelperDateTime::isoDateToUTC($userexperience->start_date); //store all in UTC
+            $userexperience->end_date = JobsHelperDateTime::isoDateToUTC($userexperience->end_date); //store all in UTC
+        }
+    }
+
+    public function deleteUserexperience($experience_id, $userid)
+    {
+        $database = JFactory::getDbo();
+        $user = JFactory::getUser();
+
+        if (($user->id == $userid) && $experience_id != "") {
+            $database->setQuery("DELETE FROM `#__jobsfactory_userexperience` WHERE `userid` = '" . $user->id .
+                "' AND `id` = '" . (int)$experience_id . "'");
+            $database->execute();
+        }
+
+        return $database->getAffectedRows();
     }
 
     function getNrFieldsWithFilters()
     {
         $database = JFactory::getDbo();
         $database->setQuery("select count(*) from #__jobsfactory_fields where page='resumes' and categoryfilter=1");
+
         return $database->loadResult();
     }
-
 
 }

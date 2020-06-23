@@ -1,113 +1,115 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <extension method="upgrade" type="component" version="3.0">
-	<name>JobsFactory</name>
-	<creationDate>2017</creationDate>
-	<author>thePHPfactory</author>
-	<authorEmail>contact@thephpfactory.com</authorEmail>
-	<authorUrl>http://www.thePHPfactory.com</authorUrl>
-	<copyright>thePHPfactory</copyright>
-	<license>GNU General Public License version 2 or later; see	LICENSE.txt</license>
-	<version>2.0.5</version>
-	<build>203</build>
-	<description>Jobs Factory</description>
-	<install>
-		<sql>
-			<file charset="utf8" driver="mysql">install.jobsfactory.mysql.utf8.sql</file>
-		</sql>
-	</install>
-	<uninstall>
-		<sql>
-			<file charset="utf8" driver="mysql">uninstall.jobsfactory.mysql.utf8.sql</file>
-		</sql>
-	</uninstall>
-	<updateservers>
-		<server type="collection" name="The PHP Factory Extensions Update">http://thephpfactory.com/versions/update-c.xml</server>
-	</updateservers>    
-	<files folder="components/com_jobsfactory/">
+    <name>JobsFactory</name>
+    <creationDate>2017</creationDate>
+    <author>thePHPfactory</author>
+    <authorEmail>contact@thephpfactory.com</authorEmail>
+    <authorUrl>http://www.thePHPfactory.com</authorUrl>
+    <copyright>thePHPfactory</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <version>2.0.5</version>
+    <build>203</build>
+    <description>Jobs Factory</description>
+    <install>
+        <sql>
+            <file charset="utf8" driver="mysql">install.jobsfactory.mysql.utf8.sql</file>
+        </sql>
+    </install>
+    <uninstall>
+        <sql>
+            <file charset="utf8" driver="mysql">uninstall.jobsfactory.mysql.utf8.sql</file>
+        </sql>
+    </uninstall>
+    <updateservers>
+        <server type="collection" name="The PHP Factory Extensions Update">
+            http://thephpfactory.com/versions/update-c.xml
+        </server>
+    </updateservers>
+    <files folder="components/com_jobsfactory/">
 
-		<filename>controller.php</filename>
-		<filename>defines.php</filename>
-		<filename>options-dist.php</filename>
-		<filename>jobsfactory.php</filename>
-		<filename>jobsfactory.acl.php</filename>
-		<filename>router.php</filename>
+        <filename>controller.php</filename>
+        <filename>defines.php</filename>
+        <filename>options-dist.php</filename>
+        <filename>jobsfactory.php</filename>
+        <filename>jobsfactory.acl.php</filename>
+        <filename>router.php</filename>
 
-		<folder>classes</folder>
-		<folder>controllers</folder>
-		<folder>events</folder>
-		<folder>filters</folder>        
-		<folder>gallery</folder>
-		<folder>helpers</folder>
-		<folder>images</folder>
-		<folder>installer</folder>
-		<folder>js</folder>
-		<folder>libraries</folder>
-		<folder>models</folder>
-		<folder>templates-dist</folder>
-		<folder>thefactory</folder>
-		<folder>views</folder>
-	</files>
+        <folder>classes</folder>
+        <folder>controllers</folder>
+        <folder>events</folder>
+        <folder>filters</folder>
+        <folder>gallery</folder>
+        <folder>helpers</folder>
+        <folder>images</folder>
+        <folder>installer</folder>
+        <folder>js</folder>
+        <folder>libraries</folder>
+        <folder>models</folder>
+        <folder>templates-dist</folder>
+        <folder>thefactory</folder>
+        <folder>views</folder>
+    </files>
     <scriptfile>install.jobsfactory.php</scriptfile>
 
-	<languages folder="components/language">
-		<language tag="en-GB">en-GB.com_jobsfactory.ini</language>
-		<language tag="en-GB">en-GB.mod_jobsfactory.ini</language>
+    <languages folder="components/language">
+        <language tag="en-GB">en-GB.com_jobsfactory.ini</language>
+        <language tag="en-GB">en-GB.mod_jobsfactory.ini</language>
         <language tag="en-GB">en-GB.plg_search_jobsfactory.ini</language>
-	</languages>
-	<administration>
-		<menu>COM_JOBS</menu>
-		<submenu>
-			<menu task="jobs">COM_JOBS_MENU_LIST</menu>
-			<menu task="payments.listing">COM_JOBS_MENU_PAYMENTS</menu>
-			<menu task="comments_administrator">COM_JOBS_MENU_MESSAGES</menu>
-			<menu task="reported_jobs">COM_JOBS_MENU_REPORTED</menu>
-			<menu task="users">COM_JOBS_MENU_USERS</menu>
-			<menu task="settingsmanager">COM_JOBS_MENU_SETTINGS</menu>
+    </languages>
+    <administration>
+        <menu>COM_JOBS</menu>
+        <submenu>
+            <menu task="jobs">COM_JOBS_MENU_LIST</menu>
+            <menu task="payments.listing">COM_JOBS_MENU_PAYMENTS</menu>
+            <menu task="comments_administrator">COM_JOBS_MENU_MESSAGES</menu>
+            <menu task="reported_jobs">COM_JOBS_MENU_REPORTED</menu>
+            <menu task="users">COM_JOBS_MENU_USERS</menu>
+            <menu task="settingsmanager">COM_JOBS_MENU_SETTINGS</menu>
             <menu task="dashboard">COM_JOBS_MENU_DASHBOARD</menu>
-			<menu task="about.main">COM_JOBS_MENU_ABOUT</menu>
-		</submenu>
-        
-		<files folder="administrator/components/com_jobsfactory/">
-			<filename>application.ini</filename>
+            <menu task="about.main">COM_JOBS_MENU_ABOUT</menu>
+        </submenu>
+
+        <files folder="administrator/components/com_jobsfactory/">
+            <filename>application.ini</filename>
             <filename>controller.php</filename>
             <filename>install.jobsfactory.mysql.utf8.sql</filename>
             <filename>jobsfactory.config.xml</filename>
             <filename>jobsfactory.php</filename>
-			<filename>toolbar.admin.php</filename>
-			<filename>toolbar.countries.php</filename>
-			<filename>toolbar.importexport.php</filename>
-			<filename>toolbar.jobsfactory.php</filename>
-			<filename>uninstall.jobsfactory.mysql.utf8.sql</filename>
+            <filename>toolbar.admin.php</filename>
+            <filename>toolbar.countries.php</filename>
+            <filename>toolbar.importexport.php</filename>
+            <filename>toolbar.jobsfactory.php</filename>
+            <filename>uninstall.jobsfactory.mysql.utf8.sql</filename>
 
-			<folder>assets</folder>
-			<folder>controllers</folder>
-			<folder>css</folder>
-			<folder>events</folder>
-			<folder>filters</folder>
-			<folder>formelements</folder>
+            <folder>assets</folder>
+            <folder>controllers</folder>
+            <folder>css</folder>
+            <folder>events</folder>
+            <folder>filters</folder>
+            <folder>formelements</folder>
             <folder>helpers</folder>
-			<folder>htmlelements</folder>
-			<folder>js</folder>
+            <folder>htmlelements</folder>
+            <folder>js</folder>
             <folder>models</folder>
-			<folder>pricing</folder>
-			<folder>tables</folder>
-			<folder>thefactory</folder>
-			<folder>views</folder>
-		</files>
-		<languages folder="administrator/language/">
-			<language tag="en-GB">en-GB.com_jobsfactory.ini</language>
-			<language tag="en-GB">en-GB.com_jobsfactory.sys.ini</language>
-			<language tag="en-GB">en-GB.thefactory.about.ini</language>
-			<language tag="en-GB">en-GB.thefactory.category.ini</language>
+            <folder>pricing</folder>
+            <folder>tables</folder>
+            <folder>thefactory</folder>
+            <folder>views</folder>
+        </files>
+        <languages folder="administrator/language/">
+            <language tag="en-GB">en-GB.com_jobsfactory.ini</language>
+            <language tag="en-GB">en-GB.com_jobsfactory.sys.ini</language>
+            <language tag="en-GB">en-GB.thefactory.about.ini</language>
+            <language tag="en-GB">en-GB.thefactory.category.ini</language>
             <language tag="en-GB">en-GB.thefactory.location.ini</language>
             <language tag="en-GB">en-GB.thefactory.city.ini</language>
-			<language tag="en-GB">en-GB.thefactory.config.ini</language>
-			<language tag="en-GB">en-GB.thefactory.fields.ini</language>
-			<language tag="en-GB">en-GB.thefactory.integration.ini</language>
-			<language tag="en-GB">en-GB.thefactory.mailman.ini</language>
-			<language tag="en-GB">en-GB.thefactory.payments.ini</language>
-			<language tag="en-GB">en-GB.thefactory.positions.ini</language>
-			<language tag="en-GB">en-GB.thefactory.themes.ini</language>
-		</languages>
-	</administration>
+            <language tag="en-GB">en-GB.thefactory.config.ini</language>
+            <language tag="en-GB">en-GB.thefactory.fields.ini</language>
+            <language tag="en-GB">en-GB.thefactory.integration.ini</language>
+            <language tag="en-GB">en-GB.thefactory.mailman.ini</language>
+            <language tag="en-GB">en-GB.thefactory.payments.ini</language>
+            <language tag="en-GB">en-GB.thefactory.positions.ini</language>
+            <language tag="en-GB">en-GB.thefactory.themes.ini</language>
+        </languages>
+    </administration>
 </extension>

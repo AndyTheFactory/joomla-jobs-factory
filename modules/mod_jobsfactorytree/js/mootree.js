@@ -64,8 +64,8 @@ var MooTreeControl = new Class({
         for (h = 0; h < o.length; h++) {
             if (o[h].nodeName == "LI") {
                 var b = {
-                    text: ""
-                },
+                        text: ""
+                    },
                     k = "",
                     f = null,
                     g = null;
@@ -75,41 +75,42 @@ var MooTreeControl = new Class({
                     r = o[h].getChildren();
                 for (d = 0; d < r.length; d++) {
                     switch (r[d].nodeName) {
-                    case "A":
-                        for (m = 0; m < r[d].childNodes.length; m++) {
-                            l = r[d].childNodes[m];
-                            switch (l.nodeName) {
-                            case "#text":
-                                b.text += l.nodeValue;
-                                break;
-                            case "#comment":
-                                k += l.nodeValue;
-                                break
+                        case "A":
+                            for (m = 0; m < r[d].childNodes.length; m++) {
+                                l = r[d].childNodes[m];
+                                switch (l.nodeName) {
+                                    case "#text":
+                                        b.text += l.nodeValue;
+                                        break;
+                                    case "#comment":
+                                        k += l.nodeValue;
+                                        break
+                                }
                             }
-                        }
-                        b.data = r[d].getProperties("href", "target", "title", "name");
-                        break;
-                    case "UL":
-                        g = r[d];
-                        break
+                            b.data = r[d].getProperties("href", "target", "title", "name");
+                            break;
+                        case "UL":
+                            g = r[d];
+                            break
                     }
                 }
                 if (b.label != "") {
-					if (b.data != undefined) {
-						b.data.url=b.data.href;
-					} else {
+                    if (b.data != undefined) {
+                        b.data.url = b.data.href;
+                    }
+                    else {
                         for (z = 0; z < o[h].childNodes.length; z++) {
                             l = o[h].childNodes[z];
                             switch (l.nodeName) {
-                            case "#text":
-                                b.text += l.nodeValue;
-                                break;
-                            case "#comment":
-                                k += l.nodeValue;
-                                break
+                                case "#text":
+                                    b.text += l.nodeValue;
+                                    break;
+                                case "#comment":
+                                    k += l.nodeValue;
+                                    break
                             }
                         }
-					}
+                    }
                     if (k != "") {
                         var q = k.split(";");
                         for (m = 0; m < q.length; m++) {
@@ -119,7 +120,7 @@ var MooTreeControl = new Class({
                             }
                         }
                     }
-                    if ( !!(o[h].id || o[h].id === 0) ) {
+                    if (!!(o[h].id || o[h].id === 0)) {
                         b.id = "node_" + o[h].id
                     }
                     f = j.insert(b);
@@ -237,7 +238,8 @@ var MooTreeNode = new Class({
         if (g) {
             if (!this.invalidated) {
                 b = false
-            } else {
+            }
+            else {
                 this.invalidated = false
             }
         }
@@ -307,13 +309,13 @@ var MooTreeNode = new Class({
         this.clear();
         this.insert(this.control.loader);
         var b = function () {
-                new Request({
-                    method: "GET",
-                    url: a,
-                    onSuccess: this._loaded.bind(this),
-                    onFailure: this._load_err.bind(this)
-                }).send(c || "")
-            }.bind(this).delay(20)
+            new Request({
+                method: "GET",
+                url: a,
+                onSuccess: this._loaded.bind(this),
+                onFailure: this._load_err.bind(this)
+            }).send(c || "")
+        }.bind(this).delay(20)
     },
     _loaded: function (b, a) {
         this.control.disable();
@@ -332,16 +334,16 @@ var MooTreeNode = new Class({
                 var b = j[f].attributes;
                 for (var c = 0; c < b.length; c++) {
                     switch (b[c].name) {
-                    case "text":
-                    case "id":
-                    case "icon":
-                    case "openicon":
-                    case "color":
-                    case "open":
-                        d[b[c].name] = b[c].value;
-                        break;
-                    default:
-                        d.data[b[c].name] = b[c].value
+                        case "text":
+                        case "id":
+                        case "icon":
+                        case "openicon":
+                        case "color":
+                        case "open":
+                            d[b[c].name] = b[c].value;
+                            break;
+                        default:
+                            d.data[b[c].name] = b[c].value
                     }
                 }
                 var g = this.insert(d);

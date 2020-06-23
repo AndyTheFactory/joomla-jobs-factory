@@ -20,112 +20,113 @@ defined('_JEXEC') or die('Restricted access');
  */
 class JTheFactoryBalancesController extends JTheFactoryController
 {
-	/**
-	 * name
-	 *
-	 * @var string
-	 */
-	var $name = 'Balances';
-	/**
-	 * _name
-	 *
-	 * @var string
-	 */
-	var $_name = 'Balances';
+    /**
+     * name
+     *
+     * @var string
+     */
+    var $name = 'Balances';
 
-	/**
-	 * JTheFactoryBalancesController constructor
-	 */
-	public function __construct()
-	{
-		parent::__construct('payments');
-	}
+    /**
+     * _name
+     *
+     * @var string
+     */
+    var $_name = 'Balances';
 
-	/**
-	 * Listing
-	 */
-	public function Listing()
-	{
-		$model = JModelLegacy::getInstance('Balance', 'JTheFactoryModel');
-		$rows  = $model->getBalancesList();
+    /**
+     * JTheFactoryBalancesController constructor
+     */
+    public function __construct()
+    {
+        parent::__construct('payments');
+    }
 
-		$opts   = array();
-		$opts[] = JHTML::_('select.option', '', JText::_("FACTORY_ALL"));
-		$opts[] = JHTML::_('select.option', '1', JText::_("FACTORY_ALL_WITH_NON_ZERO_BALANCES"));
-		$opts[] = JHTML::_('select.option', '2', JText::_("FACTORY_ALL_WITH_NEGATIVE_BALANCES"));
-		if ($model->isWithdrawEnabled()) $opts[] = JHTML::_('select.option', '3', JText::_("FACTORY_ALL_WITH_REQUEST_WITHDRAWAL"));
+    /**
+     * Listing
+     */
+    public function Listing()
+    {
+        $model = JModelLegacy::getInstance('Balance', 'JTheFactoryModel');
+        $rows = $model->getBalancesList();
 
-		$filter_balances = JHtml::_('select.genericlist', $opts, 'filter_balances', "class='inputbox'", 'value', 'text', $model->get('filter_balances'));
+        $opts = [];
+        $opts[] = JHTML::_('select.option', '', JText::_("FACTORY_ALL"));
+        $opts[] = JHTML::_('select.option', '1', JText::_("FACTORY_ALL_WITH_NON_ZERO_BALANCES"));
+        $opts[] = JHTML::_('select.option', '2', JText::_("FACTORY_ALL_WITH_NEGATIVE_BALANCES"));
+        if ($model->isWithdrawEnabled()) $opts[] = JHTML::_('select.option', '3', JText::_("FACTORY_ALL_WITH_REQUEST_WITHDRAWAL"));
 
-		$view                  = $this->getView('balance');
-		$view->withdraw        = $model->isWithdrawEnabled();
-		$view->userbalances    = $rows;
-		$view->filter_userid   = $model->get('filter_userid');
-		$view->filter_balances = $filter_balances;
-		$view->pagination      = $model->get('pagination');
+        $filter_balances = JHtml::_('select.genericlist', $opts, 'filter_balances', "class='inputbox'", 'value', 'text', $model->get('filter_balances'));
 
-		$view->display('list');
-	}
+        $view = $this->getView('balance');
+        $view->withdraw = $model->isWithdrawEnabled();
+        $view->userbalances = $rows;
+        $view->filter_userid = $model->get('filter_userid');
+        $view->filter_balances = $filter_balances;
+        $view->pagination = $model->get('pagination');
 
-	/**
-	 * PayPal form displayed in admin payments
-	 * as payment for withdrawal request
-	 */
-	public function withdrawForm()
-	{
-		// Push to template various variables
-		$MyApp = JTheFactoryApplication::getInstance();
-		// Get request variables
-		$input   = JFactory::getApplication()->input;
-		$gateway = $input->getString('gateway', 'pay_paypal');
-		$userId  = $input->getInt('userId', 0);
+        $view->display('list');
+    }
 
-		// TheFactory Config
-		$cfg = JTheFactoryHelper::getConfig();
+    /**
+     * PayPal form displayed in admin payments
+     * as payment for withdrawal request
+     */
+    public function withdrawForm()
+    {
+        // Push to template various variables
+        $MyApp = JTheFactoryApplication::getInstance();
+        // Get request variables
+        $input = JFactory::getApplication()->input;
+        $gateway = $input->getString('gateway', 'pay_paypal');
+        $userId = $input->getInt('userId', 0);
 
-		// Load necessaries models
-		$modelGateways = JModelLegacy::getInstance('Gateways', 'JTheFactoryModel');
-		$modelOrders   = JModelLegacy::getInstance('Orders', 'JTheFactoryModel');
-		$model         = JModelLegacy::getInstance('Balance', 'JTheFactoryModel');
+        // TheFactory Config
+        $cfg = JTheFactoryHelper::getConfig();
 
-		// Load PayPal gateway
-		$gw      = $modelGateways->getGatewayObject($gateway);
-		$balance = $model->getUserBalance($userId);
+        // Load necessaries models
+        $modelGateways = JModelLegacy::getInstance('Gateways', 'JTheFactoryModel');
+        $modelOrders = JModelLegacy::getInstance('Orders', 'JTheFactoryModel');
+        $model = JModelLegacy::getInstance('Balance', 'JTheFactoryModel');
 
-		// Load user profile for receiver
-		$receiver = new JTheFactoryUserProfile();
-		$receiver->getUserProfile($userId);
-		$payment_param_field = $MyApp->getIniValue("payment_param_field", "payments");
-		$payment_param       = new JRegistry();
-		$payment_param->set($gateway . '.' . $payment_param_field, $receiver->$payment_param_field);
+        // Load PayPal gateway
+        $gw = $modelGateways->getGatewayObject($gateway);
+        $balance = $model->getUserBalance($userId);
 
-		// Create New pending order
-		$items              = new stdClass();
-		$items->itemname    = 'withdraw';
-		$items->itemdetails = JText::_('FACTORY_WITHDRAW_ORDER_ITEM_DETAILS');
-		$items->iteminfo    = $receiver->userid;
-		$items->price       = $balance->req_withdraw;
-		$items->quantity    = 1;
-		$items->currency    = $balance->currency;
-		$items->params      = '';
+        // Load user profile for receiver
+        $receiver = new JTheFactoryUserProfile();
+        $receiver->getUserProfile($userId);
+        $payment_param_field = $MyApp->getIniValue("payment_param_field", "payments");
+        $payment_param = new JRegistry();
+        $payment_param->set($gateway . '.' . $payment_param_field, $receiver->$payment_param_field);
 
-		$order = $modelOrders->createNewOrder($items, $balance->req_withdraw, $balance->currency, $userId, 'P');
+        // Create New pending order
+        $items = new stdClass();
+        $items->itemname = 'withdraw';
+        $items->itemdetails = JText::_('FACTORY_WITHDRAW_ORDER_ITEM_DETAILS');
+        $items->iteminfo = $receiver->userid;
+        $items->price = $balance->req_withdraw;
+        $items->quantity = 1;
+        $items->currency = $balance->currency;
+        $items->params = '';
 
-		// Create gateway links for return | notify | cancel
-		$urls               = array();
-		$urls['return_url'] = JRoute::_('index.php?option=' . APP_EXTENSION . '&task=balances.listing');
-		$urls['notify_url'] = JURI::root() . 'index.php?option=' . APP_EXTENSION . '&task=orderprocessor.ipn&orderid=' . $order->id . '&gateway=' . $gw->name;
-		$urls['cancel_url'] = JRoute::_('index.php?option=' . APP_EXTENSION . 'task=balances.listing');
+        $order = $modelOrders->createNewOrder($items, $balance->req_withdraw, $balance->currency, $userId, 'P');
 
-		$formhtml = $gw->getPaymentForm($order, array($items), $urls, $receiver, NULL, $payment_param);
-		// Set view and assign view variables
-		$view               = $this->getView('balance');
-		$view->withdrawForm = $formhtml;
-		$view->cfg          = $cfg;
-		$view->userbalance  = $balance;
-		$view->user         = $receiver;
+        // Create gateway links for return | notify | cancel
+        $urls = [];
+        $urls['return_url'] = JRoute::_('index.php?option=' . APP_EXTENSION . '&task=balances.listing');
+        $urls['notify_url'] = JURI::root() . 'index.php?option=' . APP_EXTENSION . '&task=orderprocessor.ipn&orderid=' . $order->id . '&gateway=' . $gw->name;
+        $urls['cancel_url'] = JRoute::_('index.php?option=' . APP_EXTENSION . 'task=balances.listing');
 
-		$view->display('do_withdraw');
-	}
+        $formhtml = $gw->getPaymentForm($order, [$items], $urls, $receiver, NULL, $payment_param);
+        // Set view and assign view variables
+        $view = $this->getView('balance');
+        $view->withdrawForm = $formhtml;
+        $view->cfg = $cfg;
+        $view->userbalance = $balance;
+        $view->user = $receiver;
+
+        $view->display('do_withdraw');
+    }
 
 }

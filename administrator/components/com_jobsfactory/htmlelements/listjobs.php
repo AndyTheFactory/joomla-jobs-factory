@@ -1,68 +1,56 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
  * Websites: http://www.thePHPfactory.com
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
--------------------------------------------------------------------------*/ 
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
-class JHTMLListJobs {
+class JHTMLListJobs
+{
 
-    function selectOrderDir($selected) {
-
-        $opts = array();
-        $opts[] = JHTML::_('select.option', 'DESC', JText::_('COM_JOBS_APPLICATION_ORDER_DESC'));
-        $opts[] = JHTML::_('select.option', 'ASC', JText::_('COM_JOBS_APPLICATION_ORDER_ASC'));
-
-        return JHTML::_('select.genericlist', $opts, 'filter_order_Dir', 'class="inputbox" onchange="document.jobForm.submit();"', 'value', 'text', $selected);
-    }
-
-    function inputKeyword($value) {
-
-        return '<input type="text" id="search_box" name="keyword" size="30" value="'.$value.'" />';
-    }
-
-    static function inputsHiddenFilters($filters) {
-
+    static function inputsHiddenFilters($filters)
+    {
         $html = '';
 
-        foreach($filters as $name=>$filter) {
-            if(empty($filter)) {
+        foreach ($filters as $name => $filter) {
+            if (empty($filter)) {
                 continue;
             }
 
-            if(is_array($filter)) {
-                foreach($filter as $opt) {
-                    $html .= '<input type="hidden" name="'.$name.'[]" value="'.$opt.'" />'.PHP_EOL;
+            if (is_array($filter)) {
+                foreach ($filter as $opt) {
+                    $html .= '<input type="hidden" name="' . $name . '[]" value="' . $opt . '" />' . PHP_EOL;
                 }
-            } else {
-                $html .= '<input type="hidden" name="'.$name.'" value="'.$filter.'" />'.PHP_EOL;
+            }
+            else {
+                $html .= '<input type="hidden" name="' . $name . '" value="' . $filter . '" />' . PHP_EOL;
             }
         }
 
         return $html;
     }
 
-    static function htmlLabelFilters($filters,$asArray=true) {
-
+    static function htmlLabelFilters($filters, $asArray = true)
+    {
         $database = JFactory::getDBO();
-        $cfg    = JTheFactoryHelper::getConfig();
+        $cfg = JTheFactoryHelper::getConfig();
         $job = JTable::getInstance('jobs', 'Table');
 
-        $searchstrings = array();
-        if ( $filters->get('keyword') ) {
+        $searchstrings = [];
+        if ($filters->get('keyword')) {
             $searchstrings[JText::_('COM_JOBS_FILTER_KEYWORD')] = $filters->get('keyword');
         }
 
         if ($filters->get('userid')) {
             $u = JFactory::getUser($filters->get('userid'));
-            if($u && !$u->block) {
+            if ($u && !$u->block) {
                 $searchstrings[JText::_('COM_JOBS_FILTER_USERS')] = $u->username;
             }
         }
@@ -98,7 +86,7 @@ class JHTMLListJobs {
         }
 
         if ($filters->get('inarch')) {
-            $searchstrings[JText::_('COM_JOBS_FILTER_ARCHIVE')] = ($filters->get('inarch')==1) ? JText::_('COM_JOBS_YES') : JText::_('COM_JOBS_NO');
+            $searchstrings[JText::_('COM_JOBS_FILTER_ARCHIVE')] = ($filters->get('inarch') == 1) ? JText::_('COM_JOBS_YES') : JText::_('COM_JOBS_NO');
         }
 
         if ($filters->get('country')) {
@@ -140,7 +128,6 @@ class JHTMLListJobs {
         }
 
         if ($filters->get('experience_request')) {
-
             $id_experience = $filters->get('experience_request');
             $database->setQuery("SELECT levelname FROM #__jobsfactory_experiencelevel WHERE id='$id_experience' ");
             $experiece_name = $database->LoadResult();
@@ -150,25 +137,25 @@ class JHTMLListJobs {
 
         if ($filters->get('jinterval')) {
             $jinterval = $filters->get('jinterval');
-            $searchstrings[JText::_('COM_JOBS_FILTER_DATE_POSTED')] = $jinterval .' ' . JText::_('COM_JOBS_DAYS');
+            $searchstrings[JText::_('COM_JOBS_FILTER_DATE_POSTED')] = $jinterval . ' ' . JText::_('COM_JOBS_DAYS');
         }
 
         //integration filter labels
         $profile = JobsHelperTools::getUserProfileObject();
         $integrationArray = $profile->getIntegrationArray();
-        foreach($integrationArray as $alias=>$fieldName) {
-            if($fieldName) {
-                if($fValue = $filters->get('user_profile%'.$fieldName)) {
-                    $searchstrings[JText::_( strtoupper('JOB_'.$alias) )] = $fValue;
+        foreach ($integrationArray as $alias => $fieldName) {
+            if ($fieldName) {
+                if ($fValue = $filters->get('user_profile%' . $fieldName)) {
+                    $searchstrings[JText::_(strtoupper('JOB_' . $alias))] = $fValue;
                 }
             }
         }
 
         //custom fields filter labels
         $searchableFields = CustomFieldsFactory::getSearchableFieldsList();
-        foreach($searchableFields as $field) {
-            $requestKey = $field->page.'%'.$field->db_name;
-            if($filters->get($requestKey)) {
+        foreach ($searchableFields as $field) {
+            $requestKey = $field->page . '%' . $field->db_name;
+            if ($filters->get($requestKey)) {
                 $ftype = CustomFieldsFactory::getFieldType($field->ftype);
                 $searchstrings[JText::_($field->name)] = $ftype->htmlSearchLabel($field, $filters->get($requestKey));;
             }
@@ -177,79 +164,74 @@ class JHTMLListJobs {
         return $searchstrings;
     }
 
-    static function DisplayFieldsHtml(&$row, $fieldlist, $style='div')
+    static function DisplayFieldsHtml(&$row, $fieldlist, $style = 'div')
     {
-       if (!count($fieldlist)) return null;
-       $page = $fieldlist[0]->page;
-       $cfg = CustomFieldsFactory::getConfig();
+        if (!count($fieldlist)) return null;
+        $page = $fieldlist[0]->page;
+        $cfg = CustomFieldsFactory::getConfig();
 
-       $category_filter=array();
-       if ($cfg['has_category'][$page])
-       {
-           $db = JFactory::getDbo();
-           $db->setQuery("SELECT fid FROM #__".APP_PREFIX."_fields_categories WHERE cid = '".$row->cat."'");
-           $category_filter=$db->loadColumn();
-       }
-       $flist = array();
-       $field_object = JTable::getInstance('FieldsTable', 'JTheFactory');
+        $category_filter = [];
+        if ($cfg['has_category'][$page]) {
+            $db = JFactory::getDbo();
+            $db->setQuery("SELECT fid FROM #__" . APP_PREFIX . "_fields_categories WHERE cid = '" . $row->cat . "'");
+            $category_filter = $db->loadColumn();
+        }
+        $flist = [];
+        $field_object = JTable::getInstance('FieldsTable', 'JTheFactory');
 
-       foreach ($fieldlist as $field)
-       {
-           if ($field->categoryfilter && !in_array($field->id, $category_filter)) continue;
+        foreach ($fieldlist as $field) {
+            if ($field->categoryfilter && !in_array($field->id, $category_filter)) continue;
 
-           $field_type = CustomFieldsFactory::getFieldType($field->ftype);
+            $field_type = CustomFieldsFactory::getFieldType($field->ftype);
 
-           $field_object->bind($field);
-           $f = new stdClass();
-           $f->field = clone $field;
-           $f->value = $row->{$field->db_name};
-           $f->html = $field_type->getFieldHTML($field_object, $row->{$field->db_name});
-           $flist[] = $f;
-       }
-       $func = 'DisplayFieldsHtml_'.ucfirst($style);
-       $html = self::$func($flist);
+            $field_object->bind($field);
+            $f = new stdClass();
+            $f->field = clone $field;
+            $f->value = $row->{$field->db_name};
+            $f->html = $field_type->getFieldHTML($field_object, $row->{$field->db_name});
+            $flist[] = $f;
+        }
+        $func = 'DisplayFieldsHtml_' . ucfirst($style);
+        $html = self::$func($flist);
 
-       return $html;
+        return $html;
     }
 
     static function DisplayFieldsHtml_Table($flist)
     {
         if (!count($flist)) return null;
-        $html="<table width='100%' border='0' cellpadding='0' cellspacing='0'>";
-        foreach ($flist as $f)
-        {
+        $html = "<table width='100%' border='0' cellpadding='0' cellspacing='0'>";
+        foreach ($flist as $f) {
             $tooltip = "";
-            $icon = JUri::root().'administrator/components/'.APP_EXTENSION.'/thefactory/assets/images/tooltip.png';
-            if ($f->field->help) $tooltip=JHtml::_('tooltip', $f->field->help, null, $icon);
-            $html.="
+            $icon = JUri::root() . 'administrator/components/' . APP_EXTENSION . '/thefactory/assets/images/tooltip.png';
+            if ($f->field->help) $tooltip = JHtml::_('tooltip', $f->field->help, null, $icon);
+            $html .= "
                 <tr>
-                    <td><label class='custom_field'>".JText::_($f->field->name).": </label> $tooltip</td>
-                    <td>".$f->html."</td>
+                    <td><label class='custom_field'>" . JText::_($f->field->name) . ": </label> $tooltip</td>
+                    <td>" . $f->html . "</td>
                 </tr>
             ";
         }
-        $html.="</table>";
+        $html .= "</table>";
+
         return $html;
     }
-
 
     static function DisplayFieldsHtml_Div($flist)
     {
         if (!count($flist)) return null;
         $html = '';
 
-        foreach($flist as $f)
-        {
-            $tooltip='';
+        foreach ($flist as $f) {
+            $tooltip = '';
 
-            if ($f->field->help) $tooltip=JHtml::_('tooltip',$f->field->help).'&nbsp;';
+            if ($f->field->help) $tooltip = JHtml::_('tooltip', $f->field->help) . '&nbsp;';
 
             $html .= '<div class="control-group">';
             $html .= '<div class="job_edit_field_container">';
 
-
-            if('hidden' != $f->field->ftype){
-                $html .= '<label class="control-label job_lables">'.$tooltip.JText::_($f->field->name);
+            if ('hidden' != $f->field->ftype) {
+                $html .= '<label class="control-label job_lables">' . $tooltip . JText::_($f->field->name);
                 if ($f->field->compulsory) {
                     $html .= '&nbsp;' . JHtml::image(JUri::root() . 'components/com_jobsfactory/images/requiredField.png', JText::_('COM_JOBS_FIELD_REQUIRED'));
                 }
@@ -257,14 +239,29 @@ class JHTMLListJobs {
             }
 
             if ($f->field->ftype != 'radioBox') {
-                $html.='<div class="controls">'.'<div class="job_values">'.$f->html.'</div>'.'</div></div>';
-            } else {
-                $html.= $f->html.'</div>';
+                $html .= '<div class="controls">' . '<div class="job_values">' . $f->html . '</div>' . '</div></div>';
+            }
+            else {
+                $html .= $f->html . '</div>';
             }
 
             $html .= '</div>';
         }
 
         return $html;
+    }
+
+    function selectOrderDir($selected)
+    {
+        $opts = [];
+        $opts[] = JHTML::_('select.option', 'DESC', JText::_('COM_JOBS_APPLICATION_ORDER_DESC'));
+        $opts[] = JHTML::_('select.option', 'ASC', JText::_('COM_JOBS_APPLICATION_ORDER_ASC'));
+
+        return JHTML::_('select.genericlist', $opts, 'filter_order_Dir', 'class="inputbox" onchange="document.jobForm.submit();"', 'value', 'text', $selected);
+    }
+
+    function inputKeyword($value)
+    {
+        return '<input type="text" id="search_box" name="keyword" size="30" value="' . $value . '" />';
     }
 }

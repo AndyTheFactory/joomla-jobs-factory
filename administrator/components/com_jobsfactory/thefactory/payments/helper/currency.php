@@ -19,17 +19,17 @@ defined('_JEXEC') or die('Restricted access');
  */
 class JTheFactoryCurrencyHelper
 {
-	public static function getFormattedPrice($price)
-	{
+    public static function getFormattedPrice($price)
+    {
+    }
 
-	}
-	public static function defaultCurrency()
-	{
-		static $currency;
-		if (!isset($currency)){
+    public static function defaultCurrency()
+    {
+        static $currency;
+        if (!isset($currency)) {
+        }
 
-		}
-		return $currency;
-	}
+        return $currency;
+    }
 
 }

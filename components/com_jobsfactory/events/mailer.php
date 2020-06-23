@@ -1,7 +1,7 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
@@ -9,7 +9,7 @@ com_jobsfactory - Jobs Factory 1.6.5
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
  * @subpackage: Events
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
@@ -39,16 +39,13 @@ class JTheFactoryEventMailer extends JTheFactoryEvents
 
     function onAfterSaveApplication($job, $candidate)
     {
-
-        if ($job->cancel)
-		{
-			return; //not published yet
-		}
+        if ($job->cancel) {
+            return; //not published yet
+        }
 
         $owner_user = JTable::getInstance("user");
         $owner_user->load($job->userid);
-        $job->SendMails(array($owner_user), 'new_application');
-
+        $job->SendMails([$owner_user], 'new_application');
         /*if ($job->employer_visibility == EMPLOYER_TYPE_PUBLIC) {
 
             $database = & JFactory::getDBO();
@@ -66,7 +63,7 @@ class JTheFactoryEventMailer extends JTheFactoryEvents
     {
         $usr = JTable::getInstance("user");
         $usr->load($message->userid2);
-        $job->SendMails(array($usr), "new_message");
+        $job->SendMails([$usr], "new_message");
     }
 
     function onAfterBroadcastMessage($job, $message)
@@ -84,14 +81,13 @@ class JTheFactoryEventMailer extends JTheFactoryEvents
 
         $usr = array_merge($usr1, $usr2);
         $job->SendMails($usr, "new_broadcast_message");
-
     }
 
     function onAfterAcceptApplication($job, $candidate)
     {
         $database = JFactory::getDBO();
         $user1 = JFactory::getUser($candidate->userid);
-        $job->SendMails(array($user1), 'application_accepted');
+        $job->SendMails([$user1], 'application_accepted');
 
         $query = "SELECT DISTINCT u.*
                     FROM #__jobsfactory_candidates b
@@ -111,12 +107,12 @@ class JTheFactoryEventMailer extends JTheFactoryEvents
         }
         if (!$isNew) return null;
 
-        $cfg        = JTheFactoryHelper::getConfig();
-        $database   = JFactory::getDbo();
-        $user       = JFactory::getUser();
-        $job->SendMails(array($user), 'new_job_created');
+        $cfg = JTheFactoryHelper::getConfig();
+        $database = JFactory::getDbo();
+        $user = JFactory::getUser();
+        $job->SendMails([$user], 'new_job_created');
 
-        if ( $job->published  && (!$cfg->admin_approval || $job->approved) ) {
+        if ($job->published && (!$cfg->admin_approval || $job->approved)) {
             $query = " SELECT u.* FROM #__users u
     				   LEFT JOIN #__jobsfactory_watchlist_cats f ON f.userid = u.id
     				   WHERE f.catid = '$job->cat' AND u.id <> '$user->id' ";
@@ -144,7 +140,6 @@ class JTheFactoryEventMailer extends JTheFactoryEvents
             $database->setQuery($query);
             $watchesL = $database->loadObjectList();
             $job->SendMails($watchesL, 'new_job_watch_city');
-
         }
         if ($cfg->admin_approval) {
             $query = " SELECT u.* FROM #__users u
@@ -183,14 +178,13 @@ class JTheFactoryEventMailer extends JTheFactoryEvents
         $query = "delete from #__jobsfactory_watchlist where job_id={$job->id}";
         $database->setQuery($query);
         $database->execute();
-
     }
 
     function onAfterSaveResumeSuccess($resume)
     {
-        $cfg        = JTheFactoryHelper::getConfig();
-        $user       = JFactory::getUser();
+        $cfg = JTheFactoryHelper::getConfig();
+        $user = JFactory::getUser();
 
-        $resume->SendMails(array($user), 'new_resume_created');
+        $resume->SendMails([$user], 'new_resume_created');
     }
 }

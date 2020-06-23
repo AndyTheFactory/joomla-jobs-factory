@@ -22,119 +22,107 @@ jimport('joomla.plugin.plugin');
 class plgSystemFactoryOpenGraph extends JPlugin
 {
 
-	function __construct($subject, $config = array())
-	{
-		$this->document = JFactory::getDocument();
+    function __construct($subject, $config = [])
+    {
+        $this->document = JFactory::getDocument();
 
-		parent::__construct($subject, $config);
-	}
+        parent::__construct($subject, $config);
+    }
 
-	/**
-	 * system - facebook fix Plugin
-	 *
-	 * @package		Joomla.Plugin
-	 * @subpakage	XS_NRG.facebookfix
-	 */
-	public function onAfterRoute()
-	{
-		$app = JFactory::getApplication();
-		if ( $app->isAdmin() )
-		{
-			return;
-		}
-		$unsupported = false;
+    /**
+     * system - facebook fix Plugin
+     *
+     * @package        Joomla.Plugin
+     * @subpakage    XS_NRG.facebookfix
+     */
+    public function onAfterRoute()
+    {
+        $app = JFactory::getApplication();
+        if ($app->isAdmin()) {
+            return;
+        }
+        $unsupported = false;
 
-		if (isset($_SERVER['HTTP_USER_AGENT']))
-		{
-			/* Facebook User Agent
-			 * facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)
-			 * LinkedIn User Agent
-			 * LinkedInBot/1.0 (compatible; Mozilla/5.0; Jakarta Commons-HttpClient/3.1 +http://www.linkedin.com)
-			 */
-			$pattern = strtolower('/facebookexternalhit|LinkedInBot/x');
-			if (preg_match($pattern, strtolower($_SERVER['HTTP_USER_AGENT'])))
-			{
-				$unsupported = true;
-			}
-		}
-		if (($app->get('gzip') == 1) && $unsupported)
-		{
-			$app->set('gzip', 0);
-		}
-	}
+        if (isset($_SERVER['HTTP_USER_AGENT'])) {
+            /* Facebook User Agent
+             * facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)
+             * LinkedIn User Agent
+             * LinkedInBot/1.0 (compatible; Mozilla/5.0; Jakarta Commons-HttpClient/3.1 +http://www.linkedin.com)
+             */
+            $pattern = strtolower('/facebookexternalhit|LinkedInBot/x');
+            if (preg_match($pattern, strtolower($_SERVER['HTTP_USER_AGENT']))) {
+                $unsupported = true;
+            }
+        }
+        if (($app->get('gzip') == 1) && $unsupported) {
+            $app->set('gzip', 0);
+        }
+    }
 
-	public function ogBasicData($title = null, $description = null, $type = null, $other = array())
-	{
-		$opengraph = null;
+    public function ogBasicData($title = null, $description = null, $type = null, $other = [])
+    {
+        $opengraph = null;
 
-		// Inferred OpenGraph tags.
-			$opengraph .= '<meta property="og:url" content="' . JRoute::_(JURI::getInstance()->toString()) . '"/>' . "\n";
-			$opengraph .= '<meta property="og:site_name" content="' . JFactory::getConfig()->get('sitename') . '"/>' . "\n";
+        // Inferred OpenGraph tags.
+        $opengraph .= '<meta property="og:url" content="' . JRoute::_(JURI::getInstance()->toString()) . '"/>' . "\n";
+        $opengraph .= '<meta property="og:site_name" content="' . JFactory::getConfig()->get('sitename') . '"/>' . "\n";
 
+        if ($title) {
+            $opengraph .= '<meta property="og:title" content="' . $title . '"/>' . "\n";
+        }
 
-		if ($title)
-		{
-			$opengraph .= '<meta property="og:title" content="' . $title . '"/>' . "\n";
-		}
+        if ($description) {
+            $opengraph .= '<meta property="og:description" content="' . $description . '"/>' . "\n";
+        }
 
-		if ($description)
-		{
-			$opengraph .= '<meta property="og:description" content="' . $description . '"/>' . "\n";
-		}
+        if (!$type) {
+            $opengraph .= '<meta property="og:type" content="article"/>' . "\n";
+        }
+        else {
+            $opengraph .= '<meta property="og:type" content="' . $type . '"/>' . "\n";
+        }
 
-		if (!$type)
-		{
-			$opengraph .= '<meta property="og:type" content="article"/>' . "\n";
-		}
-		else
-		{
-			$opengraph .= '<meta property="og:type" content="' . $type . '"/>' . "\n";
-		}
+        foreach ($other as $k => $v) {
+            $opengraph .= '<meta property="og:' . $k . '" content="' . $v . '"/>' . "\n";
+        }
 
-		foreach($other as $k => $v)
-		{
-			$opengraph .= '<meta property="og:' . $k . '" content="' . $v . '"/>' . "\n";
-		}
+        $this->document->addCustomTag($opengraph);
+    }
 
-		$this->document->addCustomTag($opengraph);
-	}
+    public function ogAddImage($imgurl, $params = [])
+    {
+        $opengraph = null;
+        $opengraph .= '<meta property="og:' . 'image' . '" content="' . $imgurl . '"/>' . "\n";
 
-	public function ogAddImage($imgurl, $params=array())
-	{
-		$opengraph = null;
-		$opengraph .= '<meta property="og:' . 'image' . '" content="' . $imgurl . '"/>' . "\n";
+        foreach ($params as $k => $v) {
+            $opengraph .= '<meta property="og:' . $k . '" content="' . $v . '"/>' . "\n";
+        }
 
-		foreach($params as $k => $v)
-		{
-			$opengraph .= '<meta property="og:' . $k . '" content="' . $v . '"/>' . "\n";
-		}
+        $this->document->addCustomTag($opengraph);
+    }
 
-		$this->document->addCustomTag($opengraph);
-	}
+    public function ogSetTitle($title)
+    {
+        $opengraph = null;
+        $opengraph .= '<meta property="og:title" content="' . $title . '"/>' . "\n";
 
-	public function ogSetTitle($title)
-	{
-		$opengraph = null;
-		$opengraph .= '<meta property="og:title" content="' . $title . '"/>' . "\n";
+        $this->document->addCustomTag($opengraph);
+    }
 
-		$this->document->addCustomTag($opengraph);
-	}
+    public function ogSetDescription($description)
+    {
+        $opengraph = null;
+        $opengraph .= '<meta property="og:description" content="' . $description . '"/>' . "\n";
 
-	public function ogSetDescription($description)
-	{
-		$opengraph = null;
-		$opengraph .= '<meta property="og:description" content="' . $description . '"/>' . "\n";
+        $this->document->addCustomTag($opengraph);
+    }
 
-		$this->document->addCustomTag($opengraph);
-	}
+    public function ogSetType($type)
+    {
+        $opengraph = null;
+        $opengraph .= '<meta property="og:type" content="' . $type . '"/>' . "\n";
 
-	public function ogSetType($type)
-	{
-		$opengraph = null;
-		$opengraph .= '<meta property="og:type" content="' . $type . '"/>' . "\n";
-
-		$this->document->addCustomTag($opengraph);
-	}
-
+        $this->document->addCustomTag($opengraph);
+    }
 
 }

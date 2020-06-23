@@ -29,7 +29,8 @@
                 <position name="cell-footer"/>
             </positions>
         </page>
-        <page name="myapplications" description="My Applications Listing" fieldpage="jobs" thumbnail="images/t_listjobs.jpg">
+        <page name="myapplications" description="My Applications Listing" fieldpage="jobs"
+              thumbnail="images/t_listjobs.jpg">
             <positions>
                 <position name="cell-header"/>
                 <position name="cell-left"/>
@@ -47,7 +48,8 @@
                 <position name="cell-footer"/>
             </positions>
         </page>
-        <page name="searchresult" description="Search Jobs results Listing" fieldpage="jobs" thumbnail="images/t_listjobs.jpg">
+        <page name="searchresult" description="Search Jobs results Listing" fieldpage="jobs"
+              thumbnail="images/t_listjobs.jpg">
             <positions>
                 <position name="cell-header"/>
                 <position name="cell-left"/>
@@ -66,26 +68,30 @@
 
             </positions>
         </page>
-        <page name="showusers" description="Search Candidates results Listing" fieldpage="user_profile" thumbnail="images/t_showusers.jpg">
+        <page name="showusers" description="Search Candidates results Listing" fieldpage="user_profile"
+              thumbnail="images/t_showusers.jpg">
             <positions>
                 <position name="header"/>
                 <position name="googlemaps"/>
                 <position name="details"/>
             </positions>
         </page>
-        <page name="userdetails" description="User Details Page" fieldpage="user_profile" thumbnail="images/t_userdetails.jpg">
+        <page name="userdetails" description="User Details Page" fieldpage="user_profile"
+              thumbnail="images/t_userdetails.jpg">
             <positions>
                 <position name="header"/>
                 <position name="bottom"/>
             </positions>
         </page>
-        <page name="companydetails" description="Company Details Page" fieldpage="company_profile" thumbnail="images/t_companydetails.jpg">
+        <page name="companydetails" description="Company Details Page" fieldpage="company_profile"
+              thumbnail="images/t_companydetails.jpg">
             <positions>
                 <position name="header"/>
                 <position name="bottom"/>
             </positions>
         </page>
-		<page name="showcompanies" description="Search Companies results Listing" fieldpage="company_profile" thumbnail="images/t_showcompanies.jpg">
+        <page name="showcompanies" description="Search Companies results Listing" fieldpage="company_profile"
+              thumbnail="images/t_showcompanies.jpg">
             <positions>
                 <position name="header"/>
                 <position name="details"/>

@@ -6,6 +6,6 @@
         {$pagination->getPagesCounter()}&nbsp;
         <span class="form-limit">
             {"COM_JOBS_DISPLAY"|translate} {$pagination->getLimitBox()}
-        </span>     
+        </span>
     </p>
 </div>

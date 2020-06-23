@@ -1,14 +1,14 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
  * Websites: http://www.thePHPfactory.com
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
@@ -21,13 +21,14 @@ jimport('joomla.application.component.helper');
 class jobsModelCity extends JModelLegacy
 {
     var $_name = 'city';
+
     var $name = 'city';
 
-    function getJobsCityTree($root_location = 1, $max_depth = null, $watchlist_user = null,$main=true)
+    function getJobsCityTree($root_location = 1, $max_depth = null, $watchlist_user = null, $main = true)
     {
-        $db         = JFactory::getDbo();
-        $config     = JFactory::getConfig();
-        $datenow    = JFactory::getDate('now', $config->get('config.offset'));
+        $db = JFactory::getDbo();
+        $config = JFactory::getConfig();
+        $datenow = JFactory::getDate('now', $config->get('config.offset'));
         $watchlist_fields = "";
         $watchlist_join = "";
         $rootcondition = ($root_location != 0) ? " and c2.`location`='{$root_location}' " : '';
@@ -57,10 +58,11 @@ class jobsModelCity extends JModelLegacy
         return $items;
     }
 
-    function getJobsCityList($max_depth = null, $watchlist_user = null,$main=true) {
-        $db         = JFactory::getDbo();
-        $config     = JFactory::getConfig();
-        $datenow    = JFactory::getDate('now', $config->get('config.offset'));
+    function getJobsCityList($max_depth = null, $watchlist_user = null, $main = true)
+    {
+        $db = JFactory::getDbo();
+        $config = JFactory::getConfig();
+        $datenow = JFactory::getDate('now', $config->get('config.offset'));
         $watchlist_fields = "";
         $watchlist_join = "";
 
@@ -75,7 +77,6 @@ class jobsModelCity extends JModelLegacy
 
         return $items;
     }
-
 
     // CITIES WATCHLIST (favoriteS)
     function addWatch($id)
@@ -102,8 +103,8 @@ class jobsModelCity extends JModelLegacy
                 "' AND cityid='" . (int)$id . "'");
             $database->execute();
         }
+
         return $database->getAffectedRows();
     }
-
 
 }

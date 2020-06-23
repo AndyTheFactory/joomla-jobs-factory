@@ -1,277 +1,273 @@
 <?php
-	/**------------------------------------------------------------------------
-	 * thefactory - The Factory Class Library - v 3.0.0
-	 * ------------------------------------------------------------------------
-	 *
-	 * @author    thePHPfactory
-	 * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
-	 * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
-	 *            Websites: http://www.thePHPfactory.com
-	 *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
-	 * @build     : 01/04/2012
-	 * @package   : thefactory
-	 * @subpackage: integration
-	 *            -------------------------------------------------------------------------*/
+/**------------------------------------------------------------------------
+ * thefactory - The Factory Class Library - v 3.0.0
+ * ------------------------------------------------------------------------
+ *
+ * @author    thePHPfactory
+ * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
+ * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
+ *            Websites: http://www.thePHPfactory.com
+ *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
+ * @build     : 01/04/2012
+ * @package   : thefactory
+ * @subpackage: integration
+ *            -------------------------------------------------------------------------*/
 
-	defined('_JEXEC') or die('Restricted access');
+defined('_JEXEC') or die('Restricted access');
 
-	/**
-	 * Class JTheFactoryIntegrationSocial
-	 */
-	class JTheFactoryIntegrationSocial extends JTheFactoryIntegration
-	{
-		/**
-		 * mode
-		 *
-		 * @var string
-		 */
-		public $mode = "social";
-		/**
-		 * table
-		 *
-		 * @var string
-		 */
-		public $table = "#__socialfactory_users";
-		/**
-		 * keyfield
-		 *
-		 * @var string
-		 */
-		public $keyfield = "user_id";
+/**
+ * Class JTheFactoryIntegrationSocial
+ */
+class JTheFactoryIntegrationSocial extends JTheFactoryIntegration
+{
+    /**
+     * mode
+     *
+     * @var string
+     */
+    public $mode = "social";
 
+    /**
+     * table
+     *
+     * @var string
+     */
+    public $table = "#__socialfactory_users";
 
-		/**
-		 * detectIntegration
-		 *
-		 * @return bool
-		 */
-		public static function detectIntegration()
-		{
-			$database = JFactory::getDBO();
-			$database->setQuery("SELECT COUNT(*) FROM `#__extensions` WHERE `element`='com_socialfactory'");
+    /**
+     * keyfield
+     *
+     * @var string
+     */
+    public $keyfield = "user_id";
 
-			return $database->loadResult() > 0;
-		}
+    /**
+     * detectIntegration
+     *
+     * @return bool
+     */
+    public static function detectIntegration()
+    {
+        $database = JFactory::getDBO();
+        $database->setQuery("SELECT COUNT(*) FROM `#__extensions` WHERE `element`='com_socialfactory'");
 
-		/**
-		 * getUserProfile
-		 *
-		 * @param int $userid
-		 *
-		 * @return array
-		 */
-		public function getUserProfile($userid = 0)
-		{
-			$db    = JFactory::getDBO();
-			$query = $db->getQuery(TRUE);
-			$query->select('*')
-				->from($this->table)
-				->where('user_id = ' . $db->quote($userid));
+        return $database->loadResult() > 0;
+    }
 
-			$db->setQuery($query);
-			$userdata = $db->loadObject();
-			// Trick inserted for compatibility with all of the others thefactory components
-			// where is used userid instead of user_id used by socialfactory
-			$userdata->userid = isset($userdata->user_id) ? $userdata->user_id : NULL;
+    /**
+     * getUserProfile
+     *
+     * @param int $userid
+     *
+     * @return array
+     */
+    public function getUserProfile($userid = 0)
+    {
+        $db = JFactory::getDBO();
+        $query = $db->getQuery(TRUE);
+        $query->select('*')
+            ->from($this->table)
+            ->where('user_id = ' . $db->quote($userid));
 
+        $db->setQuery($query);
+        $userdata = $db->loadObject();
+        // Trick inserted for compatibility with all of the others thefactory components
+        // where is used userid instead of user_id used by socialfactory
+        $userdata->userid = isset($userdata->user_id) ? $userdata->user_id : NULL;
 
-			if ($userdata) {
-				// Extract json encoded, profile field
-				if (property_exists($userdata, 'profile')) {
-					foreach (json_decode($userdata->profile) as $profileField => $profileFieldValue) {
-						$userdata->$profileField = $profileFieldValue;
-					}
-				}
+        if ($userdata) {
+            // Extract json encoded, profile field
+            if (property_exists($userdata, 'profile')) {
+                foreach (json_decode($userdata->profile) as $profileField => $profileFieldValue) {
+                    $userdata->$profileField = $profileFieldValue;
+                }
+            }
 
-				foreach ($userdata as $k => $v) {
+            foreach ($userdata as $k => $v) {
+                // Ignore other fields than custom fields
+                $pos_1 = strpos($k, 'field_');
+                $pos_2 = strpos($k, 'visible_');
+                if (FALSE === $pos_1 || FALSE !== $pos_2) {
+                    continue;
+                }
 
-					// Ignore other fields than custom fields
-					$pos_1 = strpos($k, 'field_');
-					$pos_2 = strpos($k, 'visible_');
-					if (FALSE === $pos_1 || FALSE !== $pos_2) {
-						continue;
-					}
+                $fieldId = filter_var($k, FILTER_SANITIZE_NUMBER_INT);
+                // Get correspondent field name for this user data profile field from #__socialfactory_fields
+                $query = "SELECT `name` FROM `#__socialfactory_fields` WHERE `id` = '{$fieldId}'";
+                $db->setQuery($query);
+                $field = strtolower($db->loadResult());
 
-					$fieldId = filter_var($k, FILTER_SANITIZE_NUMBER_INT);
-					// Get correspondent field name for this user data profile field from #__socialfactory_fields
-					$query = "SELECT `name` FROM `#__socialfactory_fields` WHERE `id` = '{$fieldId}'";
-					$db->setQuery($query);
-					$field = strtolower($db->loadResult());
+                if (!empty($field)) {
+                    $replacedKey = str_replace(' ', '_', $field);
+                    $userdata->$replacedKey = $v;
+                }
+            }
 
-					if (!empty($field)) {
-						$replacedKey            = str_replace(' ', '_', $field);
-						$userdata->$replacedKey = $v;
-					}
+            return get_object_vars($userdata);
+        }
+        else {
+            return [];
+        }
+    }
 
-				}
+    /**
+     * getProfileLink
+     *
+     * @param $userid
+     *
+     * @return string
+     */
+    public function getProfileLink($userid)
+    {
+        $dbo = JFactory::getDBO();
+        $query = $dbo->getQuery(TRUE)
+            ->select('p.id,p.menu_item_id')
+            ->from('#__socialfactory_pages AS p')
+            ->where('type = "showprofile"');
+        $dbo->setQuery($query);
 
-				return get_object_vars($userdata);
-			} else {
-				return array();
-			}
-		}
+        $page = $dbo->loadObject();
 
-		/**
-		 * getIntegrationArray
-		 *
-		 * @return array
-		 */
-		public static function getIntegrationArray()
-		{
-			$MyApp     = JTheFactoryApplication::getInstance();
-			$tablename = $MyApp->getIniValue("field_map_table", "profile-integration");
-			$fieldmap  = array();
+        $link = JURI::root() . "index.php?option=com_socialfactory&view=page&task=page.display&page_id=" . $page->id;
+        if ($userid) {
+            $link .= "&user_id=" . $userid;
+        }
+        $link .= '&Itemid=' . $page->menu_item_id;
 
-			$database = JFactory::getDBO();
-			$database->setQuery("SELECT `field`, `assoc_field` FROM `" . $tablename . "`");
-			$r = $database->loadAssocList();
+        return $link;
+    }
 
-			for ($i = 0; $i < count($r); $i++) {
-				$fieldmap[$r[$i]['field']] = $r[$i]['assoc_field'];
-			}
+    /**
+     * getUserList
+     *
+     * @param int $limitstart
+     * @param int $limit
+     * @param null $filters
+     * @param null $ordering
+     *
+     * @return mixed
+     */
+    public function getUserList($limitstart = 0, $limit = 30, $filters = NULL, $ordering = NULL)
+    {
+        $db = JFactory::getDBO();
+        $integrationArray = $this->getIntegrationArray();
+        $integrationFields = $this->getIntegrationFields();
 
-			return $fieldmap;
+        $colums = ['u.username', 'sFprofile.*'];
 
-		}
+        foreach ($integrationFields as $field) {
+            if ($field == 'googleX' || $field == 'googleY') continue;
+            if ($integrationArray[$field]) $colums[] = 'sfProfile.' . $integrationArray[$field] . " AS `{$field}`";
+            else
+                $colums[] = "'' AS `{$field}`"; //field not defined, thus provided empty
+        }
 
-		/**
-		 * getProfileLink
-		 *
-		 * @param $userid
-		 *
-		 * @return string
-		 */
-		public function getProfileLink($userid)
-		{
+        $query = "SELECT " . implode(',', $colums);
 
-			$dbo   = JFactory::getDBO();
-			$query = $dbo->getQuery(TRUE)
-				->select('p.id,p.menu_item_id')
-				->from('#__socialfactory_pages AS p')
-				->where('type = "showprofile"');
-			$dbo->setQuery($query);
+        $query .= " FROM `#__users` AS `u` ";
+        $query .= " LEFT JOIN `#__socialfactory_users` AS `sfProfile` ON `u`.`id` = `sfProfile`.`user_id` ";
 
-			$page = $dbo->loadObject();
+        $where = $this->_buildWhere($filters);
 
-			$link = JURI::root() . "index.php?option=com_socialfactory&view=page&task=page.display&page_id=" . $page->id;
-			if ($userid) {
-				$link .= "&user_id=" . $userid;
-			}
-			$link .= '&Itemid=' . $page->menu_item_id;
+        if (count($where)) $query .= " WHERE " . implode(',', $where);
 
-			return $link;
-		}
+        if (count($ordering)) $query .= " ORDER BY " . implode(',', $ordering);
 
-		/**
-		 * _buildWhere
-		 *
-		 * @param $filters
-		 *
-		 * @return array
-		 */
-		public function _buildWhere($filters)
-		{
-			$integrationArray = $this->getIntegrationArray();
-			$where            = array();
-			$w                = array();
+        $db->setQuery($query, $limitstart, $limit);
+        $list = $db->loadObjectList();
 
-			if (count($filters)) foreach ($filters as $key => $value) {
-				if (is_array($value)) {
-					foreach ($value as $k => $v) if (isset($integrationArray[$k])) {
-						if (strpos($v, '%') !== FALSE) $w[] = 'sfProfile.' . $integrationArray[$k] . " LIKE '$v'";
-						else
-							$w[] = 'sfProfile.' . $integrationArray[$k] . "='$v'";
-					}
-					if (count($w)) $where[] = '(' . implode(' OR ', $w) . ')';
+        return $list;
+    }
 
-				} elseif (isset($integrationArray[$key])) {
-					if (strpos($value, '%') !== FALSE) $where[] = 'sfProfile.' . $integrationArray[$key] . " LIKE '$value'";
-					else
-						$where[] = 'sfProfile.' . $integrationArray[$key] . "='$value'";
-				}
-			}
+    /**
+     * getIntegrationArray
+     *
+     * @return array
+     */
+    public static function getIntegrationArray()
+    {
+        $MyApp = JTheFactoryApplication::getInstance();
+        $tablename = $MyApp->getIniValue("field_map_table", "profile-integration");
+        $fieldmap = [];
 
-			return $where;
-		}
+        $database = JFactory::getDBO();
+        $database->setQuery("SELECT `field`, `assoc_field` FROM `" . $tablename . "`");
+        $r = $database->loadAssocList();
 
-		/**
-		 * getUserList
-		 *
-		 * @param int  $limitstart
-		 * @param int  $limit
-		 * @param null $filters
-		 * @param null $ordering
-		 *
-		 * @return mixed
-		 */
-		public function getUserList($limitstart = 0, $limit = 30, $filters = NULL, $ordering = NULL)
-		{
-			$db                = JFactory::getDBO();
-			$integrationArray  = $this->getIntegrationArray();
-			$integrationFields = $this->getIntegrationFields();
+        for ($i = 0; $i < count($r); $i++) {
+            $fieldmap[$r[$i]['field']] = $r[$i]['assoc_field'];
+        }
 
-			$colums = array('u.username', 'sFprofile.*');
+        return $fieldmap;
+    }
 
-			foreach ($integrationFields as $field) {
-				if ($field == 'googleX' || $field == 'googleY') continue;
-				if ($integrationArray[$field]) $colums[] = 'sfProfile.' . $integrationArray[$field] . " AS `{$field}`";
-				else
-					$colums[] = "'' AS `{$field}`"; //field not defined, thus provided empty
-			}
+    /**
+     * _buildWhere
+     *
+     * @param $filters
+     *
+     * @return array
+     */
+    public function _buildWhere($filters)
+    {
+        $integrationArray = $this->getIntegrationArray();
+        $where = [];
+        $w = [];
 
-			$query = "SELECT " . implode(',', $colums);
+        if (count($filters)) foreach ($filters as $key => $value) {
+            if (is_array($value)) {
+                foreach ($value as $k => $v) if (isset($integrationArray[$k])) {
+                    if (strpos($v, '%') !== FALSE) $w[] = 'sfProfile.' . $integrationArray[$k] . " LIKE '$v'";
+                    else
+                        $w[] = 'sfProfile.' . $integrationArray[$k] . "='$v'";
+                }
+                if (count($w)) $where[] = '(' . implode(' OR ', $w) . ')';
+            }
+            elseif (isset($integrationArray[$key])) {
+                if (strpos($value, '%') !== FALSE) $where[] = 'sfProfile.' . $integrationArray[$key] . " LIKE '$value'";
+                else
+                    $where[] = 'sfProfile.' . $integrationArray[$key] . "='$value'";
+            }
+        }
 
-			$query .= " FROM `#__users` AS `u` ";
-			$query .= " LEFT JOIN `#__socialfactory_users` AS `sfProfile` ON `u`.`id` = `sfProfile`.`user_id` ";
+        return $where;
+    }
 
-			$where = $this->_buildWhere($filters);
+    /**
+     * getUserListCount
+     *
+     * @param null $filters
+     *
+     * @return mixed
+     */
+    public function getUserListCount($filters = NULL)
+    {
+        $db = JFactory::getDBO();
+        $query = "SELECT COUNT(*) ";
 
-			if (count($where)) $query .= " WHERE " . implode(',', $where);
+        $query .= " FROM `#__users` AS `u` ";
+        $query .= " LEFT JOIN `#__socialfactory_users` AS `sfProfile` ON `u`.`id` = `sfProfile`.`user_id` ";
 
-			if (count($ordering)) $query .= " ORDER BY " . implode(',', $ordering);
+        $where = $this->_buildWhere($filters);
 
-			$db->setQuery($query, $limitstart, $limit);
-			$list = $db->loadObjectList();
+        if (count($where)) $query .= " WHERE " . implode(',', $where);
 
-			return $list;
+        $db->setQuery($query);
+        $total = $db->loadResult();
 
-		}
+        return $total;
+    }
 
-		/**
-		 * getUserListCount
-		 *
-		 * @param null $filters
-		 *
-		 * @return mixed
-		 */
-		public function getUserListCount($filters = NULL)
-		{
-			$db    = JFactory::getDBO();
-			$query = "SELECT COUNT(*) ";
+    /**
+     * checkProfile
+     *
+     * @param null $userid
+     *
+     * @return bool
+     */
+    public function checkProfile($userid = NULL)
+    {
+        return TRUE;
+    }
 
-			$query .= " FROM `#__users` AS `u` ";
-			$query .= " LEFT JOIN `#__socialfactory_users` AS `sfProfile` ON `u`.`id` = `sfProfile`.`user_id` ";
-
-			$where = $this->_buildWhere($filters);
-
-			if (count($where)) $query .= " WHERE " . implode(',', $where);
-
-			$db->setQuery($query);
-			$total = $db->loadResult();
-
-			return $total;
-		}
-
-		/**
-		 * checkProfile
-		 *
-		 * @param null $userid
-		 *
-		 * @return bool
-		 */
-		public function checkProfile($userid = NULL)
-		{
-			return TRUE;
-		}
-
-	}
+}

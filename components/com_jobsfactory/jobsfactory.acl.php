@@ -1,46 +1,46 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
  * Websites: http://www.thePHPfactory.com
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
 class JobsACL
 {
     /* Unmapped tasks are considered Allowed for all */
-    var $taskmapping = array(
+    var $taskmapping = [
         /* Seller tasks */
-        "myjobs" => "seller",
-        "newjob" => "seller",
-        "form" => "seller",
-        "accept" => "seller",
-        "save" => "seller",
-        "canceljob" => "seller",
-        "editjob" => "seller",
-        "republish" => "seller",
-        "set_featured" => "seller",
-        "buy_listing" => "seller",
+        "myjobs"             => "seller",
+        "newjob"             => "seller",
+        "form"               => "seller",
+        "accept"             => "seller",
+        "save"               => "seller",
+        "canceljob"          => "seller",
+        "editjob"            => "seller",
+        "republish"          => "seller",
+        "set_featured"       => "seller",
+        "buy_listing"        => "seller",
 
         /* Candidate tasks */
-        "editExperience" => "candidate",
-        "editEducation" => "candidate",
-        "saveExperience" => "candidate",
-        "saveEducation" => "candidate",
+        "editExperience"     => "candidate",
+        "editEducation"      => "candidate",
+        "saveExperience"     => "candidate",
+        "saveEducation"      => "candidate",
         "sendjobapplication" => "candidate",
-        "setUserGroup" => "registereduser"
+        "setUserGroup"       => "registereduser",
 
-    );
+    ];
 
-    var $publicTasks = array(
-		"ipn",
-		"searchBookmarks",
+    var $publicTasks = [
+        "ipn",
+        "searchBookmarks",
         "viewapplications",
         "listjobs",
         "listcompanies",
@@ -62,10 +62,10 @@ class JobsACL
         "profile",
         "displayprofile",
         "watchlist",
-        "tags"
-    );
+        "tags",
+    ];
 
-    var $anonTasks = array(
+    var $anonTasks = [
         "userdetails",
         "UserDetails",
         "myapplications",
@@ -75,12 +75,12 @@ class JobsACL
         "userprofile",
         "UserProfile",
         "paymentbalance",
-        "cron"
-    );
+        "cron",
+    ];
 
-    var $profileTasks = array(
-       "setUserGroup" => "registereduser"
-    );
+    var $profileTasks = [
+        "setUserGroup" => "registereduser",
+    ];
 
     function __construct()
     {

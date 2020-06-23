@@ -1,14 +1,14 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
  * Websites: http://www.thePHPfactory.com
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
@@ -18,11 +18,11 @@ jimport('joomla.application.component.controller');
 class JJobsfactoryController extends JControllerLegacy
 {
     var $_name = 'jobs';
+
     var $name = 'jobs';
 
-    function __construct($config = array())
+    function __construct($config = [])
     {
-
         $this->input = JFactory::getApplication()->input;
 
         parent::__construct($config);
@@ -40,7 +40,7 @@ class JJobsfactoryController extends JControllerLegacy
         $this->registerTask('showsearch', 'show_search');
         $this->registerTask('search', 'show_search');
         $this->registerTask('tree', 'categories');
-		$this->registerDefaultTask('listjobs');
+        $this->registerDefaultTask('listjobs');
     }
 
     /**
@@ -56,7 +56,7 @@ class JJobsfactoryController extends JControllerLegacy
         $task = ($task == "selectcat") ? "edit" : $task;
 
         $view = $this->getView('category', 'html');
-        $view->task=  $task;
+        $view->task = $task;
         $view->categories = $items;
 
         $view->display("t_catselect.tpl");
@@ -70,7 +70,8 @@ class JJobsfactoryController extends JControllerLegacy
 
         $categoryModel = JobsHelperTools::getCategoryModel();
         if (!$categoryModel->getCategoryCount($filter_cat)) {
-            $this->setRedirect(JobsHelperRoute::getJobListRoute(array('cat' => $filter_cat)));
+            $this->setRedirect(JobsHelperRoute::getJobListRoute(['cat' => $filter_cat]));
+
             return;
         }
 
@@ -78,7 +79,8 @@ class JJobsfactoryController extends JControllerLegacy
             $depth_level = null; //endless
             $template = "t_category_tree.tpl";
             JobsHelperView::loadJQuery();
-        } else {
+        }
+        else {
             $depth_level = 1;
             $template = "t_categories.tpl";
         }
@@ -139,12 +141,14 @@ class JJobsfactoryController extends JControllerLegacy
         if ($category) $job->cat = $category; //Force Category if chosen
 
         if ($id && !$job->isMyJob()) {
-            $app->enqueueMessage(JText::_("COM_JOBS_YOU_CAN_EDIT_ONLY_YOUR_JOBS"),'warning');
+            $app->enqueueMessage(JText::_("COM_JOBS_YOU_CAN_EDIT_ONLY_YOUR_JOBS"), 'warning');
+
             return;
         }
 
         if ($id && $job->close_by_admin) {
-            $app->enqueueMessage(JText::_("COM_JOBS_THIS_JOB_WAS_BANNED_BY_THE_SITE_ADMINISTRATOR"),'warning');
+            $app->enqueueMessage(JText::_("COM_JOBS_THIS_JOB_WAS_BANNED_BY_THE_SITE_ADMINISTRATOR"), 'warning');
+
             return;
         }
 
@@ -154,6 +158,7 @@ class JJobsfactoryController extends JControllerLegacy
             if ($nrCats && !$id) {
                 //New Job -> go to Select Categories
                 $this->setRedirect(JobsHelperRoute::getSelectCategoryRoute());
+
                 return;
             }
             $cat_obj = $categoryModel->getFirstCategory();
@@ -164,7 +169,7 @@ class JJobsfactoryController extends JControllerLegacy
             $job->cat = $category;
         }
 
-		JModelLegacy::addIncludePath(JPATH_COMPONENT.'/models/');
+        JModelLegacy::addIncludePath(JPATH_COMPONENT . '/models/');
         $jobModel = JModelLegacy::getInstance('Job', 'jobsModel');
 
         $userprofile = JobsHelperTools::getUserProfileObject();
@@ -174,31 +179,31 @@ class JJobsfactoryController extends JControllerLegacy
         $editor = JEditor::getInstance($editorName);
 
         $listing_enabled = 0;
-        $db=JFactory::getDbo();
+        $db = JFactory::getDbo();
         $db->setQuery("SELECT `enabled` FROM `#__jobsfactory_pricing` WHERE `itemname`='listing' ");
-        $listing_enabled= $db->loadResult();
+        $listing_enabled = $db->loadResult();
 
         $allow_edit = 1;
         if ($id) {
-           $startdate = JobsHelperDateTime::DateToIso($job->start_date);
-           $diff24 = JobsHelperDateTime::dateDiff($startdate);
-           $hours = round($diff24 / 3600,0);
+            $startdate = JobsHelperDateTime::DateToIso($job->start_date);
+            $diff24 = JobsHelperDateTime::dateDiff($startdate);
+            $hours = round($diff24 / 3600, 0);
 
-           if ( $hours > 24 && ($job->featured != 'none' || $listing_enabled) ) {
-               $allow_edit = 0;
-           }
+            if ($hours > 24 && ($job->featured != 'none' || $listing_enabled)) {
+                $allow_edit = 0;
+            }
         }
 
         $doc = JFactory::getDocument();
 
-        if($id && !$allow_edit)
-        {
-           $lists["description"] = $job->description."<input type='hidden' name='description' value='".htmlentities($job->description,ENT_QUOTES, 'UTF-8')."' />";
-        } else {
-           $lists["description"] = $editor->display('description', $job->description, '100%', '400', '70', '15', false );
+        if ($id && !$allow_edit) {
+            $lists["description"] = $job->description . "<input type='hidden' name='description' value='" . htmlentities($job->description, ENT_QUOTES, 'UTF-8') . "' />";
+        }
+        else {
+            $lists["description"] = $editor->display('description', $job->description, '100%', '400', '70', '15', false);
 
-            $js_editor='function validateEditor(){
-                  var content_description = '.$editor->getContent("description").';
+            $js_editor = 'function validateEditor(){
+                  var content_description = ' . $editor->getContent("description") . ';
 
                   if( content_description == "") {
                      alert("Please fill in the description field. This field is required!");
@@ -208,35 +213,34 @@ class JJobsfactoryController extends JControllerLegacy
             }';
 
             $doc->addScriptDeclaration($js_editor);
-
         }
 
         $editorBenefitsName = JFactory::getConfig()->get('editor');
         $editorBenefits = JEditor::getInstance($editorBenefitsName);
 
-        if($id && !$allow_edit)
-        {
-            $lists["benefits"] =   $job->benefits."<input type='hidden' name='benefits' value='".htmlentities($job->benefits,ENT_QUOTES, 'UTF-8')."' />";
-        } else {
+        if ($id && !$allow_edit) {
+            $lists["benefits"] = $job->benefits . "<input type='hidden' name='benefits' value='" . htmlentities($job->benefits, ENT_QUOTES, 'UTF-8') . "' />";
+        }
+        else {
             $lists["benefits"] = $editorBenefits->display('benefits', $job->benefits, '100%', '400', '70', '15', false);
         }
 
         $lists['catname'] = $categoryModel->getCategoryPathString($job->cat);
         if ($cfg->workflow == 'catpage') {
             $lists['cats'] = '<input type="hidden" name="cat" value="' . $job->cat . '" /><span>' . $lists['catname'] . '</span>';
-        } else
+        }
+        else
             $lists['cats'] = JHtml::_('factorycategory.select', 'cat', "onchange='jobsRefreshCustomFields(this);'", $job->cat);
-
 
         if ($cfg->enable_location_management) {
             if ($id) {
-
                 $lists['country'] = JHtml::_('country.selectlist', 'job_country', "id='job_country' class='required' onchange='jobsRefreshLocations(this);'", $job->job_country);
 
                 $job_location_state = $locationModel->getLocationName($job->job_location_state);
                 $lists['states'] = JHtml::_('factorylocation.select', 'job_location_state', "onchange='jobsRefreshCities(this);'", $job->job_location_state, false); //$city->country
                 $lists['cities'] = JHtml::_('factorycity.select', 'job_cityid', "", $job->job_cityid, false);
-            } else {
+            }
+            else {
                 $r = new JObject();
                 $lists['country'] = JHtml::_('country.selectlist', 'job_country', "id='job_country' class='required' onchange='jobsRefreshLocations(this);'", $r->get('com_jobsfactory.model_Jobs.filters.country'));
                 $lists['states'] = JHtml::_('factorylocation.select', 'job_location_state', "onchange='jobsRefreshCities(this);'", '', false); //$city->country
@@ -245,7 +249,7 @@ class JJobsfactoryController extends JControllerLegacy
         }
 
         if (!$cfg->employervisibility_enable) { // && $cfg->employervisibility_val
-            $visibility_value = ($cfg->employervisibility_val == '0') ?  JText::_('COM_JOBS_CONFIDENTIAL') : JText::_('COM_JOBS_PUBLIC');
+            $visibility_value = ($cfg->employervisibility_val == '0') ? JText::_('COM_JOBS_CONFIDENTIAL') : JText::_('COM_JOBS_PUBLIC');
             $lists['employervisibility'] = "<input type='hidden' name='employer_visibility' value='" . $cfg->employervisibility_val . "' >" . $visibility_value;
         }
         else {
@@ -254,10 +258,11 @@ class JJobsfactoryController extends JControllerLegacy
 
         if ($id) {
             $lists['aboutusvisibility'] = JHtml::_('employervisibility.selectlist', 'about_visibility', '', $job->about_visibility);
-        } else {
+        }
+        else {
             $lists['aboutusvisibility'] = JHtml::_('employervisibility.selectlist', 'about_visibility', '', '');
         }
-		$lists['jobtypes'] = JHtml::_('jobtype.selectlist', 'job_type', '', $job->job_type); //full time, part time
+        $lists['jobtypes'] = JHtml::_('jobtype.selectlist', 'job_type', '', $job->job_type); //full time, part time
 
         $scripttoggle = 'onchange="if(this.value==\'0\') {
 
@@ -273,15 +278,15 @@ class JJobsfactoryController extends JControllerLegacy
                 document.getElementById(\'statelist\').style.display=\'\'; } "
         ';
 
-        if (($cfg->enable_location_management) || ($job->id && $job->job_country) ) {
+        if (($cfg->enable_location_management) || ($job->id && $job->job_country)) {
             $lists['use_location'] = JHtml::_('jobuselocation.selectlist', 'use_location', $scripttoggle, 1);
         }
         else
             $lists['use_location'] = JHtml::_('jobuselocation.selectlist', 'use_location', $scripttoggle, 0);
 
-        if (($cfg->jobpublish_enable) || ($job->id && !$job->published) ) {
+        if (($cfg->jobpublish_enable) || ($job->id && !$job->published)) {
             //second part of the IF is for unpublished jobs due to lack of credits
-            $selected = ($id != null ) ? $job->published : 1;
+            $selected = ($id != null) ? $job->published : 1;
             $lists['published'] = JHtml::_('jobpublished.selectlist', 'published', '', $selected);
         }
         else
@@ -291,20 +296,19 @@ class JJobsfactoryController extends JControllerLegacy
         $lists['end_hour'] = '00';
         $lists['end_minute'] = '00';
 
-
         $config = JFactory::getConfig();
         $offset = $config->get("config.offset");
-        $time   = JobsHelperDateTime::getNow();
+        $time = JobsHelperDateTime::getNow();
         $add_days = JobsHelperDateTime::apendDays($time, $cfg->default_end_date_offset);
 
-        $now = JobsHelperDateTime::isoDateToUTC($time + 3600*$offset);
+        $now = JobsHelperDateTime::isoDateToUTC($time + 3600 * $offset);
         $end = JobsHelperDateTime::isoDateToUTC($add_days);
 
         $timestamp_start = JobsHelperDateTime::DateToIso($job->start_date);
         $timestamp_end = JobsHelperDateTime::DateToIso($job->end_date);
 
-        $lists['start_date_html'] = JHtml::_('jobdate.calendar', ($job->start_date != null) ? $timestamp_start : $now, 'start_date', array('class' => 'cal-input','readonly' => 1), 'start_date');
-        $lists['end_date_html'] = JHtml::_('jobdate.calendar', ($job->end_date != null) ? $timestamp_end : $end, 'end_date', array('class' => 'cal-input','readonly' => 1), 'end_date');
+        $lists['start_date_html'] = JHtml::_('jobdate.calendar', ($job->start_date != null) ? $timestamp_start : $now, 'start_date', ['class' => 'cal-input', 'readonly' => 1], 'start_date');
+        $lists['end_date_html'] = JHtml::_('jobdate.calendar', ($job->end_date != null) ? $timestamp_end : $end, 'end_date', ['class' => 'cal-input', 'readonly' => 1], 'end_date');
 
         if ($job->end_date) //start and end date are stored as ISO
         {
@@ -324,26 +328,28 @@ class JJobsfactoryController extends JControllerLegacy
         $custom_fields_with_cat = $jobModel->getNrFieldsWithFilters();
 
         JFilterOutput::objectHTMLSafe($job, ENT_QUOTES);
-        JTheFactoryEventsHelper::triggerEvent('onBeforeEditJob', array($job));
+        JTheFactoryEventsHelper::triggerEvent('onBeforeEditJob', [$job]);
 
         $view = $this->getView('Job', 'html');
-        $assigned = array();
+        $assigned = [];
 
         $model = JModelLegacy::getInstance('Job', 'jobsModel');
         $assignedStr = $model->getRequestedExperiences($job);
 
         if (!empty($assignedStr)) {
             $assigned = explode(',', $assignedStr);
-        } else {
+        }
+        else {
             $assigned[] = '1';
         }
 
-        $lists['experience_request'] 	 = JHtml::_('experiencelevel.selectlist','experience_request[]','style="width:200px" multiple="multiple" size=7', $assigned);
+        $lists['experience_request'] = JHtml::_('experiencelevel.selectlist', 'experience_request[]', 'style="width:200px" multiple="multiple" size=7', $assigned);
 
         if ($id) {
-            $lists['studies_request']         = JHtml::_('studieslevel.selectlist', 'studies_request', '', $job->studies_request); //full time, part time
-        } else {
-            $lists['studies_request']         = JHtml::_('studieslevel.selectlist', 'studies_request', '', null); //full time, part time
+            $lists['studies_request'] = JHtml::_('studieslevel.selectlist', 'studies_request', '', $job->studies_request); //full time, part time
+        }
+        else {
+            $lists['studies_request'] = JHtml::_('studieslevel.selectlist', 'studies_request', '', null); //full time, part time
         }
 
         if ($task == "republish") {
@@ -351,20 +357,20 @@ class JJobsfactoryController extends JControllerLegacy
             $view->oldid = $id;
         }
 
-        $lists['fieldRequiredlink'] = JHtml::image(JUri::root() . 'components/com_jobsfactory/images/requiredField.png', JText::_('COM_JOBS_REQUIRED'),'class="jobs_required"');
+        $lists['fieldRequiredlink'] = JHtml::image(JUri::root() . 'components/com_jobsfactory/images/requiredField.png', JText::_('COM_JOBS_REQUIRED'), 'class="jobs_required"');
 
-        $view->listing_enabled          = $listing_enabled;
-        $view->allow_edit               = $allow_edit ;
-        $view->job                      = $job;
-        $view->user                     = $userprofile;
-        $view->cfg                      = $cfg;
-        $view->lists                    = $lists;
-        $view->custom_fields_html       = $fields_html;
-        $view->custom_fields            = $fields;
-        $edit_24hours_info              = JText::_('COM_JOBS_EDIT_24HOURS');
-        $view->edit_24hours_info        = $edit_24hours_info;
-        $view->custom_fields_with_cat   = $custom_fields_with_cat ? 1 : 0;
-        $view->terms_and_conditions     = (strip_tags($cfg->terms_and_conditions)) ? 1 : 0;
+        $view->listing_enabled = $listing_enabled;
+        $view->allow_edit = $allow_edit;
+        $view->job = $job;
+        $view->user = $userprofile;
+        $view->cfg = $cfg;
+        $view->lists = $lists;
+        $view->custom_fields_html = $fields_html;
+        $view->custom_fields = $fields;
+        $edit_24hours_info = JText::_('COM_JOBS_EDIT_24HOURS');
+        $view->edit_24hours_info = $edit_24hours_info;
+        $view->custom_fields_with_cat = $custom_fields_with_cat ? 1 : 0;
+        $view->terms_and_conditions = (strip_tags($cfg->terms_and_conditions)) ? 1 : 0;
 
         if ($cfg->enable_location_management && $id) {
             $view->job_location_state = $job_location_state;
@@ -377,14 +383,13 @@ class JJobsfactoryController extends JControllerLegacy
         JHtml::_('formbehavior.chosen', 'select');
 
         $view->display("t_editjob.tpl");
-
     }
 
     function Save()
     {
-
         if (isset($_POST['cancel'])) {
             $this->setRedirect(JobsHelperRoute::getJobListRoute());
+
             return null;
         }
 
@@ -396,7 +401,7 @@ class JJobsfactoryController extends JControllerLegacy
 
         $model->bindJob($job);
 
-        JTheFactoryEventsHelper::triggerEvent('onBeforeSaveJob', array($job));
+        JTheFactoryEventsHelper::triggerEvent('onBeforeSaveJob', [$job]);
         $err = $model->saveJob($job);
 
         if (count($err) || !$job->id) {
@@ -409,11 +414,12 @@ class JJobsfactoryController extends JControllerLegacy
             else
                 $this->setRedirect(JobsHelperRoute::getNewJobRoute(), $err_message);
 
-            JTheFactoryEventsHelper::triggerEvent('onAfterSaveJobError', array($job, $err));
-        } else {
+            JTheFactoryEventsHelper::triggerEvent('onAfterSaveJobError', [$job, $err]);
+        }
+        else {
             $_POST['isNew'] = !$id ? 1 : 0;
 
-            JTheFactoryEventsHelper::triggerEvent('onAfterSaveJobSuccess', array($job, $err));
+            JTheFactoryEventsHelper::triggerEvent('onAfterSaveJobSuccess', [$job, $err]);
 
             $job->clearSavedSession();
             $this->setRedirect(JobsHelperRoute::getJobDetailRoute($job->id), JText::_("COM_JOBS_JOB_SAVED"));
@@ -429,10 +435,9 @@ class JJobsfactoryController extends JControllerLegacy
         $db->setQuery("SELECT c.* FROM `#__jobsfactory_cities` c WHERE {$filter} `location`=" . $parentid . " order by `ordering`");
 
         $cities = $db->loadObjectList();
-        $options = array();
+        $options = [];
 
-        foreach ($cities as $city)
-        {
+        foreach ($cities as $city) {
             $city->depth = 1;
             $spacer = str_pad('', ($city->depth - 1) * 3, '-');
             $options[] = JHtml::_('select.option', $city->id, $spacer . stripslashes($city->cityname));
@@ -440,14 +445,16 @@ class JJobsfactoryController extends JControllerLegacy
 
         if (!empty($options)) {
             $html_tree = JHtml::_('select.genericlist', $options, 'job_cityid', "", 'value', 'text', $options[0]->value);
-        } else {
+        }
+        else {
             $html_tree = '<input class="inputbox required" type="text" size="60" name="job_cityname" value="" alt="job_cityname">';
         }
 
         echo $html_tree;
     }
 
-    function RefreshLocation() {
+    function RefreshLocation()
+    {
         $parentName = $this->input->getCmd('countryid');
         $db = JFactory::getDbo();
         //if ($enabled_only)
@@ -455,10 +462,9 @@ class JJobsfactoryController extends JControllerLegacy
         $db->setQuery("SELECT l.* FROM `#__jobsfactory_locations` l WHERE {$filter} `country`='" . $parentName . "' order by `ordering`");
 
         $locations = $db->loadObjectList();
-        $options = array();
+        $options = [];
 
-        foreach ($locations as $location)
-        {
+        foreach ($locations as $location) {
             $location->depth = 1;
             $spacer = str_pad('', ($location->depth - 1) * 3, '-');
             $options[] = JHtml::_('select.option', $location->id, $spacer . stripslashes($location->locname));
@@ -467,7 +473,8 @@ class JJobsfactoryController extends JControllerLegacy
         if (!empty($options)) {
             //$html_tree = JHtml::_('select.genericlist', $options, 'job_locationid', "", 'value', 'text', $options[0]->value);
             $html_tree = JHtml::_('select.genericlist', $options, 'job_location_state', "onchange='jobsRefreshCities(this);'", 'value', 'text', $options[0]->value);
-        } else {
+        }
+        else {
             $html_tree = '';
         }
 
@@ -500,24 +507,27 @@ class JJobsfactoryController extends JControllerLegacy
         $job->load($id);
 
         if (!$job->isMyJob()) {
-            JFactory::getApplication()->enqueueMessage(JText::_("COM_JOBS_THIS_JOB_DOES_NOT_BELONG_TO_YOU"),'warning');
+            JFactory::getApplication()->enqueueMessage(JText::_("COM_JOBS_THIS_JOB_DOES_NOT_BELONG_TO_YOU"), 'warning');
             $this->setRedirect(JobsHelperRoute::getJobDetailRoute($id));
+
             return;
         }
         if ($job->close_by_admin) {
             $this->setRedirect(JobsHelperRoute::getJobListRoute(), JText::_("COM_JOBS_THIS_JOB_WAS_BANNED_BY_THE_SITE_ADMINISTRATOR"));
+
             return;
         }
 
         $job->close_offer = 1;
         $job->cancel_reason = $this->input->getString('cancel_reason', '');
         $job->closed_date = gmdate('Y-m-d H:i:s');
-        JTheFactoryEventsHelper::triggerEvent('onBeforeCancelJob', array($job));
+        JTheFactoryEventsHelper::triggerEvent('onBeforeCancelJob', [$job]);
 
         if ($job->store(true)) {
-            JTheFactoryEventsHelper::triggerEvent('onAfterCancelJob', array($job));
+            JTheFactoryEventsHelper::triggerEvent('onAfterCancelJob', [$job]);
             $msg = JText::_("COM_JOBS_JOB_WAS_CANCELED");
-        } else {
+        }
+        else {
             $msg = JText::_("COM_JOBS_JOB_COULD_NOT_BE_CANCELED");
         }
         $this->setRedirect(JobsHelperRoute::getJobDetailRoute($id), $msg);
@@ -528,60 +538,62 @@ class JJobsfactoryController extends JControllerLegacy
         $id = $this->input->getInt('id');
 
         $job = JTable::getInstance('jobs', 'Table');
-        $my =  JFactory::getUser();
+        $my = JFactory::getUser();
         $cfg = JTheFactoryHelper::getConfig();
         $app = JFactory::getApplication();
 
         JTheFactoryHelper::tableIncludePath('category');
 
         if (!$job->load($id)) {
-            $app->enqueueMessage(JText::_("COM_JOBS_JOB_DOES_NOT_EXIST"),'warning');
+            $app->enqueueMessage(JText::_("COM_JOBS_JOB_DOES_NOT_EXIST"), 'warning');
+
             return;
         }
         if ($job->close_by_admin) {
             $this->setRedirect(JobsHelperRoute::getJobListRoute(), JText::_("COM_JOBS_THIS_JOB_WAS_BANNED_BY_THE_SITE_ADMINISTRATOR"));
+
             return;
         }
         if ($cfg->admin_approval && !$job->approved && !$job->isMyJob()) {
-            $app->enqueueMessage(JText::_("COM_JOBS_JOB_DOES_NOT_EXIST"),'warning');
-            $this->setRedirect(JobsHelperRoute::getJobListRoute(null,false));
+            $app->enqueueMessage(JText::_("COM_JOBS_JOB_DOES_NOT_EXIST"), 'warning');
+            $this->setRedirect(JobsHelperRoute::getJobListRoute(null, false));
+
             return;
         }
 
         if (JobsHelperDateTime::dateDiff($job->start_date) < 0 && !$job->isMyJob()) {
-            $app->enqueueMessage(JText::_("COM_JOBS_JOB_DOES_NOT_EXIST"),'warning');
-            $this->setRedirect(JobsHelperRoute::getJobListRoute(null,false));
+            $app->enqueueMessage(JText::_("COM_JOBS_JOB_DOES_NOT_EXIST"), 'warning');
+            $this->setRedirect(JobsHelperRoute::getJobListRoute(null, false));
+
             return;
         }
 
-        if (!$job->isMyJob())
-		{
+        if (!$job->isMyJob()) {
             $job->hit();
-		}
+        }
 
-		if ($job->isMyJob())
-		{
-			$job->messages = $job->getMessages();
-		}
+        if ($job->isMyJob()) {
+            $job->messages = $job->getMessages();
+        }
 
+        $modelCompanyUser = JModelLegacy::getInstance('Company', 'jobsModel');
+        $modelUser = JModelLegacy::getInstance('User', 'jobsModel');
+        $user = $modelCompanyUser->getCompanyData($job->userid);
 
-        $modelCompanyUser   = JModelLegacy::getInstance('Company', 'jobsModel');
-        $modelUser          = JModelLegacy::getInstance('User', 'jobsModel');
-        $user               = $modelCompanyUser->getCompanyData($job->userid);
+        if (isset($user->country)) {
+            $countrytable = JTable::getInstance('country', 'Table');
+            $user->country = $countrytable->getCountryName($user->country);
+        }
+        else {
+            $user->country = '';
+        }
 
-		if (isset($user->country)) {
-			$countrytable = JTable::getInstance('country', 'Table');
-			$user->country      = $countrytable->getCountryName($user->country);
-		} else {
-			$user->country      = '';
-		}
-		
         // get application list for a job_id = $id
         $jobs = $job->getApplicationList();
         $lists['companyName'] = $job->getCompany($job->userid);
 
         if (!$lists['companyName'])
-                $lists['companyName'] = '';
+            $lists['companyName'] = '';
 
         $lists['jobType'] = $job->getJobType($job->job_type);
 
@@ -594,7 +606,8 @@ class JJobsfactoryController extends JControllerLegacy
         if ($cfg->enable_location_management) {
             $lists['job_location_state'] = $locationModel->getLocationName($job->job_location_state);
             $lists['job_location_city'] = $cityModel->getCityName($job->job_cityid);
-        } else {
+        }
+        else {
             $lists['job_location_city'] = $job->job_cityname;
         }
 
@@ -611,29 +624,28 @@ class JJobsfactoryController extends JControllerLegacy
         $doc->setMetaData('abstract', strip_tags($job->description));
         $doc->setMetaData('keywords', $job->get('tags'));
 
+        // set OpenGraph data.
+        $dispatcher = JEventDispatcher::getInstance();
 
-		// set OpenGraph data.
-		$dispatcher = JEventDispatcher::getInstance();
+        $og_data = [];
+        $og_data['description'] = $job->shortdescription;
+        $og_data['title'] = $job->title;
+        $og_data['type'] = 'article';
+        $og_data['other']['article:published_time'] = $job->start_date;
 
-		$og_data = array();
-		$og_data['description'] = $job->shortdescription;
-		$og_data['title'] = $job->title;
-		$og_data['type'] = 'article';
-		$og_data['other']['article:published_time'] = $job->start_date;
+        $dispatcher->trigger('ogBasicData', $og_data);
 
-		$dispatcher->trigger('ogBasicData', $og_data);
-
-		$app = JFactory::getApplication();
+        $app = JFactory::getApplication();
         $pathway = $app->getPathway();
         $pathway->addItem($job->title, JobsHelperRoute::getJobDetailRoute($job->id));
 
         if ($cfg->enable_countdown) {
-            $js_declaration = "var days='".JText::_('ADS_DAYS').",';	var expired='".JText::_('COM_JOBS_EXPIRED')."';var nrcounters=1;";
-            $doc->addScriptDeclaration( $js_declaration );
+            $js_declaration = "var days='" . JText::_('ADS_DAYS') . ",';	var expired='" . JText::_('COM_JOBS_EXPIRED') . "';var nrcounters=1;";
+            $doc->addScriptDeclaration($js_declaration);
 
-           if ($job->id) {
-              JobsHelperDateTime::process_countdown($job);
-           }
+            if ($job->id) {
+                JobsHelperDateTime::process_countdown($job);
+            }
         }
 
         $lists['location_url'] = JUri::getInstance();
@@ -648,7 +660,6 @@ class JJobsfactoryController extends JControllerLegacy
 
         $view->display("t_jobdetails.tpl");
     }
-
 
     /**
      *              SEARCH and LISTING tasks
@@ -673,11 +684,11 @@ class JJobsfactoryController extends JControllerLegacy
         $locationModel = JobsHelperTools::getLocationModel();
         $lists['cats'] = JHtml::_('factorycategory.select', 'cat', '', $r->get('com_jobsfactory.model_Jobs.filters.cat'), false, false, true);
         $lists['users'] = JHtml::_('jobsuser.selectlist', 'userid', '', $r->get('com_jobsfactory.model_Jobs.filters.userid'));
-        $lists['country'] = JHtml::_('country.selectlist', 'country', 'id="country"', $r->get('com_jobsfactory.model_Jobs.filters.country'),true);
-        $lists['afterd'] = JHtml::_('jobdate.calendar', JobsHelperDateTime::DateToIso($r->get('com_jobsfactory.model_Jobs.filters.afterd')), 'afterd', array('class' => 'cal-input', 'readonly' => 1), 'afterd');
-        $lists['befored'] = JHtml::_('jobdate.calendar', JobsHelperDateTime::DateToIso($r->get('com_jobsfactory.model_Jobs.filters.befored')), 'befored', array('class' => 'cal-input', 'readonly' => 1), 'befored');
+        $lists['country'] = JHtml::_('country.selectlist', 'country', 'id="country"', $r->get('com_jobsfactory.model_Jobs.filters.country'), true);
+        $lists['afterd'] = JHtml::_('jobdate.calendar', JobsHelperDateTime::DateToIso($r->get('com_jobsfactory.model_Jobs.filters.afterd')), 'afterd', ['class' => 'cal-input', 'readonly' => 1], 'afterd');
+        $lists['befored'] = JHtml::_('jobdate.calendar', JobsHelperDateTime::DateToIso($r->get('com_jobsfactory.model_Jobs.filters.befored')), 'befored', ['class' => 'cal-input', 'readonly' => 1], 'befored');
         $lists['job_type'] = JHtml::_('jobtype.selectlist', 'job_type', '', $r->get('com_jobsfactory.model_Jobs.filters.job_type')); //full time, part time
-        $lists['experience_request'] = JHtml::_('select.genericlist',$levelnames,'experience_request','style="width:200px" ','value','text',$r->get('com_jobsfactory.model_Jobs.filters.experience_request'));
+        $lists['experience_request'] = JHtml::_('select.genericlist', $levelnames, 'experience_request', 'style="width:200px" ', 'value', 'text', $r->get('com_jobsfactory.model_Jobs.filters.experience_request'));
         $lists['keyword'] = $r->get('com_jobsfactory.model_Jobs.filters.keyword');
         $lists['in_description'] = $r->get('com_jobsfactory.model_Jobs.filters.in_description');
         $lists['in_archive'] = $r->get('com_jobsfactory.model_Jobs.filters.in_archive');
@@ -686,7 +697,8 @@ class JJobsfactoryController extends JControllerLegacy
         if ($cfg->enable_location_management) {
             $lists['states'] = JHtml::_('factorylocation.select', 'job_location_state', "onchange='jobsRefreshCities(this);'", '', false); //$city->country
             $lists['city'] = JHtml::_('factorycity.select', 'job_cityid', "", '', false);
-        } else {
+        }
+        else {
             $lists['city'] = $r->get('com_jobsfactory.model_Jobs.filters.city');
         }
 
@@ -696,11 +708,11 @@ class JJobsfactoryController extends JControllerLegacy
         $fields_html = JHtml::_('customfields.displaysearchhtml', $fields);
 
         //$links = array();
-        $Itemid = JobsHelperTools::getMenuItemByTaskName(array('task' => 'listjobs'));
+        $Itemid = JobsHelperTools::getMenuItemByTaskName(['task' => 'listjobs']);
 
         //$links['show_search']       = JRoute::_('index.php?option=com_jobsfactory&task=show_search&Itemid=' . $Itemid,true);
         //$links['searchonmap']       = JRoute::_('index.php?option=com_jobsfactory&task=googlemaps&controller=maps&search=1&Itemid=' . $Itemid,true);
-       // $links['searchcompanies']   = JRoute::_('index.php?option=com_jobsfactory&task=searchcompanies&controller=user&Itemid=' . $Itemid,true);
+        // $links['searchcompanies']   = JRoute::_('index.php?option=com_jobsfactory&task=searchcompanies&controller=user&Itemid=' . $Itemid,true);
         //$links['searchusers']       = JRoute::_('index.php?option=com_jobsfactory&task=searchusers&controller=user&Itemid=' . $Itemid,true);
 
         $view = $this->getView('Search', 'html');
@@ -740,7 +752,6 @@ class JJobsfactoryController extends JControllerLegacy
         if ($format == 'feed')
             $view = $this->getView('Companies', 'feed');
         else {
-
             $view = $this->getView('Companies', 'html');
 
             require_once(JPATH_COMPONENT_SITE . DS . "helpers" . DS . "user.php");
@@ -750,67 +761,66 @@ class JJobsfactoryController extends JControllerLegacy
             JTheFactoryHelper::tableIncludePath('category');
 
             $items = $model->loadItems();
-            $companies_list = array();
+            $companies_list = [];
 
-            for ($key=0; $key < count($items); $key++)
-               {
+            for ($key = 0; $key < count($items); $key++) {
+                $profile = JobsHelperTools::getUserProfileObject();
+                $profile->getUserProfile($items[$key]->userid);
+                //$profile->getUserProfile($items[$key]->companyId);
 
-                   $profile = JobsHelperTools::getUserProfileObject();
-                   $profile->getUserProfile($items[$key]->userid);
-                   //$profile->getUserProfile($items[$key]->companyId);
+                $tableName = $profile->getIntegrationTable();
+                $tableKey = $profile->getIntegrationKey();
 
-                   $tableName = $profile->getIntegrationTable();
-                   $tableKey = $profile->getIntegrationKey();
+                if ($profile->profile_mode == 'cb') {
+                    $company = clone $profile;
+                }
+                else {
+                    $company = JTable::getInstance('users', 'Table');
+                }
 
-                   if ($profile->profile_mode == 'cb') {
-                       $company = clone $profile;
-                   } else {
-                       $company = JTable::getInstance('users','Table');
-                   }
+                $modelCompany = JModelLegacy::getInstance('Company', 'jobsModel');
+                $assigned = $modelCompany->getAssignedCats($items[$key]);
 
-                   $modelCompany = JModelLegacy::getInstance('Company', 'jobsModel');
-                   $assigned = $modelCompany->getAssignedCats($items[$key]);
+                if ($assigned) {
+                    $company->field_of_activity = jobsHelperUser::getCompanyActivityFields(implode(',', $assigned));
+                }
 
-                   if ($assigned) {
-                       $company->field_of_activity = jobsHelperUser::getCompanyActivityFields(implode(',',$assigned));
-                   }
+                if ($profile->profile_mode == 'cb') {
+                    $my = JFactory::getUser();
+                    if ($my->id && $my->id == $items[$key]->$tableKey) $company->is_my_company = 1;
+                    else $company->is_my_company = 0;
+                }
+                else {
+                    $company->is_my_company = $company->isMyCompany();
+                    $company->bind($items[$key]);
+                }
 
-                   if ($profile->profile_mode == 'cb') {
-                       $my = JFactory::getUser();
-                       if ($my->id && $my->id == $items[$key]->$tableKey) $company->is_my_company = 1;
-                       else $company->is_my_company = 0;
+                $company->no_available_jobs = JobsHelperUser::getCompanyAvailableJobs($company->userid);
 
-                   } else {
-                       $company->is_my_company = $company->isMyCompany();
-                       $company->bind($items[$key]);
-                   }
+                if ($cfg->jobs_allow_rating) {
+                    //$company_ratings_info = JobsHelperUser::getCompanyRatings($company->userid);
+                    //$company->user_rating = $company_ratings_info->user_rating;  //$items[$key]->user_rating
+                    //$company->users_count = $company_ratings_info->users_count;  //$items[$key]->users_count
+                    $company->user_rating = $items[$key]->user_rating;
+                    $company->users_count = $items[$key]->users_count;
+                    $company->my_rating_user = JobsHelperUser::getIsMyRating($user->id, $company->userid); //$items[$key]->my_rating_user
+                }
 
-                   $company->no_available_jobs      = JobsHelperUser::getCompanyAvailableJobs($company->userid);
+                $last_applied = JobsHelperTools::getCandidateLastApplied($company->userid);
+                $company->last_applied = JHtml::date($last_applied, $cfg->date_format, false);
 
-                   if ($cfg->jobs_allow_rating) {
-                       //$company_ratings_info = JobsHelperUser::getCompanyRatings($company->userid);
-                       //$company->user_rating = $company_ratings_info->user_rating;  //$items[$key]->user_rating
-                       //$company->users_count = $company_ratings_info->users_count;  //$items[$key]->users_count
-                       $company->user_rating = $items[$key]->user_rating;
-                       $company->users_count = $items[$key]->users_count;
-                       $company->my_rating_user = JobsHelperUser::getIsMyRating($user->id,$company->userid); //$items[$key]->my_rating_user
-                   }
-
-                   $last_applied = JobsHelperTools::getCandidateLastApplied($company->userid);
-                   $company->last_applied = JHtml::date($last_applied, $cfg->date_format, false);
-
-                   if (isset($items[$key]->watchListed_flag)) {
-                       if ($items[$key]->watchListed_flag) {
-                           $company->link_watchlist = JobsHelperRoute::getDelToCompanyWatchlist($items[$key]->$tableKey, false);
-                           $company->watchListed_flag = $items[$key]->watchListed_flag;
-
-                       } else {
-                           $company->link_watchlist = JobsHelperRoute::getAddToCompanyWatchlist($items[$key]->$tableKey, false);
-                           $company->watchListed_flag = 0;
-                       }
-                   }
-                   $companies_list[]=$company;
-       		}
+                if (isset($items[$key]->watchListed_flag)) {
+                    if ($items[$key]->watchListed_flag) {
+                        $company->link_watchlist = JobsHelperRoute::getDelToCompanyWatchlist($items[$key]->$tableKey, false);
+                        $company->watchListed_flag = $items[$key]->watchListed_flag;
+                    }
+                    else {
+                        $company->link_watchlist = JobsHelperRoute::getAddToCompanyWatchlist($items[$key]->$tableKey, false);
+                        $company->watchListed_flag = 0;
+                    }
+                }
+                $companies_list[] = $company;
+            }
 
             $view->companies_rows = $companies_list;
             $view->pagination = $model->get('pagination');
@@ -847,7 +857,7 @@ class JJobsfactoryController extends JControllerLegacy
     {
         $format = $this->input->get('format');
         $task = $this->input->getCmd('task');
-        $job_id =  $this->input->getInt('id',0);
+        $job_id = $this->input->getInt('id', 0);
 
         $r = new JObject();
         $session = JFactory::getSession();
@@ -877,18 +887,17 @@ class JJobsfactoryController extends JControllerLegacy
         $cfg = JTheFactoryHelper::getConfig();
 
         if ($cfg->enable_location_management) {
-			
-
             $filter_location = $this->input->getInt("location", 0);
             $depth_level = 1;
             $user = JFactory::getUser();
 
-			// This is hardcoded to the ADMIN model, and it breaks frontend model loading.
+            // This is hardcoded to the ADMIN model, and it breaks frontend model loading.
             $locationModel = JobsHelperTools::getLocationModel();
-			JModelLegacy::addIncludePath(JPATH_COMPONENT.'/models/');
-			
+            JModelLegacy::addIncludePath(JPATH_COMPONENT . '/models/');
+
             if (!$locationModel->getLocationCount($filter_location)) {
-                $this->setRedirect(JobsHelperRoute::getJobListRoute(array('location' => $filter_location)));
+                $this->setRedirect(JobsHelperRoute::getJobListRoute(['location' => $filter_location]));
+
                 return;
             }
 
@@ -911,13 +920,13 @@ class JJobsfactoryController extends JControllerLegacy
             $countries = $db->loadObjectList('countrid');
 
             $JobsLocationModel = JModelLegacy::getInstance('Location', 'jobsModel');
-            $locations = $JobsLocationModel->getJobsLocationTree($filter_location, $depth_level,$user->id,true);
+            $locations = $JobsLocationModel->getJobsLocationTree($filter_location, $depth_level, $user->id, true);
 
             $JobsCityModel = JModelLegacy::getInstance('City', 'jobsModel');
-            $cities = $JobsCityModel->getJobsCityTree($filter_location, $depth_level,$user->id,true);
+            $cities = $JobsCityModel->getJobsCityTree($filter_location, $depth_level, $user->id, true);
 
-            $countryId_arr = array();
-            JobsHelperView::prepareLocationTree($countries,$locations,$cities,$task,$countryId_arr);
+            $countryId_arr = [];
+            JobsHelperView::prepareLocationTree($countries, $locations, $cities, $task, $countryId_arr);
 
             $view->task = $task;
             $view->locations = $locations;
@@ -954,35 +963,33 @@ class JJobsfactoryController extends JControllerLegacy
             $current_city->load($filter_city);
         }
 
-
         $JobsCityModel = JModelLegacy::getInstance('City', 'jobsModel');
-        $cities = $JobsCityModel->getJobsCityList($depth_level,$user->id,true);
+        $cities = $JobsCityModel->getJobsCityList($depth_level, $user->id, true);
 
-        JobsHelperView::prepareCityTree($cities,$task);
+        JobsHelperView::prepareCityTree($cities, $task);
 
-        $view->task =$task;
+        $view->task = $task;
         $view->cities = $cities;
         $view->current_city = $current_city;
 
         $view->display('t_listcities.tpl');
     }
 
-
-    function saveactions() {
-
-        $jobid =  $this->input->getInt('jobid',0);
+    function saveactions()
+    {
+        $jobid = $this->input->getInt('jobid', 0);
         $candidate = JTable::getInstance('candidates', 'Table');
 
-        foreach ($_REQUEST as $k=>$v){
-            if (substr($k,0,6)=='action'){
-                $candidateid = substr($k,6);
+        foreach ($_REQUEST as $k => $v) {
+            if (substr($k, 0, 6) == 'action') {
+                $candidateid = substr($k, 6);
                 $candidate->load($candidateid);
                 $candidate->action = $v;
                 $candidate->store();
             }
         }
 
-        $this->setRedirect(JobsHelperRoute::getCompanyCandidatesRoute($jobid,'companylistcandidates'));
+        $this->setRedirect(JobsHelperRoute::getCompanyCandidatesRoute($jobid, 'companylistcandidates'));
     }
 
     function myapplications()
@@ -1021,32 +1028,38 @@ class JJobsfactoryController extends JControllerLegacy
         $job = JTable::getInstance('jobs', 'Table');
 
         if (!$job->load($job_id)) {
-            $app->enqueueMessage(JText::_("COM_JOBS_JOB_DOES_NOT_EXIST"),'warning');
+            $app->enqueueMessage(JText::_("COM_JOBS_JOB_DOES_NOT_EXIST"), 'warning');
             $this->setRedirect(JobsHelperRoute::getJobListRoute(null, false));
+
             return;
         }
         if ($job->userid == $my->id) {
-            $app->enqueueMessage(JText::_("COM_JOBS_NOT_ALLOWED_TO_APPLY_OWN_OFFERS"),'warning');
+            $app->enqueueMessage(JText::_("COM_JOBS_NOT_ALLOWED_TO_APPLY_OWN_OFFERS"), 'warning');
             $this->setRedirect(JobsHelperRoute::getJobDetailRoute($job_id, null, false));
+
             return;
         }
         if ($job->close_offer) {
-            $app->enqueueMessage(JText::_("COM_JOBS_JOB_IS_CLOSED"),'warning');
+            $app->enqueueMessage(JText::_("COM_JOBS_JOB_IS_CLOSED"), 'warning');
             $this->setRedirect(JobsHelperRoute::getJobDetailRoute($job_id, null, false));
+
             return;
         }
         if ($job->published != 1) {
-            $app->enqueueMessage(JText::_("COM_JOBS_JOB_DOES_NOT_EXIST"),'warning');
+            $app->enqueueMessage(JText::_("COM_JOBS_JOB_DOES_NOT_EXIST"), 'warning');
             $this->setRedirect(JobsHelperRoute::getJobDetailRoute($job_id, null, false));
+
             return;
         }
         if (JobsHelperDateTime::dateDiff($job->start_date) < 0) {
-            $app->enqueueMessage(JText::_("COM_JOBS_JOB_DOES_NOT_EXIST"),'warning');
+            $app->enqueueMessage(JText::_("COM_JOBS_JOB_DOES_NOT_EXIST"), 'warning');
             $this->setRedirect(JobsHelperRoute::getJobListRoute(null, false));
+
             return;
         }
         if ($job->close_by_admin) {
             $this->setRedirect(JobsHelperRoute::getJobListRoute(null, false), JText::_("COM_JOBS_THIS_JOB_WAS_BANNED_BY_THE_SITE_ADMINISTRATOR"));
+
             return;
         }
 
@@ -1057,10 +1070,10 @@ class JJobsfactoryController extends JControllerLegacy
         $candidate->accept = 0;
         $candidate->cancel = 0;
 
-        JTheFactoryEventsHelper::triggerEvent('onBeforeSaveApplication', array($job, $candidate));
+        JTheFactoryEventsHelper::triggerEvent('onBeforeSaveApplication', [$job, $candidate]);
         $candidate->store();
 
-        JTheFactoryEventsHelper::triggerEvent('onAfterSaveApplication', array($job, $candidate));
+        JTheFactoryEventsHelper::triggerEvent('onAfterSaveApplication', [$job, $candidate]);
         $id_msg = $this->input->getInt('idmsg', null);
 
         $this->setRedirect(JobsHelperRoute::getJobDetailRoute($job_id, null, false), JText::_("COM_JOBS_SUCCESS"));
@@ -1075,47 +1088,54 @@ class JJobsfactoryController extends JControllerLegacy
         $candidate = JTable::getInstance('candidates', 'Table');
 
         if (!$candidate->load($job_id)) {
-            $app->enqueueMessage(JText::_("COM_JOBS_SELECT_APPLICATION_TO_ACCEPT"),'warning');
+            $app->enqueueMessage(JText::_("COM_JOBS_SELECT_APPLICATION_TO_ACCEPT"), 'warning');
+
             return;
         }
         if ($candidate->cancel) {
-            $app->enqueueMessage(JText::_("COM_JOBS_APPLICATION_WAS_CANCELED"),'warning');
+            $app->enqueueMessage(JText::_("COM_JOBS_APPLICATION_WAS_CANCELED"), 'warning');
             $this->setRedirect(JobsHelperRoute::getJobDetailRoute($candidate->job_id, null, false));
+
             return;
         }
 
         if (!$job->load($candidate->job_id)) {
             echo JText::_("COM_JOBS_JOB_DOES_NOT_EXIST");
-            $app->enqueueMessage(JText::_("COM_JOBS_THE_APPLICATION_IS_NOT_VALID"),'warning');
+            $app->enqueueMessage(JText::_("COM_JOBS_THE_APPLICATION_IS_NOT_VALID"), 'warning');
             $this->setRedirect(JobsHelperRoute::getJobDetailRoute($candidate->job_id, null, false));
+
             return;
         }
 
         if (!$job->isMyJob()) {
-            $app->enqueueMessage(JText::_("COM_JOBS_THE_JOB_DOES_NOT_BELONG_TO_YOU"),'warning');
+            $app->enqueueMessage(JText::_("COM_JOBS_THE_JOB_DOES_NOT_BELONG_TO_YOU"), 'warning');
             $this->setRedirect(JobsHelperRoute::getJobDetailRoute($candidate->job_id, null, false));
+
             return;
         }
         if ($job->close_offer) {
-            $app->enqueueMessage(JText::_("COM_JOBS_JOB_IS_CLOSED"),'warning');
+            $app->enqueueMessage(JText::_("COM_JOBS_JOB_IS_CLOSED"), 'warning');
             $this->setRedirect(JobsHelperRoute::getJobDetailRoute($candidate->job_id, null, false));
+
             return;
         }
         if ($job->published != 1) {
-            $app->enqueueMessage(JText::_("COM_JOBS_JOB_IS_NOT_PUBLISHED"),'warning');
+            $app->enqueueMessage(JText::_("COM_JOBS_JOB_IS_NOT_PUBLISHED"), 'warning');
             $this->setRedirect(JobsHelperRoute::getJobDetailRoute($candidate->job_id, null, false));
+
             return;
         }
         if ($job->close_by_admin) {
             $this->setRedirect(JobsHelperRoute::getJobListRoute(), JText::_("COM_JOBS_THIS_JOB_WAS_BANNED_BY_THE_SITE_ADMINISTRATOR"));
+
             return;
         }
 
-
         $user1 = JTable::getInstance('user', 'Table');
         if (!$user1->load($candidate->userid) || $user1->block) {
-            $app->enqueueMessage(JText::_("COM_JOBS_USER_DOES_NOT_EXIST"),'warning');
+            $app->enqueueMessage(JText::_("COM_JOBS_USER_DOES_NOT_EXIST"), 'warning');
             $this->setRedirect(JobsHelperRoute::getJobDetailRoute($candidate->job_id, null, false));
+
             return;
         }
 
@@ -1123,18 +1143,17 @@ class JJobsfactoryController extends JControllerLegacy
 
         $job->close_offer = 1;
 
-        JTheFactoryEventsHelper::triggerEvent('onBeforeAcceptApplication', array($job, $candidate));
+        JTheFactoryEventsHelper::triggerEvent('onBeforeAcceptApplication', [$job, $candidate]);
 
         $job->store(true);
 
         $candidate->accept = 1;
         $candidate->store();
 
-        JTheFactoryEventsHelper::triggerEvent('onAfterAcceptApplication', array($job, $candidate));
+        JTheFactoryEventsHelper::triggerEvent('onAfterAcceptApplication', [$job, $candidate]);
 
         $this->setRedirect(JobsHelperRoute::getJobDetailRoute($job->id, null, false), JText::_("COM_JOBS_APPLICATION_ACCEPTED"));
     }
-
 
     function Terms_and_Conditions()
     {
@@ -1149,17 +1168,20 @@ class JJobsfactoryController extends JControllerLegacy
         $job = JTable::getInstance('jobs', 'Table');
 
         if (!$job->load($job_id)) {
-            $app->enqueueMessage(JText::_("COM_JOBS_JOB_DOES_NOT_EXIST"),'warning');
+            $app->enqueueMessage(JText::_("COM_JOBS_JOB_DOES_NOT_EXIST"), 'warning');
             $this->setRedirect(JobsHelperRoute::getJobListRoute(null, false));
+
             return;
         }
         if ($job->published != 1) {
-            $app->enqueueMessage(JText::_("COM_JOBS_JOB_IS_NOT_PUBLISHED"),'warning');
+            $app->enqueueMessage(JText::_("COM_JOBS_JOB_IS_NOT_PUBLISHED"), 'warning');
             $this->setRedirect(JobsHelperRoute::getJobDetailRoute($job_id, null, false));
+
             return;
         }
         if ($job->close_by_admin) {
             $this->setRedirect(JobsHelperRoute::getJobListRoute(null, false), JText::_("COM_JOBS_THIS_JOB_WAS_BANNED_BY_THE_SITE_ADMINISTRATOR"));
+
             return;
         }
 
@@ -1180,8 +1202,9 @@ class JJobsfactoryController extends JControllerLegacy
         $user_experience = JTable::getInstance('userexperience', 'Table');
 
         if (!$user_experience->load($experience_id)) {
-            JFactory::getApplication()->enqueueMessage(JText::_("COM_JOBS_EXPERIENCE_DOES_NOT_EXIST"),'warning');
+            JFactory::getApplication()->enqueueMessage(JText::_("COM_JOBS_EXPERIENCE_DOES_NOT_EXIST"), 'warning');
             $this->setRedirect(JobsHelperRoute::getUserdetailsRoute(null, false));
+
             return;
         }
 
@@ -1191,11 +1214,11 @@ class JJobsfactoryController extends JControllerLegacy
         else
             $lists['domain'] = JHtml::_('factorycategory.select', 'domain', "", 1);
 
-        $lists['exp_start_date_html'] = JHtml::_('jobdate.calendar', $user_experience->start_date, "start_date$user_experience->id", array('class' => 'cal-input', 'readonly' => 1), "start_date$user_experience->id");
-        $lists['exp_end_date_html'] = JHtml::_('jobdate.calendar', $user_experience->end_date, "end_date$user_experience->id", array('class' => 'cal-input', 'readonly' => 1), "end_date$user_experience->id");
-        $lists['cancel_form'] = JRoute::_( 'index.php?option=com_jobsfactory&controller=user&amp;task=userdetails&amp;Itemid='. $Itemid );
+        $lists['exp_start_date_html'] = JHtml::_('jobdate.calendar', $user_experience->start_date, "start_date$user_experience->id", ['class' => 'cal-input', 'readonly' => 1], "start_date$user_experience->id");
+        $lists['exp_end_date_html'] = JHtml::_('jobdate.calendar', $user_experience->end_date, "end_date$user_experience->id", ['class' => 'cal-input', 'readonly' => 1], "end_date$user_experience->id");
+        $lists['cancel_form'] = JRoute::_('index.php?option=com_jobsfactory&controller=user&amp;task=userdetails&amp;Itemid=' . $Itemid);
 
-        $view  = $this->getView('resume','html' );
+        $view = $this->getView('resume', 'html');
 
         JHtml::_('behavior.framework', true);
         JHtml::_('behavior.calendar');
@@ -1219,20 +1242,22 @@ class JJobsfactoryController extends JControllerLegacy
         $user_education = JTable::getInstance('education', 'Table');
 
         if (!$user_education->load($education_id)) {
-            JFactory::getApplication()->enqueueMessage(JText::_("COM_JOBS_EDUCATION_DOES_NOT_EXIST"),'warning');
+            JFactory::getApplication()->enqueueMessage(JText::_("COM_JOBS_EDUCATION_DOES_NOT_EXIST"), 'warning');
             $this->setRedirect(JobsHelperRoute::getUserdetailsRoute(null, false));
+
             return;
         }
 
         if ($resume_id && $education_id) {
             $lists['studies_level'] = JHtml::_('studieslevel.selectlist', 'study_level', '', $user_education->study_level); //full time, part time
-        } else
+        }
+        else
             $lists['studies_level'] = JHtml::_('studieslevel.selectlist', 'study_level', '', null); //full time, part time
 
-        $lists['country']               = JHtml::_('country.selectlist', 'country', 'id="country"', $userprofile->country, false);
-        $lists['edu_start_date_html']   = JHtml::_('jobdate.calendar', $user_education->start_date, "start_date$user_education->id", array('class' => 'cal-input', 'readonly' => 1), "start_date$user_education->id");
-        $lists['edu_end_date_html']     = JHtml::_('jobdate.calendar', $user_education->end_date, "end_date$user_education->id", array('class' => 'cal-input', 'readonly' => 1), "end_date$user_education->id" );
-        $lists['cancel_form']           = JRoute::_( 'index.php?option=com_jobsfactory&controller=user&amp;task=userdetails&amp;Itemid='. $Itemid );
+        $lists['country'] = JHtml::_('country.selectlist', 'country', 'id="country"', $userprofile->country, false);
+        $lists['edu_start_date_html'] = JHtml::_('jobdate.calendar', $user_education->start_date, "start_date$user_education->id", ['class' => 'cal-input', 'readonly' => 1], "start_date$user_education->id");
+        $lists['edu_end_date_html'] = JHtml::_('jobdate.calendar', $user_education->end_date, "end_date$user_education->id", ['class' => 'cal-input', 'readonly' => 1], "end_date$user_education->id");
+        $lists['cancel_form'] = JRoute::_('index.php?option=com_jobsfactory&controller=user&amp;task=userdetails&amp;Itemid=' . $Itemid);
 
         $doc = JFactory::getDocument();
         $doc->addScript(JUri::root() . 'components/' . APP_EXTENSION . '/js/date.js');
@@ -1240,7 +1265,7 @@ class JJobsfactoryController extends JControllerLegacy
         JHtml::_('behavior.calendar');
         JHtml::_('behavior.tooltip');
 
-        $view  = $this->getView('resume', 'html');
+        $view = $this->getView('resume', 'html');
 
         $view->user_education = $user_education;
         $view->resume_id = $resume_id;
@@ -1260,22 +1285,26 @@ class JJobsfactoryController extends JControllerLegacy
 
         $job = JTable::getInstance('jobs', 'Table');
         if (!$job->load($job_id)) {
-            $app->enqueueMessage(JText::_("COM_JOBS_JOB_DOES_NOT_EXIST"),'warning');
+            $app->enqueueMessage(JText::_("COM_JOBS_JOB_DOES_NOT_EXIST"), 'warning');
             $this->setRedirect(JobsHelperRoute::getJobListRoute(null, false));
+
             return;
         }
         if ($job->published != 1) {
-            $app->enqueueMessage(JText::_("COM_JOBS_JOB_IS_NOT_PUBLISHED"),'warning');
+            $app->enqueueMessage(JText::_("COM_JOBS_JOB_IS_NOT_PUBLISHED"), 'warning');
             $this->setRedirect(JobsHelperRoute::getJobDetailRoute($job_id, null, false));
+
             return;
         }
         if ($job->close_by_admin) {
             $this->setRedirect(JobsHelperRoute::getJobListRoute(null, false), JText::_("COM_JOBS_THIS_JOB_WAS_BANNED_BY_THE_SITE_ADMINISTRATOR"));
+
             return;
         }
         if (!$message) {
-            $app->enqueueMessage(JText::_("COM_JOBS_MESSAGE_CAN_NOT_BE_EMPTY"),'warning');
+            $app->enqueueMessage(JText::_("COM_JOBS_MESSAGE_CAN_NOT_BE_EMPTY"), 'warning');
             $this->setRedirect(JobsHelperRoute::getReportJobRoute($job_id, false));
+
             return;
         }
 
@@ -1286,7 +1315,7 @@ class JJobsfactoryController extends JControllerLegacy
         $reported->modified = gmdate('Y-m-d H:i:s');
         $reported->store();
 
-        JTheFactoryEventsHelper::triggerEvent('onJobReported', array($job, $message));
+        JTheFactoryEventsHelper::triggerEvent('onJobReported', [$job, $message]);
 
         $this->setRedirect(JobsHelperRoute::getJobDetailRoute($job_id, null, false), JText::_("COM_JOBS_JOB_REPORTED"));
     }
@@ -1311,11 +1340,11 @@ class JJobsfactoryController extends JControllerLegacy
                 $this->setRedirect(JobsHelperRoute::getUserdetailsRoute($user_experience->userid, false), $err_message);
             else
                 $this->setRedirect(JobsHelperRoute::getUserdetailsRoute($user_experience->userid, false), $err_message);
-                JTheFactoryEventsHelper::triggerEvent('onAfterSaveUserExperienceError', array($experience_id, $err));
-        } else {
-
+            JTheFactoryEventsHelper::triggerEvent('onAfterSaveUserExperienceError', [$experience_id, $err]);
+        }
+        else {
             $this->setRedirect(JobsHelperRoute::getUserdetailsRoute($user_experience->userid, false), JText::_("COM_JOBS_EXPERIENCE_SAVED"));
-            JTheFactoryEventsHelper::triggerEvent('onAfterSaveUserExperienceSuccess', array($resume_id, $err));
+            JTheFactoryEventsHelper::triggerEvent('onAfterSaveUserExperienceSuccess', [$resume_id, $err]);
         }
     }
 
@@ -1331,24 +1360,25 @@ class JJobsfactoryController extends JControllerLegacy
         $model = JModelLegacy::getInstance('Userexperience', 'userexperienceModel');
 
         if (!$user_experience->load($experience_id)) {
-            JFactory::getApplication()->enqueueMessage(JText::_("COM_JOBS_EXPERIENCE_DOES_NOT_EXIST"),'warning');
+            JFactory::getApplication()->enqueueMessage(JText::_("COM_JOBS_EXPERIENCE_DOES_NOT_EXIST"), 'warning');
             $this->setRedirect(JobsHelperRoute::getUserdetailsRoute($user_experience->userid, false));
+
             return false;
         }
 
-        if ($model->deleteUserexperience($experience_id,$resume_id)) {
-          $msg = JText::_('COM_JOBS_EXPERIENCE_DELETED_SUCCESSFULLY');
+        if ($model->deleteUserexperience($experience_id, $resume_id)) {
+            $msg = JText::_('COM_JOBS_EXPERIENCE_DELETED_SUCCESSFULLY');
         }
         else {
-          $msg = JText::_('COM_JOBS_EXPERIENCE_ERR_DELETING');
-          JFactory::getApplication()->enqueueMessage($model->getError(), 'error');
+            $msg = JText::_('COM_JOBS_EXPERIENCE_ERR_DELETING');
+            JFactory::getApplication()->enqueueMessage($model->getError(), 'error');
         }
 
         $this->setRedirect(JobsHelperRoute::getUserdetailsRoute($resume_id, false), $msg);
+
         //$this->setRedirect(JobsHelperRoute::getJobListRoute(null, false), $msg);
         return true;
     }
-
 
     /*function saveEducation()
     {
@@ -1378,8 +1408,8 @@ class JJobsfactoryController extends JControllerLegacy
         }
     }*/
 
-    function profile(){
-
+    function profile()
+    {
         $userid = $this->input->getInt('id');
         $view = $this->getView('Profile', 'html');
         $user = JFactory::getUser();
@@ -1390,7 +1420,8 @@ class JJobsfactoryController extends JControllerLegacy
         $view->display('t_groupselect.tpl');
     }
 
-    function displayprofile() {
+    function displayprofile()
+    {
         $userid = $this->input->getInt('id');
         $user = JFactory::getUser();
         $view = $this->getView('Profile', 'html');
@@ -1398,9 +1429,10 @@ class JJobsfactoryController extends JControllerLegacy
         $group_type = $this->input->getInt('group_type', null);
         if (isset($group_type)) {
             if ($group_type) {
-                $view->group_type = JText::_("COMPANY_GROUP" );
-            } else {
-                $view->group_type = JText::_("CANDIDATE_GROUP" );
+                $view->group_type = JText::_("COMPANY_GROUP");
+            }
+            else {
+                $view->group_type = JText::_("CANDIDATE_GROUP");
             }
         }
         $view->user = $user;

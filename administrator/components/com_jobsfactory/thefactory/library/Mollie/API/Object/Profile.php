@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright (c) 2015, Mollie B.V.
  * All rights reserved.
@@ -31,79 +32,79 @@
  */
 class Mollie_API_Object_Profile
 {
-	/**
-	 * Id of the payment profile.
-	 *
-	 * @var string
-	 */
-	public $id;
+    /**
+     * Id of the payment profile.
+     *
+     * @var string
+     */
+    public $id;
 
-	/**
-	 * Either "live" or "test". Indicates this being a test or a live (verified) profile.
-	 *
-	 * @var string
-	 */
-	public $mode;
+    /**
+     * Either "live" or "test". Indicates this being a test or a live (verified) profile.
+     *
+     * @var string
+     */
+    public $mode;
 
-	/**
-	 * @var string
-	 */
-	public $name;
+    /**
+     * @var string
+     */
+    public $name;
 
-	/**
-	 * @var string
-	 */
-	public $website;
+    /**
+     * @var string
+     */
+    public $website;
 
-	/**
-	 * @var string
-	 */
-	public $email;
+    /**
+     * @var string
+     */
+    public $email;
 
-	/**
-	 * @var string
-	 */
-	public $phone;
+    /**
+     * @var string
+     */
+    public $phone;
 
-	/**
-	 * Merchant category code.
-	 *
-	 * @see https://www.mollie.com/en/docs/profiles#profiles-object
-	 * @var int
-	 */
-	public $categoryCode;
+    /**
+     * Merchant category code.
+     *
+     * @see https://www.mollie.com/en/docs/profiles#profiles-object
+     * @var int
+     */
+    public $categoryCode;
 
-	/**
-	 * Profile status. "unverified", "verified" or "blocked".
-	 *
-	 * @var string
-	 */
-	public $status;
+    /**
+     * Profile status. "unverified", "verified" or "blocked".
+     *
+     * @var string
+     */
+    public $status;
 
-	/**
-	 * Review object with "status" property that's either "pending" or "rejected".
-	 *
-	 * @see https://www.mollie.com/en/docs/profiles#profiles-object
-	 *
-	 * @var object|null
-	 */
-	public $review;
+    /**
+     * Review object with "status" property that's either "pending" or "rejected".
+     *
+     * @see https://www.mollie.com/en/docs/profiles#profiles-object
+     *
+     * @var object|null
+     */
+    public $review;
 
-	/**
-	 * @var string
-	 */
-	public $createdDatetime;
+    /**
+     * @var string
+     */
+    public $createdDatetime;
 
-	/**
-	 * @var string
-	 */
-	public $updatedDatetime;
+    /**
+     * @var string
+     */
+    public $updatedDatetime;
 
-	/**
-	 * If the App owner is also owner this profile, then links may contain a link
-	 * to the live and test API keys of this profile.
-	 *
-	 * @var object
-	 */
-	public $links;
+    /**
+     * If the App owner is also owner this profile, then links may contain a link
+     * to the live and test API keys of this profile.
+     *
+     * @var object
+     */
+    public $links;
 }

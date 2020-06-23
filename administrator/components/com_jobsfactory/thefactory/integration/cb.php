@@ -1,247 +1,246 @@
 <?php
-	/**------------------------------------------------------------------------
-	 * thefactory - The Factory Class Library - v 3.0.0
-	 * ------------------------------------------------------------------------
-	 *
-	 * @author    thePHPfactory
-	 * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
-	 * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
-	 *            Websites: http://www.thePHPfactory.com
-	 *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
-	 * @build     : 01/04/2012
-	 * @package   : thefactory
-	 * @subpackage: integration
-	 *            -------------------------------------------------------------------------*/
+/**------------------------------------------------------------------------
+ * thefactory - The Factory Class Library - v 3.0.0
+ * ------------------------------------------------------------------------
+ *
+ * @author    thePHPfactory
+ * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
+ * @license   - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
+ *            Websites: http://www.thePHPfactory.com
+ *            Technical Support: Forum - http://www.thePHPfactory.com/forum/
+ * @build     : 01/04/2012
+ * @package   : thefactory
+ * @subpackage: integration
+ *            -------------------------------------------------------------------------*/
 
-	defined('_JEXEC') or die('Restricted access');
+defined('_JEXEC') or die('Restricted access');
 
-	/**
-	 * Class JTheFactoryIntegrationCB
-	 */
-	class JTheFactoryIntegrationCB extends JTheFactoryIntegration
-	{
+/**
+ * Class JTheFactoryIntegrationCB
+ */
+class JTheFactoryIntegrationCB extends JTheFactoryIntegration
+{
 
-		/**
-		 * mode
-		 *
-		 * @var string
-		 */
-		var $mode = "cb";
-		/**
-		 * table
-		 *
-		 * @var string
-		 */
-		var $table = "#__comprofiler";
-		/**
-		 * keyfield
-		 *
-		 * @var string
-		 */
-		var $keyfield = "user_id";
+    /**
+     * mode
+     *
+     * @var string
+     */
+    var $mode = "cb";
 
-		/**
-		 * detectIntegration
-		 *
-		 * @return bool
-		 */
-		public static function detectIntegration()
-		{
-			$database = JFactory::getDbo();
-			$database->setQuery("SELECT COUNT(*) FROM `#__extensions` WHERE `element`='com_comprofiler'");
-			$database->loadResult();
+    /**
+     * table
+     *
+     * @var string
+     */
+    var $table = "#__comprofiler";
 
-			return $database->loadResult() > 0;
-		}
+    /**
+     * keyfield
+     *
+     * @var string
+     */
+    var $keyfield = "user_id";
 
-		/**
-		 * getUserProfile
-		 *
-		 * @param int $userid
-		 *
-		 * @return array
-		 */
-		public function getUserProfile($userid = 0)
-		{
-			$cbinclude = JPATH_ADMINISTRATOR . "/components/com_comprofiler/plugin.foundation.php";
-			if (!file_exists($cbinclude)) {
-				JFactory::getApplication()->enqueueMessage(JText::_('FACTORY_CB_NOT_INSTALLED'), 'warning');
+    /**
+     * detectIntegration
+     *
+     * @return bool
+     */
+    public static function detectIntegration()
+    {
+        $database = JFactory::getDbo();
+        $database->setQuery("SELECT COUNT(*) FROM `#__extensions` WHERE `element`='com_comprofiler'");
+        $database->loadResult();
 
-				return array();
+        return $database->loadResult() > 0;
+    }
 
-			}
-			// CB Fields
-			require_once($cbinclude);
+    /**
+     * getUserProfile
+     *
+     * @param int $userid
+     *
+     * @return array
+     */
+    public function getUserProfile($userid = 0)
+    {
+        $cbinclude = JPATH_ADMINISTRATOR . "/components/com_comprofiler/plugin.foundation.php";
+        if (!file_exists($cbinclude)) {
+            JFactory::getApplication()->enqueueMessage(JText::_('FACTORY_CB_NOT_INSTALLED'), 'warning');
 
-			cbimport('cb.database');
-			cbimport('cb.tables');
+            return [];
+        }
+        // CB Fields
+        require_once($cbinclude);
 
-			$cbUser           = CBUser::getInstance($userid);
-			$userdata         = $cbUser->getUserData();
-			$userdata->userid = $userid;
+        cbimport('cb.database');
+        cbimport('cb.tables');
 
-			return get_object_vars($userdata);
-		}
+        $cbUser = CBUser::getInstance($userid);
+        $userdata = $cbUser->getUserData();
+        $userdata->userid = $userid;
 
-		/**
-		 * getIntegrationArray
-		 *
-		 * @return mixed
-		 */
-		public static function getIntegrationArray()
-		{
+        return get_object_vars($userdata);
+    }
 
-			static $fieldmap = NULL;
+    /**
+     * getProfileLink
+     *
+     * @param $userid
+     *
+     * @return string
+     */
+    public function getProfileLink($userid)
+    {
+        //abstract
+        $link = JURI::root() . "index.php?option=com_comprofiler";
+        if ($userid) $link .= "&user={$userid}&task=userprofile";
 
-			if (!$fieldmap) {
-				$MyApp     = JTheFactoryApplication::getInstance();
-				$tablename = $MyApp->getIniValue("field_map_table", "profile-integration");
+        return $link;
+    }
 
+    /**
+     * getUserList
+     *
+     * @param int $limitstart
+     * @param int $limit
+     * @param null $filters
+     * @param null $ordering
+     *
+     * @return mixed
+     */
+    public function getUserList($limitstart = 0, $limit = 30, $filters = NULL, $ordering = NULL)
+    {
+        $db = JFactory::getDbo();
+        $integrationArray = $this->getIntegrationArray();
+        $integrationFields = $this->getIntegrationFields();
 
-				$database = JFactory::getDbo();
-				$database->setQuery("SELECT `field`,`assoc_field` FROM `" . $tablename . "`");
-				$r = $database->loadAssocList();
+        $colums = ['u.id as userid', 'u.username', 'profile.*'];
 
-				for ($i = 0; $i < count($r); $i++) {
-					$fieldmap[$r[$i]['field']] = $r[$i]['assoc_field'];
-				}
-			}
+        foreach ($integrationFields as $field) if ($integrationArray[$field]) $colums[] = 'profile.' . $integrationArray[$field] . " as `{$field}`";
+        else
+            $colums[] = "'' as `{$field}`"; //field not defined, thus provided empty
 
-			return $fieldmap;
-		}
+        $query = "select " . implode(',', $colums);
 
-		/**
-		 * getProfileLink
-		 *
-		 * @param $userid
-		 *
-		 * @return string
-		 */
-		public function getProfileLink($userid)
-		{
-			//abstract
-			$link = JURI::root() . "index.php?option=com_comprofiler";
-			if ($userid) $link .= "&user={$userid}&task=userprofile";
+        $query .= " from #__users u ";
+        $query .= " left join #__comprofiler profile on u.id=profile.user_id ";
 
-			return $link;
-		}
+        $where = $this->_buildWhere($filters);
 
-		/**
-		 * _buildWhere
-		 *
-		 * @param $filters
-		 *
-		 * @return array
-		 */
-		public function _buildWhere($filters)
-		{
-			$integrationArray = $this->getIntegrationArray();
-			$where            = array();
-			$w                = array();
-			if (count($filters)) foreach ($filters as $key => $value) if (is_array($value)) {
-				foreach ($value as $k => $v) {
-					if (isset($integrationArray[$k]) && $integrationArray[$k]) {
-						if (strpos($v, '%') !== FALSE) $w[] = 'profile.' . $integrationArray[$k] . " LIKE '$v'";
-						else
-							$w[] = 'profile.' . $integrationArray[$k] . "='$v'";
-					}
-					if ($k == 'username') {
-						if (strpos($v, '%') !== FALSE) $w[] = "u.username LIKE '$v'";
-						else
-							$w[] = "u.username='$v'";
-					}
-				}
-				if (count($w)) $where[] = '(' . implode(' OR ', $w) . ')';
-			} else {
-				if (isset($integrationArray[$key]) && $integrationArray[$key]) {
-					if (strpos($value, '%') !== FALSE) $where[] = 'profile.' . $integrationArray[$key] . " LIKE '$value'";
-					else
-						$where[] = 'profile.' . $integrationArray[$key] . "='$value'";
-				}
-				if ($key == 'username') {
-					if (strpos($v, '%') !== FALSE) $w[] = "u.username LIKE '$v'";
-					else
-						$w[] = "u.username='$v'";
-				}
-			}
+        if (count($where)) $query .= " WHERE " . implode(' AND ', $where);
 
-			return $where;
-		}
+        if (count($ordering)) $query .= " ORDER BY " . implode(',', $ordering);
 
-		/**
-		 * getUserList
-		 *
-		 * @param int  $limitstart
-		 * @param int  $limit
-		 * @param null $filters
-		 * @param null $ordering
-		 *
-		 * @return mixed
-		 */
-		public function getUserList($limitstart = 0, $limit = 30, $filters = NULL, $ordering = NULL)
-		{
-			$db                = JFactory::getDbo();
-			$integrationArray  = $this->getIntegrationArray();
-			$integrationFields = $this->getIntegrationFields();
+        $db->setQuery($query, $limitstart, $limit);
+        $list = $db->loadObjectList();
 
-			$colums = array('u.id as userid', 'u.username', 'profile.*');
+        return $list;
+    }
 
-			foreach ($integrationFields as $field) if ($integrationArray[$field]) $colums[] = 'profile.' . $integrationArray[$field] . " as `{$field}`";
-			else
-				$colums[] = "'' as `{$field}`"; //field not defined, thus provided empty
+    /**
+     * getIntegrationArray
+     *
+     * @return mixed
+     */
+    public static function getIntegrationArray()
+    {
+        static $fieldmap = NULL;
 
+        if (!$fieldmap) {
+            $MyApp = JTheFactoryApplication::getInstance();
+            $tablename = $MyApp->getIniValue("field_map_table", "profile-integration");
 
-			$query = "select " . implode(',', $colums);
+            $database = JFactory::getDbo();
+            $database->setQuery("SELECT `field`,`assoc_field` FROM `" . $tablename . "`");
+            $r = $database->loadAssocList();
 
-			$query .= " from #__users u ";
-			$query .= " left join #__comprofiler profile on u.id=profile.user_id ";
+            for ($i = 0; $i < count($r); $i++) {
+                $fieldmap[$r[$i]['field']] = $r[$i]['assoc_field'];
+            }
+        }
 
-			$where = $this->_buildWhere($filters);
+        return $fieldmap;
+    }
 
-			if (count($where)) $query .= " WHERE " . implode(' AND ', $where);
+    /**
+     * _buildWhere
+     *
+     * @param $filters
+     *
+     * @return array
+     */
+    public function _buildWhere($filters)
+    {
+        $integrationArray = $this->getIntegrationArray();
+        $where = [];
+        $w = [];
+        if (count($filters)) foreach ($filters as $key => $value) if (is_array($value)) {
+            foreach ($value as $k => $v) {
+                if (isset($integrationArray[$k]) && $integrationArray[$k]) {
+                    if (strpos($v, '%') !== FALSE) $w[] = 'profile.' . $integrationArray[$k] . " LIKE '$v'";
+                    else
+                        $w[] = 'profile.' . $integrationArray[$k] . "='$v'";
+                }
+                if ($k == 'username') {
+                    if (strpos($v, '%') !== FALSE) $w[] = "u.username LIKE '$v'";
+                    else
+                        $w[] = "u.username='$v'";
+                }
+            }
+            if (count($w)) $where[] = '(' . implode(' OR ', $w) . ')';
+        }
+        else {
+            if (isset($integrationArray[$key]) && $integrationArray[$key]) {
+                if (strpos($value, '%') !== FALSE) $where[] = 'profile.' . $integrationArray[$key] . " LIKE '$value'";
+                else
+                    $where[] = 'profile.' . $integrationArray[$key] . "='$value'";
+            }
+            if ($key == 'username') {
+                if (strpos($v, '%') !== FALSE) $w[] = "u.username LIKE '$v'";
+                else
+                    $w[] = "u.username='$v'";
+            }
+        }
 
-			if (count($ordering)) $query .= " ORDER BY " . implode(',', $ordering);
+        return $where;
+    }
 
-			$db->setQuery($query, $limitstart, $limit);
-			$list = $db->loadObjectList();
+    /**
+     * getUserListCount
+     *
+     * @param null $filters
+     *
+     * @return mixed
+     */
+    public function getUserListCount($filters = NULL)
+    {
+        $db = JFactory::getDbo();
+        $query = "select count(*) ";
 
-			return $list;
-		}
+        $query .= " from #__users u ";
+        $query .= " left join #__comprofiler profile on u.id=profile.user_id ";
 
-		/**
-		 * getUserListCount
-		 *
-		 * @param null $filters
-		 *
-		 * @return mixed
-		 */
-		public function getUserListCount($filters = NULL)
-		{
-			$db    = JFactory::getDbo();
-			$query = "select count(*) ";
+        $where = $this->_buildWhere($filters);
 
-			$query .= " from #__users u ";
-			$query .= " left join #__comprofiler profile on u.id=profile.user_id ";
+        if (count($where)) $query .= " WHERE " . implode(',', $where);
 
-			$where = $this->_buildWhere($filters);
+        $db->setQuery($query);
+        $total = $db->loadResult();
 
-			if (count($where)) $query .= " WHERE " . implode(',', $where);
+        return $total;
+    }
 
-			$db->setQuery($query);
-			$total = $db->loadResult();
-
-			return $total;
-		}
-
-		/**
-		 * checkProfile
-		 *
-		 * @param null $userid
-		 *
-		 * @return bool
-		 */
-		public function checkProfile($userid = NULL)
-		{
-			return TRUE;
-		}
-	} // End Class
+    /**
+     * checkProfile
+     *
+     * @param null $userid
+     *
+     * @return bool
+     */
+    public function checkProfile($userid = NULL)
+    {
+        return TRUE;
+    }
+} // End Class

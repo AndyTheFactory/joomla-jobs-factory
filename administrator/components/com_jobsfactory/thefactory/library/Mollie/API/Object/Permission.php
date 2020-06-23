@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Copyright (c) 2013, Mollie B.V.
  * All rights reserved.
@@ -31,31 +32,31 @@
  */
 class Mollie_API_Object_Permission
 {
-	/**
-	 * Id of the permission.
-	 *
-	 * @var string
-	 */
-	public $id;
+    /**
+     * Id of the permission.
+     *
+     * @var string
+     */
+    public $id;
 
-	/**
-	 * Description of the permission.
-	 *
-	 * @var string
-	 */
-	public $description;
+    /**
+     * Description of the permission.
+     *
+     * @var string
+     */
+    public $description;
 
-	/**
-	 * Warning for the permission.
-	 *
-	 * @var string|NULL
-	 */
-	public $warning;
+    /**
+     * Warning for the permission.
+     *
+     * @var string|NULL
+     */
+    public $warning;
 
-	/**
-	 * True if this permission is granted.
-	 *
-	 * @var boolean
-	 */
-	public $granted;
+    /**
+     * True if this permission is granted.
+     *
+     * @var boolean
+     */
+    public $granted;
 }

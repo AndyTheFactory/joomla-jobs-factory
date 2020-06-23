@@ -1,12 +1,11 @@
 <?php
-    defined('_JEXEC') or die('Restricted access');
-    /** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
+defined('_JEXEC') or die('Restricted access');
+/** @license - http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU/LGPL */
 /**
  * Smarty plugin
  * @package Smarty
  * @subpackage plugins
  */
-
 
 /**
  * Smarty {counter} function plugin
@@ -14,25 +13,25 @@
  * Type:     function<br>
  * Name:     counter<br>
  * Purpose:  print out a counter value
- * @author Monte Ohrt <monte at ohrt dot com>
- * @link http://smarty.php.net/manual/en/language.function.counter.php {counter}
- *       (Smarty online manual)
  * @param array parameters
  * @param Smarty
  * @return string|null
+ * @link http://smarty.php.net/manual/en/language.function.counter.php {counter}
+ *       (Smarty online manual)
+ * @author Monte Ohrt <monte at ohrt dot com>
  */
 function smarty_function_counter($params, &$smarty)
 {
-    static $counters = array();
+    static $counters = [];
 
     $name = (isset($params['name'])) ? $params['name'] : 'default';
     if (!isset($counters[$name])) {
-        $counters[$name] = array(
-            'start'=>1,
-            'skip'=>1,
-            'direction'=>'up',
-            'count'=>1
-            );
+        $counters[$name] = [
+            'start'     => 1,
+            'skip'      => 1,
+            'direction' => 'up',
+            'count'     => 1,
+        ];
     }
     $counter =& $counters[$name];
 
@@ -47,23 +46,25 @@ function smarty_function_counter($params, &$smarty)
     if (isset($counter['assign'])) {
         $smarty->assign($counter['assign'], $counter['count']);
     }
-    
+
     if (isset($params['print'])) {
         $print = (bool)$params['print'];
-    } else {
+    }
+    else {
         $print = empty($counter['assign']);
     }
 
     if ($print) {
         $retval = $counter['count'];
-    } else {
+    }
+    else {
         $retval = null;
     }
 
     if (isset($params['skip'])) {
         $counter['skip'] = $params['skip'];
     }
-    
+
     if (isset($params['direction'])) {
         $counter['direction'] = $params['direction'];
     }
@@ -72,9 +73,8 @@ function smarty_function_counter($params, &$smarty)
         $counter['count'] -= $counter['skip'];
     else
         $counter['count'] += $counter['skip'];
-    
+
     return $retval;
-    
 }
 
 /* vim: set expandtab: */

@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension version="3.0" type="plugin" group="search" method="upgrade">
-	<name>plg_search_jobsfactory</name>
-	<author>thePHPfactory</author>
-	<creationDate>December 2014</creationDate>
-	<authorEmail>contact@thephpfactory.com</authorEmail>
-	<authorUrl>http://www.thePHPfactory.com</authorUrl>
-	<copyright>thePHPfactory</copyright>
-	<license>GNU General Public License version 2 or later; see	LICENSE.txt</license>
-	<version>1.5.0</version>
-	<description>Allows Searching of Jobs Component</description>
-	<files>
-		<filename plugin="jobsfactory">jobsfactory.php</filename>
-	</files>
+    <name>plg_search_jobsfactory</name>
+    <author>thePHPfactory</author>
+    <creationDate>December 2014</creationDate>
+    <authorEmail>contact@thephpfactory.com</authorEmail>
+    <authorUrl>http://www.thePHPfactory.com</authorUrl>
+    <copyright>thePHPfactory</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <version>1.5.0</version>
+    <description>Allows Searching of Jobs Component</description>
+    <files>
+        <filename plugin="jobsfactory">jobsfactory.php</filename>
+    </files>
     <languages>
         <language tag="en-GB">en-GB.plg_search_jobsfactory.ini</language>
     </languages>
-	<params>
-		<param name="search_limit" type="text" size="5" default="50" label="Search Limit" description="Number of Search items to return"/>
-	</params>
+    <params>
+        <param name="search_limit" type="text" size="5" default="50" label="Search Limit"
+               description="Number of Search items to return"/>
+    </params>
 </extension>

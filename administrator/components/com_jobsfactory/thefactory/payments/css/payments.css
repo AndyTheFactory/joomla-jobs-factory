@@ -1,102 +1,109 @@
 .pricing-enable {
-	position: relative;
-	bottom: 3px;
-	left: -20px;
-	height: 16px !important;
-	border-radius: 0px !important;
-	width: auto !important;
-	border: 0px !important;
-	background-color: transparent !important;
-	z-index: 1000 !important;
+    position: relative;
+    bottom: 3px;
+    left: -20px;
+    height: 16px !important;
+    border-radius: 0px !important;
+    width: auto !important;
+    border: 0px !important;
+    background-color: transparent !important;
+    z-index: 1000 !important;
 }
 
 #cpanel div.icon {
-	margin-bottom: 3px !important;
+    margin-bottom: 3px !important;
 }
 
 .info_payment {
-	font-size: 16px;
+    font-size: 16px;
 }
 
 .pay_not_now {
-	display: inline-block;
-	margin-top: 22px;
-	text-decoration: underline !important;
-	font-size: 14px;
+    display: inline-block;
+    margin-top: 22px;
+    text-decoration: underline !important;
+    font-size: 14px;
 }
 
 .pay_not_now:hover {
-	text-decoration: none !important;
+    text-decoration: none !important;
 }
 
 table caption {
-	text-align: right;
-	color: #aaa;
+    text-align: right;
+    color: #aaa;
 }
 
 .payment_withdraw {
-	padding: 20px 40px;
-	float: left;
+    padding: 20px 40px;
+    float: left;
 }
 
-.icon .btn-enable{
+.icon .btn-enable {
     position: relative;
-    right:12px;
-    top:1px;   
+    right: 12px;
+    top: 1px;
 }
+
 .order-status-c {
     background-color: #3C763D;
-    padding:3px 5px;
+    padding: 3px 5px;
     border-radius: 9px;
     color: #fff;
 }
+
 .order-status-p {
     background-color: #F89406;
-    padding:3px 5px;
+    padding: 3px 5px;
     border-radius: 9px;
     color: #000;
 }
+
 .order-status-x {
     background-color: #942A25;
-    padding:3px 5px;
+    padding: 3px 5px;
     border-radius: 9px;
     color: #fff;
 }
-.payment-status-ok{
+
+.payment-status-ok {
     font-weight: bold;
     background-color: #3C763D;
-    padding:3px 5px;
+    padding: 3px 5px;
     border-radius: 9px;
-    color: #fff;    
-}
-.payment-status-error{
-    font-weight: bold;
-    background-color: #942A25;
-    padding:3px 5px;
-    border-radius: 9px;
-    color: #fff;    
-}
-.payment-status-manual_check{
-    font-weight: bold;
-    background-color: #F89406;
-    padding:3px 5px;
-    border-radius: 9px;
-    color: #fff;    
-}
-.payment-status-cancelled{
-    font-weight: bold;
-    background-color: #FF4B39;
-    padding:3px 5px;
-    border-radius: 9px;
-    color: #fff;    
+    color: #fff;
 }
 
-.payment-status-refunded{
+.payment-status-error {
+    font-weight: bold;
+    background-color: #942A25;
+    padding: 3px 5px;
+    border-radius: 9px;
+    color: #fff;
+}
+
+.payment-status-manual_check {
+    font-weight: bold;
+    background-color: #F89406;
+    padding: 3px 5px;
+    border-radius: 9px;
+    color: #fff;
+}
+
+.payment-status-cancelled {
+    font-weight: bold;
+    background-color: #FF4B39;
+    padding: 3px 5px;
+    border-radius: 9px;
+    color: #fff;
+}
+
+.payment-status-refunded {
     font-weight: bold;
     background-color: #83607B;
-    padding:3px 5px;
+    padding: 3px 5px;
     border-radius: 9px;
-    color: #fff;    
+    color: #fff;
 }
 
 

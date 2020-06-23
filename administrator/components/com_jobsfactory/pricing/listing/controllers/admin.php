@@ -1,7 +1,7 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
@@ -9,23 +9,26 @@ com_jobsfactory - Jobs Factory 1.6.5
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
  * @subpackage: Pay per listing
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
 class JjobsfactoryAdminListingController extends JControllerLegacy
 {
     var $name = 'AdminListing';
+
     var $_name = 'AdminListing';
+
     var $itemname = 'listing';
+
     var $itempath = null;
 
     function __construct()
     {
         $this->itempath = JPATH_COMPONENT_ADMINISTRATOR . DS . 'pricing' . DS . $this->itemname;
-        $config = array(
-            'view_path' => $this->itempath . DS . "views"
-        );
+        $config = [
+            'view_path' => $this->itempath . DS . "views",
+        ];
         JLoader::register(APP_PREFIX . 'AdminListingToolbar', $this->itempath . DS . 'toolbars' . DS . 'toolbar.php');
         JLoader::register(APP_PREFIX . 'AdminListingHelper', $this->itempath . DS . 'helpers' . DS . 'helper.php');
         jimport('joomla.application.component.model');
@@ -34,20 +37,12 @@ class JjobsfactoryAdminListingController extends JControllerLegacy
         $lang = JFactory::getLanguage();
         $lang->load(APP_PREFIX . '.' . $this->itemname);
         parent::__construct($config);
-
-    }
-
-    function getView($name = '', $type = 'html', $prefix = '', $config = array())
-    {
-        $MyApp = JTheFactoryApplication::getInstance();
-        $config['template_path'] = $this->itempath . DS . 'views' . DS . strtolower($name) . DS . "tmpl";
-
-        return parent::getView($name, $type, APP_PREFIX . 'PricingViewListing', $config);
     }
 
     function execute($task)
     {
         JobsFactoryAdminListingToolbar::display($task);
+
         return parent::execute($task);
     }
 
@@ -75,6 +70,14 @@ class JjobsfactoryAdminListingController extends JControllerLegacy
         $view->display();
     }
 
+    function getView($name = '', $type = 'html', $prefix = '', $config = [])
+    {
+        $MyApp = JTheFactoryApplication::getInstance();
+        $config['template_path'] = $this->itempath . DS . 'views' . DS . strtolower($name) . DS . "tmpl";
+
+        return parent::getView($name, $type, APP_PREFIX . 'PricingViewListing', $config);
+    }
+
     function save()
     {
         $d = JFactory::getApplication()->input->getArray($_POST);
@@ -84,7 +87,8 @@ class JjobsfactoryAdminListingController extends JControllerLegacy
         $this->setRedirect('index.php?option=' . APP_EXTENSION . '&task=pricing.config&item=' . $this->itemname, JText::_('COM_JOBS_SETTINGS_SAVED'));
     }
 
-    function listing() {
+    function listing()
+    {
         $this->setRedirect('index.php?option=' . APP_EXTENSION . '&task=pricing.listing', JText::_('FACTORY_PRICING_SETTINGS_CANCELED'));
     }
 

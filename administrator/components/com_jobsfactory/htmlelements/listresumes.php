@@ -1,67 +1,69 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
  * Websites: http://www.thePHPfactory.com
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
--------------------------------------------------------------------------*/ 
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
-class JHTMLListResumes {
+class JHTMLListResumes
+{
 
-    function selectOrderDir($selected) {
-
-        $opts = array();
+    function selectOrderDir($selected)
+    {
+        $opts = [];
         $opts[] = JHTML::_('select.option', 'DESC', JText::_('COM_JOBS_APPLICATION_ORDER_DESC'));
         $opts[] = JHTML::_('select.option', 'ASC', JText::_('COM_JOBS_APPLICATION_ORDER_ASC'));
 
         return JHTML::_('select.genericlist', $opts, 'filter_order_Dir', 'class="inputbox" onchange="document.jobForm.submit();"', 'value', 'text', $selected);
     }
 
-    function inputKeyword($value) {
-
-        return '<input type="text" id="search_box" name="keyword" size="30" value="'.$value.'" />';
+    function inputKeyword($value)
+    {
+        return '<input type="text" id="search_box" name="keyword" size="30" value="' . $value . '" />';
     }
 
-    function inputsHiddenFilters($filters) {
-
+    function inputsHiddenFilters($filters)
+    {
         $html = '';
 
-        foreach($filters as $name=>$filter) {
-            if(empty($filter)) {
+        foreach ($filters as $name => $filter) {
+            if (empty($filter)) {
                 continue;
             }
 
-            if(is_array($filter)) {
-                foreach($filter as $opt) {
-                    $html .= '<input type="hidden" name="'.$name.'[]" value="'.$opt.'" />'.PHP_EOL;
+            if (is_array($filter)) {
+                foreach ($filter as $opt) {
+                    $html .= '<input type="hidden" name="' . $name . '[]" value="' . $opt . '" />' . PHP_EOL;
                 }
-            } else {
-                $html .= '<input type="hidden" name="'.$name.'" value="'.$filter.'" />'.PHP_EOL;
+            }
+            else {
+                $html .= '<input type="hidden" name="' . $name . '" value="' . $filter . '" />' . PHP_EOL;
             }
         }
 
         return $html;
     }
 
-    function htmlLabelFilters($filters,$asArray=true) {
-
+    function htmlLabelFilters($filters, $asArray = true)
+    {
         $database = JFactory::getDBO();
-        $cfg    = JTheFactoryHelper::getConfig();
+        $cfg = JTheFactoryHelper::getConfig();
 
-        $searchstrings = array();
-        if ( $filters->get('keyword') ) {
+        $searchstrings = [];
+        if ($filters->get('keyword')) {
             $searchstrings[JText::_('COM_JOBS_FILTER_KEYWORD')] = $filters->get('keyword');
         }
 
         if ($filters->get('userid')) {
             $u = JFactory::getUser($filters->get('userid'));
-            if($u && !$u->block) {
+            if ($u && !$u->block) {
                 $searchstrings[JText::_('COM_JOBS_FILTER_USERS')] = $u->username;
             }
         }
@@ -88,7 +90,7 @@ class JHTMLListResumes {
         }
 
         if ($filters->get('inarch')) {
-            $searchstrings[JText::_('COM_JOBS_FILTER_ARCHIVE')] = ($filters->get('inarch')==1) ? JText::_('COM_JOBS_YES') : JText::_('COM_JOBS_NO');
+            $searchstrings[JText::_('COM_JOBS_FILTER_ARCHIVE')] = ($filters->get('inarch') == 1) ? JText::_('COM_JOBS_YES') : JText::_('COM_JOBS_NO');
         }
 
         if ($filters->get('filter_rated')) {
@@ -110,19 +112,19 @@ class JHTMLListResumes {
         //integration filter labels
         $profile = JobsHelperTools::getUserProfileObject();
         $integrationArray = $profile->getIntegrationArray();
-        foreach($integrationArray as $alias=>$fieldName) {
-            if($fieldName) {
-                if($fValue = $filters->get('user_profile%'.$fieldName)) {
-                    $searchstrings[JText::_( strtoupper('JOB_'.$alias) )] = $fValue;
+        foreach ($integrationArray as $alias => $fieldName) {
+            if ($fieldName) {
+                if ($fValue = $filters->get('user_profile%' . $fieldName)) {
+                    $searchstrings[JText::_(strtoupper('JOB_' . $alias))] = $fValue;
                 }
             }
         }
 
         //custom fields filter labels
         $searchableFields = CustomFieldsFactory::getSearchableFieldsList();
-        foreach($searchableFields as $field) {
-            $requestKey = $field->page.'%'.$field->db_name;
-            if($filters->get($requestKey)) {
+        foreach ($searchableFields as $field) {
+            $requestKey = $field->page . '%' . $field->db_name;
+            if ($filters->get($requestKey)) {
                 $ftype = CustomFieldsFactory::getFieldType($field->ftype);
                 $searchstrings[JText::_($field->name)] = $ftype->htmlSearchLabel($field, $filters->get($requestKey));;
             }

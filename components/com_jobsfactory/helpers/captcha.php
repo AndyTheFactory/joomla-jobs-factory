@@ -1,16 +1,17 @@
 <?php
 /**------------------------------------------------------------------------
-com_jobsfactory - Jobs Factory 1.6.5
-------------------------------------------------------------------------
+ * com_jobsfactory - Jobs Factory 1.6.5
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
  * Websites: http://www.thePHPfactory.com
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
+
 class JobsHelperCaptcha
 {
     public static function init_captcha()
@@ -20,6 +21,7 @@ class JobsHelperCaptcha
             if (!function_exists('recaptcha_get_html'))
                 require(JPATH_COMPONENT_SITE . DS . 'helpers' . DS . 'recaptcha' . DS . 'recaptchalib.php');
             $params["theme"] = $cfg->recaptcha_theme;
+
             return recaptcha_get_html($cfg->recaptcha_public_key, $params);
         }
     }
@@ -40,6 +42,7 @@ class JobsHelperCaptcha
         $recaptcha_response_field = $app->input->get('recaptcha_response_field');
 
         $resp = recaptcha_check_answer($cfg->recaptcha_private_key, $_SERVER["REMOTE_ADDR"], $recaptcha_challenge_field, $recaptcha_response_field);
+
         return $resp->is_valid;
     }
 

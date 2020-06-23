@@ -1,7 +1,7 @@
 <?php
 /**------------------------------------------------------------------------
-thefactory - The Factory Class Library - v 3.0.0
-------------------------------------------------------------------------
+ * thefactory - The Factory Class Library - v 3.0.0
+ * ------------------------------------------------------------------------
  * @author thePHPfactory
  * @copyright Copyright (C) 2011-2014 SKEPSIS Consult SRL. All Rights Reserved.
  * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
@@ -10,13 +10,13 @@ thefactory - The Factory Class Library - v 3.0.0
  * @build: 01/04/2012
  * @package: thefactory
  * @subpackage: positions
--------------------------------------------------------------------------*/
+ * -------------------------------------------------------------------------*/
 
 defined('_JEXEC') or die('Restricted access');
 
 class JTheFactoryViewPositionsPages extends JTheFactoryView
 {
-    function display($tpl=null)
+    function display($tpl = null)
     {
         parent::display($tpl);
     }

@@ -8,7 +8,7 @@
         <div>{"COM_JOBS_USER_ID"|translate}  {$user->id} - {$user->username}</div>
         <span style="float:left;">{"COM_JOBS__USER_ADDED_TO_GROUP"|translate}
 
-        {$group_type}</span>
+            {$group_type}</span>
     </div>
 
 

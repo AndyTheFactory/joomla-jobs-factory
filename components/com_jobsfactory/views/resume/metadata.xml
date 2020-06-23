@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <metadata>
-	<view title="Write New Resume">
-		<message><![CDATA[]]></message>
-	</view>
+    <view title="Write New Resume">
+        <message><![CDATA[]]></message>
+    </view>
 </metadata>
