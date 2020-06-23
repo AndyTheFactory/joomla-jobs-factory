@@ -10,7 +10,7 @@
  * @package: Jobs
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 class JobsHelperJob
 {

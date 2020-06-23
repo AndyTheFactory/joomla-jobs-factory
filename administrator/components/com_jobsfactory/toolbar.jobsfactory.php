@@ -10,7 +10,7 @@
  * @package: Jobs
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 if (strpos($task, '.')) {
     $c = substr($task, 0, strpos($task, '.'));

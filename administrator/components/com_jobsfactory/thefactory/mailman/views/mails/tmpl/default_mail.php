@@ -12,7 +12,7 @@
  * @package   : thefactory
  * @subpackage: mailman
  *            -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 
 JHtml::_('behavior.tooltip');
 JHtml::_('formbehavior.chosen', 'select');

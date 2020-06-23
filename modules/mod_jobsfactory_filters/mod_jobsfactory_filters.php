@@ -10,7 +10,7 @@
  * @package: Jobs
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 if (!defined('DS')) define('DS', DIRECTORY_SEPARATOR);
 require_once(dirname(__FILE__) . DS . 'helper.php');

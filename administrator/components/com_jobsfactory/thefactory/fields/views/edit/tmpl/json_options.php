@@ -12,7 +12,7 @@
  * @package   : thefactory
  * @subpackage: fields
  *            -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 
 $reg = new JRegistry($this->field->getOptions());
 echo $reg->toString('JSON');

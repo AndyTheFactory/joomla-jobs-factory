@@ -11,7 +11,7 @@
  * @subpackage: Events
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 class JTheFactoryEventPermissions extends JTheFactoryEvents
 {

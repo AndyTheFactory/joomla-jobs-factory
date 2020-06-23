@@ -12,7 +12,7 @@
  * @subpackage: custom_fields
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 class JTheFactoryFiltersRegister
 {

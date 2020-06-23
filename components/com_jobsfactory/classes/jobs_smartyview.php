@@ -11,7 +11,7 @@
  * @subpackage: Smarty
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 class JobsSmartyView extends JTheFactorySmartyView
 {

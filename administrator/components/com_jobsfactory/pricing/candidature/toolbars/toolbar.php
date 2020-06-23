@@ -11,7 +11,7 @@
  * @subpackage: Pay per application
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 class JobsFactoryAdminCandidatureToolbar
 {

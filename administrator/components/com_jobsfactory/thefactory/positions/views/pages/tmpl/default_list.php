@@ -12,7 +12,7 @@
  * @package   : thefactory
  * @subpackage: positions
  *            -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 $doc = JFactory::getDocument();
 $doc->addStyleDeclaration("
 		.adminlist td:nth-child(odd){

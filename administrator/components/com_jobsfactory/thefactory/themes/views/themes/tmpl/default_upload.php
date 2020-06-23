@@ -11,7 +11,7 @@
  * @package   : thefactory
  * @subpackage: themes
  * -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 
 $doc = JFactory::getDocument();
 JHtml::_('jquery.framework');

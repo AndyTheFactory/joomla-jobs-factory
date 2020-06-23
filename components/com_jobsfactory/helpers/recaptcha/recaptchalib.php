@@ -1,5 +1,5 @@
 <?php
-defined('_JEXEC') or die('Restricted access');
+
 
 /*
  * This is a PHP library that handles calling reCAPTCHA.

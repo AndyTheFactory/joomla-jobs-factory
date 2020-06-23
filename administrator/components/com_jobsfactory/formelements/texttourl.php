@@ -12,7 +12,7 @@
  * @package   : Swap Factory
  * @subpackage: FormElements
  **----------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 
 jimport('joomla.form.formfield');
 

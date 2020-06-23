@@ -12,7 +12,7 @@
  * @package   : thefactory
  * @subpackage: themes
  *            -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 JTheFactoryAdminHelper::renderSidebar();
 JHtml::_("behavior.tooltip");
 

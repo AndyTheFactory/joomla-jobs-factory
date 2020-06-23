@@ -11,7 +11,7 @@
  * @package   : thefactory
  * @subpackage: config
  * -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 JHtml::_('behavior.tooltip');
 
 $fields = $this->form->getFieldset((string)$this->currentfieldset->attributes()->name);

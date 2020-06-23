@@ -11,7 +11,7 @@
  * @subpackage: Pay per featured
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 class JobsFactoryAdminFeaturedToolbar
 {

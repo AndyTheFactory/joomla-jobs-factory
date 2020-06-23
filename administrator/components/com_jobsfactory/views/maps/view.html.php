@@ -11,7 +11,7 @@
  * @subpackage: location
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 jimport('joomla.application.component.view');
 
 class JJobsfactoryAdminViewMaps extends JViewLegacy

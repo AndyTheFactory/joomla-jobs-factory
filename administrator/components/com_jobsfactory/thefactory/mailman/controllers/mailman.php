@@ -13,7 +13,7 @@
  * @subpackage: mailman
  *            -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 /**
  * Class JTheFactoryMailmanController

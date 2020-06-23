@@ -12,7 +12,7 @@
  * @subpackage: fields
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 JFormHelper::loadFieldClass('list');
 

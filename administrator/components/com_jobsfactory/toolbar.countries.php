@@ -10,7 +10,7 @@
  * @package: Jobs
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 JHtmlSidebar::addEntry(
     JText::_('COM_JOBS_SETTINGS'),

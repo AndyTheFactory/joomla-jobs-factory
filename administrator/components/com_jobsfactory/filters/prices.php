@@ -11,7 +11,7 @@
  * -------------------------------------------------------------------------*/
 
 // Access the file from Joomla environment
-defined('_JEXEC') or die('Restricted access');
+
 // Include front price filter definition
 // in order preventing duplicate since is used the same behaviour
 

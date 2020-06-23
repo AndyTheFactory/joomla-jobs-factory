@@ -13,7 +13,7 @@
  * @subpackage: application
  *--------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 /**
  * defined constants

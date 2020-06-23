@@ -11,7 +11,7 @@
  * @subpackage: Pay per listing
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 class JTheFactoryEventPrice_Listing extends JTheFactoryEvents
 {

@@ -11,7 +11,7 @@
  * @package   : thefactory
  * @subpackage: payments
  * -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 $doc = JFactory::getDocument();
 JHtml::_('jquery.framework');
 

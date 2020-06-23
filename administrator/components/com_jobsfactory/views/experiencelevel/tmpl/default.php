@@ -10,7 +10,7 @@
  * @package: Jobs
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 if (!empty($this->sidebar)): ?>
     <div id="j-sidebar-container" class="span2">

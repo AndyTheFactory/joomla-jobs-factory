@@ -10,7 +10,7 @@
  * @build: 01/04/2012
  * @package: Jobs
  * -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access'); ?>
+ ?>
 
 <table width="100%">
     <?php

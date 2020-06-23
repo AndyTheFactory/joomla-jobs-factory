@@ -13,7 +13,7 @@
  * @subpackage: integration
  *            -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 /**
  * Class JTheFactoryViewIntegrationCB

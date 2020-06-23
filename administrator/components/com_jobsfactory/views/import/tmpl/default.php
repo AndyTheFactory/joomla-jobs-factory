@@ -11,7 +11,7 @@
  * @package: Jobs
  * @subpackage: Comission
  * -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access'); ?>
+ ?>
 
 <?php
 JFactory::getDocument()->addScriptDeclaration(

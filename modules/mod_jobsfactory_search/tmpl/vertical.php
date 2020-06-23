@@ -10,7 +10,7 @@
  * @build: 01/04/2012
  * @package: Jobs
  * -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access'); ?>
+ ?>
 
 <form action="index.php" method="get" name="mod_jobsForm">
     <input type="hidden" name="task" value="showSearchResults"/>

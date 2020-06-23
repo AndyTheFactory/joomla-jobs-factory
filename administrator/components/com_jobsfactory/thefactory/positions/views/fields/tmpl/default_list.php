@@ -12,7 +12,7 @@
  * @package   : thefactory
  * @subpackage: positions
  *            -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 
 JHtml::_('formbehavior.chosen', 'select');
 ?>

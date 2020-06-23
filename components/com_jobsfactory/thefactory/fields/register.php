@@ -12,7 +12,7 @@
  * @subpackage: custom_fields
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 $pathSegments = explode(DIRECTORY_SEPARATOR, __DIR__);
 $compName = '';

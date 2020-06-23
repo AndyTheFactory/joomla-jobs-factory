@@ -10,7 +10,7 @@
  * @package: Jobs
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 // Check to ensure this file is included in Joomla!
 jimport('joomla.application.component.controller');

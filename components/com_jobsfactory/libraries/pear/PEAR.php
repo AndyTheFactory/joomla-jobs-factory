@@ -1,5 +1,5 @@
 <?php
-defined('_JEXEC') or die('Restricted access');
+
 
 /**
  * PEAR, the PHP Extension and Application Repository

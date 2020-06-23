@@ -11,7 +11,7 @@
  * @package: Jobs
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 class mod_jobsfactorycloudHelper
 {

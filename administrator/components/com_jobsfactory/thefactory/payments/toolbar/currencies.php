@@ -12,7 +12,7 @@
  * @subpackage: payments
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 class JTheFactoryCurrenciesToolbar
 {

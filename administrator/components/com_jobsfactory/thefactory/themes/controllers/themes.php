@@ -13,7 +13,7 @@
  * @subpackage: themes
  *            -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 /**
  * Class JTheFactoryThemesController

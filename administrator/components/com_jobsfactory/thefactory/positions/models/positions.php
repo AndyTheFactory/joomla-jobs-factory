@@ -13,7 +13,7 @@
  * @subpackage: positions
  *            -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 jimport('joomla.application.component.model');
 

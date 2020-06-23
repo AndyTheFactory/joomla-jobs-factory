@@ -12,5 +12,5 @@
  * @package   : thefactory
  * @subpackage: payments
  *            -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 include "default_edit.php";

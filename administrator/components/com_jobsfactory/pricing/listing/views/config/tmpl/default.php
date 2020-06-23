@@ -10,7 +10,7 @@
  * @package: Jobs
  * @subpackage: Pay per listing
  * -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 
 JHtml::_('behavior.framework', true);
 JHtml::_('bootstrap.tooltip');

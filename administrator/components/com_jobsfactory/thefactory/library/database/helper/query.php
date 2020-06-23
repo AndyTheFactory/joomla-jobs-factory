@@ -13,7 +13,7 @@
  * @subpackage: library
  *            -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 /**
  * Class JTheFactoryDatabaseQuery

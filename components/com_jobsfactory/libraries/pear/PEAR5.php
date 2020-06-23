@@ -1,5 +1,5 @@
 <?php
-defined('_JEXEC') or die('Restricted access');
+
 
 /**
  * @license    http://opensource.org/licenses/bsd-license.php New BSD License

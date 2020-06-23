@@ -12,7 +12,7 @@
  * @package   : thefactory
  * @subpackage: library
  *            -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 
 /**
  * Class JTheFactoryDatabaseCache

@@ -11,7 +11,7 @@
  * @package: Jobs
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 if (!defined('DS')) define('DS', DIRECTORY_SEPARATOR);
 $module_type = $params->get("type_display");

@@ -12,7 +12,7 @@
  * @subpackage: about
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 class JTheFactoryAboutToolbar
 {

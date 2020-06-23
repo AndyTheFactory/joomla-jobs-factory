@@ -13,7 +13,7 @@
  * @subpackage: events
  *            -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 /**
  * Class JTheFactoryEventsRegister

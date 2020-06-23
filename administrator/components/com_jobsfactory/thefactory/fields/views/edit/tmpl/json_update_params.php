@@ -11,7 +11,7 @@
  * @package   : thefactory
  * @subpackage: fields
  * -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 
 $result = new stdClass();
 $result->result = 1;

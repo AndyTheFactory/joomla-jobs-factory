@@ -11,7 +11,7 @@
  * @package   : thefactory
  * @subpackage: integration
  * -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 ?>
 
 <h2><?php echo JText::_('FACTORY_INSTALLED_PLUGINS'); ?></h2>

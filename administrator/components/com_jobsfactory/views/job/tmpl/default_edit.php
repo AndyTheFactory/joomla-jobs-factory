@@ -10,7 +10,7 @@
  * @package: Jobs
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 JHtml::_('behavior.calendar');
 JHtml::_('bootstrap.tooltip');

@@ -12,7 +12,7 @@
  * @subpackage: category
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 class JTheFactoryCategoryRegister
 {

@@ -13,7 +13,7 @@
  * @subpackage:
  *            -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 /**
  * Class JTheFactoryImages

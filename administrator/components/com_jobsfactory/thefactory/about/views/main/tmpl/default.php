@@ -11,7 +11,7 @@
  * @package   : thefactory
  * @subpackage: about
  * -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 
 $document = JFactory::getDocument();
 $js = '(function(d, s, id) {

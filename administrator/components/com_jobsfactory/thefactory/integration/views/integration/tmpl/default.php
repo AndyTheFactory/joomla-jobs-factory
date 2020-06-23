@@ -11,7 +11,7 @@
  * @package   : thefactory
  * @subpackage: integration
  * -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 ?>
 
 <div id="cpanel">

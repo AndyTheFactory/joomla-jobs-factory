@@ -11,7 +11,7 @@
  * @package   : Jobs Factory
  * @subpackage: Plugins/User/JobsFactory
  **----------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 /**
  *
  */

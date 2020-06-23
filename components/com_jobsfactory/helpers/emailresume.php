@@ -10,8 +10,6 @@
  * Since : 1/14/16 emailresume.php
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access.');
-
 class JobsHelperEmailResume
 {
     public function sendCV($userid = null)

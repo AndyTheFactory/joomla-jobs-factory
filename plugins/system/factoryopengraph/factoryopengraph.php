@@ -1,6 +1,6 @@
 <?php
 // no direct access
-defined('_JEXEC') or die;
+
 jimport('joomla.plugin.plugin');
 
 //Open Graph implementation http://ogp.me/

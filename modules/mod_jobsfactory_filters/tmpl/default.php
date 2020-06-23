@@ -9,7 +9,7 @@
  * Technical Support: Forum - http://www.thePHPfactory.com/forum/
  * @package: Jobs
  * -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access'); ?>
+ ?>
 
 <div class="column-left">
 

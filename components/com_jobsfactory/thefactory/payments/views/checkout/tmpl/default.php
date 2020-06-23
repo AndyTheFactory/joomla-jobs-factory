@@ -12,7 +12,7 @@
  * @package   : thefactory
  * @subpackage: payments
  *            -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 ?>
 
 <h1 class="order-title"><?php echo JText::_('FACTORY_CHECKOUT_YOUR_ORDER'), $this->order->id; ?> </h1>

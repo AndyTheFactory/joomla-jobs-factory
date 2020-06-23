@@ -14,7 +14,7 @@
  * @subpackage: payments
  *            -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 require_once(realpath(dirname(__FILE__) . '/../../../classes/gateways.php'));
 

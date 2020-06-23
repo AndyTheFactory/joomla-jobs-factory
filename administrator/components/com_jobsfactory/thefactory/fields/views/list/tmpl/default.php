@@ -12,7 +12,7 @@
  * @package   : thefactory
  * @subpackage: fields
  *            -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 
 JHtml::_('formbehavior.chosen', 'select');
 JHtmlSidebar::addFilter(JText::_("FACTORY_SHOW_ONLY_FIELDS_FOR_PAGE"), 'filter_page', $this->filter_html['page_options']);

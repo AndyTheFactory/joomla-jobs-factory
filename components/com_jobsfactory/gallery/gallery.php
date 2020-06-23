@@ -11,7 +11,7 @@
  * @subpackage: Gallery
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 abstract class TheFactoryGalleryObject extends JObject
 {

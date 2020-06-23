@@ -12,7 +12,7 @@
  * @subpackage: positions
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 /**
  * Class JTheFactoryPositionsHelper

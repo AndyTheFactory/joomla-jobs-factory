@@ -6,8 +6,6 @@
  * Time: 11:05
  */
 
-defined('_JEXEC') or die();
-
 class jobsCbTabHandler extends cbTabHandler
 {
 

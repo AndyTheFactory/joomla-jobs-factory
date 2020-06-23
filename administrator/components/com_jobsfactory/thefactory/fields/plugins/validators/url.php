@@ -13,7 +13,7 @@
  * @subpackage: custom_fields
  *            -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 /**
  * Class FieldValidator_url

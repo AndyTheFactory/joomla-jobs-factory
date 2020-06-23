@@ -10,7 +10,7 @@ com_jobsfactory - Jobs Factory 1.6.5
  * @package: Jobs
 -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 jimport('joomla.application.component.view');
 

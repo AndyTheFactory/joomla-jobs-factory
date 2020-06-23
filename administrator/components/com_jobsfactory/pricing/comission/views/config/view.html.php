@@ -11,7 +11,7 @@
  * @subpackage: Comission
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 class JobsPricingViewComissionConfig extends JViewLegacy
 {

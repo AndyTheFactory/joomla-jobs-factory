@@ -12,7 +12,7 @@
  * @package   : thefactory
  * @subpackage: fields
  *            -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 $doc = JFactory::getDocument();
 $doc->addScriptDeclaration("
     jQuery('#button_select_all').click(

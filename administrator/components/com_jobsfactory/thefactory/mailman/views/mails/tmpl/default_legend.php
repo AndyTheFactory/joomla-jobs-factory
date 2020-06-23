@@ -11,7 +11,7 @@
  * @package   : thefactory
  * @subpackage: mailman
  * -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 ?>
 
 <table cellspacing="8">

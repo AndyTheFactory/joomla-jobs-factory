@@ -12,7 +12,7 @@
  * @package   : thefactory
  * @subpackage: payments
  *            -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 ?>
 
 <div class="box_balance_info">

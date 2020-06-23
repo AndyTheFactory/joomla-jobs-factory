@@ -11,7 +11,7 @@
  * @package   : thefactory
  * @subpackage: config
  * -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 $fieldsets = JTheFactoryConfigHelper::getFieldsets($this->formxml, $this->currentgroup->name);
 //fieldsets are XML Elements , not JFieldsets
 ?>

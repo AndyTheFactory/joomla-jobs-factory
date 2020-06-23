@@ -11,7 +11,7 @@
  * @subpackage: Pay per contact
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 class JobsPricingViewContactConfig extends JViewLegacy
 {

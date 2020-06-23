@@ -13,7 +13,7 @@
  * @subpackage: smarty
  *            -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 /**
  * Class JTheFactorySmarty

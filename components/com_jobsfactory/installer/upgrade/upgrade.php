@@ -10,7 +10,7 @@
  * @package: thefactory
  * @subpackage: installer
  * -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 
 class JTheFactoryUpgrade
 {

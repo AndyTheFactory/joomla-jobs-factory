@@ -11,7 +11,7 @@
  * @package   : thefactory
  * @subpackage: category
  * -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 
 JTheFactoryAdminHelper::renderSidebar();
 ?>

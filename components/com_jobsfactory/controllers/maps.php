@@ -11,7 +11,7 @@
  * @subpackage: Googlemaps
  * -------------------------------------------------------------------------*/
 
-defined('_JEXEC') or die('Restricted access');
+
 
 class JJobsfactoryControllerMaps extends JControllerLegacy
 {

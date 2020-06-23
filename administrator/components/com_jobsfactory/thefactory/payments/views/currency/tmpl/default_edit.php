@@ -12,7 +12,7 @@
  * @package   : thefactory
  * @subpackage: payments
  *            -------------------------------------------------------------------------*/
-defined('_JEXEC') or die('Restricted access');
+
 JTheFactoryAdminHelper::renderSidebar();
 JHtml::_('bootstrap.popover');
 JHTML::_('behavior.formvalidation');
