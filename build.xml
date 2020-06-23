@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project name="Jobs Factory build script" default="build" basedir=".">
+    <import file="/build/build.xml"/>
+
+    <target name="build_component.hook" hidden="true">
+        <delete file="${cfg.destination.component}/options.php" />
+    </target>
+</project>

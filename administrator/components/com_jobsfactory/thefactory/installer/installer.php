@@ -419,50 +419,56 @@ class TheFactoryInstaller
         }
 
         $update_class = $this->_sourcepath . '/upgrade/upgrade.php';
+
         if (JFile::exists($update_class)) {
             require_once($this->_sourcepath . '/upgrade/upgrade.php');
             JTheFactoryUpgrade::upgrade($this->versionprevious);
         }
 
         $update_sql = $this->_sourcepath . '/upgrade/upgrade_all.sql';
-        if (JFile::exists($update_sql)) $this->AddSQLFromFile($update_sql);
+
+        if (JFile::exists($update_sql)) {
+            $this->AddSQLFromFile($update_sql);
+        }
 
         // Get all sql upgrade files
         $upgradeSqlFiles = JFolder::files($this->_sourcepath . '/upgrade/', '.sql');
-        // Identify previous version for upgrade sql file in the array files
-        $versionPreviousSqlFile = 'upgrade_' . $this->versionprevious . '.sql';
-        $kVersionPreviousSqlFile = (int)array_search($versionPreviousSqlFile, $upgradeSqlFiles);
 
-        // Do sql upgrade only if installed version is not the same with that we want to install
-        if (version_compare($this->version, $this->versionprevious, '>')) {
-            // Upgrade only from files start with the previous version (installed)
-            //  - ignoring older ones
-            //  - including all intermediary upgrading sql files
-            $upgradeStartWith = array_slice($upgradeSqlFiles, $kVersionPreviousSqlFile, count($upgradeSqlFiles));
+        foreach ($upgradeSqlFiles as $upgradeSqlFile) {
+            $sqlVersion = str_replace(['upgrade_', '.sql'], '', $upgradeSqlFile);
 
-            foreach ($upgradeStartWith as $sqlFile) {
-                $this->AddSQLFromFile('upgrade/' . $sqlFile);
+            if (version_compare($this->versionprevious, $sqlVersion, '>=')) {
+                continue;
             }
+
+            $this->AddSQLFromFile('upgrade/' . $upgradeSqlFile);
         }
 
         //Install SQL
         if (count($this->SQL)) {
             foreach ($this->SQL as $sql) {
                 // Don't run empty string as query; it trigger 500 error
-                if (!trim($sql)) continue;
+                if (!trim($sql)) {
+                    continue;
+                }
 
                 $db->setQuery($sql);
-                if (!$db->execute()) $this->errors[] = $db->getErrorMsg();
+
+                if (!$db->execute()) {
+                    $this->errors[] = $db->getErrorMsg();
+                }
             }
         }
 
         if ($this->message) {
             $this->extension_message[] = "<table width='100%'>";
+
             foreach ($this->message as $message) {
                 $this->extension_message[] = "<tr>";
                 $this->extension_message[] = "<td><div>{$message}</div></td>";
                 $this->extension_message[] = "</tr>";
             }
+
             $this->extension_message[] = "</table>";
         }
     }
@@ -475,7 +481,11 @@ class TheFactoryInstaller
     public function AddSQLFromFile($filename)
     {
         $filename = $this->_sourcepath . "/$filename";
-        if (!file_exists($filename)) return;
+
+        if (!file_exists($filename)) {
+            return;
+        }
+
         $contents = fread(fopen($filename, 'r'), filesize($filename));
 
         $db = JFactory::getDbo();

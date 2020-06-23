@@ -20,7 +20,7 @@
         </server>
     </updateservers>
     <files>
-        <file type="component" id="com_jobsfactory">jobsfactory_2.0.5.zip</file>
+        <file type="component" id="com_jobsfactory">jobsfactory.zip</file>
         <file type="module" id="mod_jobsfactory_featured" client="site">mod_jobsfactory_featured.zip</file>
         <file type="module" id="mod_jobsfactory_filters" client="site">mod_jobsfactory_filters.zip</file>
         <file type="module" id="mod_jobsfactory_latest" client="site">mod_jobsfactory_latest.zip</file>
