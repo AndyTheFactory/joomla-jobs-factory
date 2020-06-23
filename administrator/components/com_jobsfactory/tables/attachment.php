@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class TableAttachment extends JTable
 {
 

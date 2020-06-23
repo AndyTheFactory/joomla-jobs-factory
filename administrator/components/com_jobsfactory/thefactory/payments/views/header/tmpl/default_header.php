@@ -1,6 +1,5 @@
 <?php
 
-
 $app = JFactory::getApplication();
 $doc = JFactory::getDocument();
 

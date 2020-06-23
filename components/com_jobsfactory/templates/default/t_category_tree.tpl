@@ -22,11 +22,14 @@
                         <img src="{$IMAGE_ROOT}f_watchlist_0.png" border="0" alt=""
                              title="{'COM_JOBS_REMOVE_FROM_FAVORITESLIST'|translate}"/>
 
+
 {else}
+
 
                         <img src="{$IMAGE_ROOT}f_watchlist_1.png" border="0" alt=""
                              title="{'COM_JOBS_add_to_watchlist'|translate}"/>
                     {/if}</a>
+
 
 {if $isCompany}
                     <a href="{$category->link_new_listing}"><img src="{$IMAGE_ROOT}new_listing.png" border="0"

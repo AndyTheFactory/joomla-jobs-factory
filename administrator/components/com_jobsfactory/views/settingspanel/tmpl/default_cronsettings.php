@@ -1,6 +1,6 @@
 <?php
 
- ?>
+?>
 
 <h1>Setting up CRON for Jobs Factory</h1>
 

@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class modJobsCategoryTreeHelper
 {
     static function getCategories($categoryID = 0)

@@ -1,6 +1,5 @@
 <?php
 
-
 $fieldsets = JTheFactoryConfigHelper::getFieldsets($this->formxml, $this->currentgroup->name);
 //fieldsets are XML Elements , not JFieldsets
 ?>

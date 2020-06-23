@@ -1,7 +1,5 @@
 <?php
 
-
-
 JHtml::_('behavior.framework', true);
 JHtml::_('bootstrap.tooltip');
 JHtml::_('behavior.multiselect');

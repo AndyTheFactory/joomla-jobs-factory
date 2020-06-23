@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class jobsViewSearch extends JobsSmartyView
 {
 

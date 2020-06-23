@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JTheFactoryEventSettings extends JTheFactoryEvents
 {
     function onDisplaySettings($form, $groups, $data)

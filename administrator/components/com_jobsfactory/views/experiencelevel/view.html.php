@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JJobsfactoryAdminViewExperiencelevel extends JViewLegacy
 {
     function display($tpl = null)

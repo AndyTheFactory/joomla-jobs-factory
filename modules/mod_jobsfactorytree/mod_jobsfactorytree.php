@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 if (!defined('DS')) define('DS', DIRECTORY_SEPARATOR);
 
 $show_counter = (int)$params->get('category_counter', 0);

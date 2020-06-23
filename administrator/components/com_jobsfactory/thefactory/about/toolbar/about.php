@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JTheFactoryAboutToolbar
 {
     static function display($task = NULL)

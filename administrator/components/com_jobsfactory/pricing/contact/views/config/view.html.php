@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JobsPricingViewContactConfig extends JViewLegacy
 {
     function display($tpl = null)

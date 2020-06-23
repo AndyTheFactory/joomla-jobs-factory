@@ -1,7 +1,5 @@
 <?php
 
-
-
 abstract class JHTMLJobtype
 {
     static function selectlist($name = 'job_type', $attributes = '', $defaultvalue = null)

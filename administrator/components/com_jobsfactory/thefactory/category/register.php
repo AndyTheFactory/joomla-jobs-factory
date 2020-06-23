@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JTheFactoryCategoryRegister
 {
     static function registerModule($app = null)

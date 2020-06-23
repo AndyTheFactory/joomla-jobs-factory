@@ -1,6 +1,5 @@
 <?php
 
-
 JTheFactoryAdminHelper::renderSidebar();
 ?>
 <div id="j-main-container" class="span10">

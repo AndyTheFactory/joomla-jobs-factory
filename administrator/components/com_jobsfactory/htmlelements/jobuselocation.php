@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 abstract class JHTMLJobuselocation
 {
     static function selectlist($name = 'use_location', $attributes = '', $defaultvalue = null)

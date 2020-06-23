@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 abstract class JHTMLJobgender
 {
     static function selectlist($name = 'gender', $attributes = '', $defaultvalue = null)

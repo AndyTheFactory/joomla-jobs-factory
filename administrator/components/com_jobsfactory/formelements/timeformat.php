@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 jimport('joomla.form.formfield');
 
 class JFormFieldTimeFormat extends JFormField

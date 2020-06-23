@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 if (!defined('DS')) define('DS', DIRECTORY_SEPARATOR);
 
 // TODO remove completely if nothing breaks.

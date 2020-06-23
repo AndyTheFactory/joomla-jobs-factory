@@ -1,6 +1,6 @@
 <?php
 
- ?>
+?>
 
 <table width="100%">
     <?php

@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class TableJobs extends FactoryFieldsTbl
 {
     var $id;

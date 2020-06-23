@@ -1,7 +1,5 @@
 <?php
 
-
-
 abstract class JHtmlFactoryLocation
 {
     static function select($inputname, $html_attribs = '', $selectedloc = null, $include_disabled = false, $parents_disabled = false, $include_empty_opt = false, $empty_opt_label = null)

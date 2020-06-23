@@ -1,7 +1,5 @@
 <?php
 
-
-
 class JTheFactoryJobtypeHelper
 {
     function addJSLanguageStrings()

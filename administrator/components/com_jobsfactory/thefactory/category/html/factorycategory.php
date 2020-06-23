@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 abstract class JHtmlFactoryCategory
 {
     /**

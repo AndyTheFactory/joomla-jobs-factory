@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 JHtml::_('behavior.calendar');
 JHtml::_('bootstrap.tooltip');
 

@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JobsHelperCaptcha
 {
     public static function init_captcha()

@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 jimport('joomla.application.component.model');
 
 use Joomla\Registry\Registry as JRegistry;

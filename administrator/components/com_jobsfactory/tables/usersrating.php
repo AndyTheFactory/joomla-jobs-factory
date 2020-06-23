@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class TableUsersRating extends FactoryFieldsTbl
 {
     var $id;

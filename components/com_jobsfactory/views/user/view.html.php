@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class jobsViewUser extends JobsSmartyView
 {
     protected $page_title;

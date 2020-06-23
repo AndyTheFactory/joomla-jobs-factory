@@ -1,7 +1,5 @@
 <?php
 
-
-
 abstract class JHTMLExperiencelevel
 {
     static function selectlist($name = 'experience_level', $attributes = '', $defaultvalue = null)

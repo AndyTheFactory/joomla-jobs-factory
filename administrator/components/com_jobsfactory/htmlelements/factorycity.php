@@ -1,7 +1,5 @@
 <?php
 
-
-
 abstract class JHtmlFactoryCity
 {
     static function select($inputname, $html_attribs = '', $selectedcity = null, $include_disabled = false, $parents_disabled = false, $include_empty_opt = false, $empty_opt_label = null)

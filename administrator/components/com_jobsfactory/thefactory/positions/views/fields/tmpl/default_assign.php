@@ -1,6 +1,5 @@
 <?php
 
-
 ?>
 
 <h2><?php echo JText::_("FACTORY_ASSIGN_FIELDS_TO_SPECIFIC_POSITION"); ?> </h2>

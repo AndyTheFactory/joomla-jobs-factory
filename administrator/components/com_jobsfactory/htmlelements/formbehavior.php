@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 /**
  * Utility class for form related behaviors
  * Override for JHtmlFormbehavior defined in Joomla library

@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JJobsfactoryAdminControllerImportexport extends JControllerLegacy
 {
 

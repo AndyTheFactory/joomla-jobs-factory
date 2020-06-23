@@ -1,7 +1,5 @@
 <?php
 
-
-
 class JJobsfactoryAdminControllerStudieslevel extends JControllerLegacy
 {
 

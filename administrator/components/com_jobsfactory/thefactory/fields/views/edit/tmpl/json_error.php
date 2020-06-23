@@ -1,7 +1,5 @@
 <?php
 
-
-
 $result = new stdClass();
 $result->result = 0;
 $result->errorText = $this->message;

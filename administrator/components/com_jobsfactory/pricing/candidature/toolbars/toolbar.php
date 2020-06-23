@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JobsFactoryAdminCandidatureToolbar
 {
     static function display($task = null)

@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 $pathSegments = explode(DIRECTORY_SEPARATOR, __DIR__);
 $compName = '';
 foreach ($pathSegments as $k => $dir) {

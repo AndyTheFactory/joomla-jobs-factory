@@ -1,7 +1,5 @@
 <?php
 
-
-
 use Joomla\Registry\Registry as JRegistry;
 
 $doc = JFactory::getDocument();

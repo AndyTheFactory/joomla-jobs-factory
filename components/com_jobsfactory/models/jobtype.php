@@ -1,8 +1,6 @@
 <?php
 
-
 // No direct access.
-
 
 jimport('joomla.application.component.model');
 

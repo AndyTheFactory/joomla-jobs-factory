@@ -1,6 +1,6 @@
 <?php
 
- ?>
+?>
 
 <div id="cpanel" class="row-fluid">
     <div class='well well-small'>

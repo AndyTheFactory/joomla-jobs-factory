@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JobsHelperView
 {
     public static function prepareCategoryTree(&$categories, $task = 'categories')

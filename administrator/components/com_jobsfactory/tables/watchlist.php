@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class TableWatchlist extends JTable
 {
     var $id;

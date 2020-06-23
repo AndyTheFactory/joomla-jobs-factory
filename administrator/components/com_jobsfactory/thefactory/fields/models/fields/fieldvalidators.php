@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 JFormHelper::loadFieldClass('list');
 
 class JFormFieldFieldValidators extends JFormFieldList

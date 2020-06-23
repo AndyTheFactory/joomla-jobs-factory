@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 switch ($task) {
     case 'importexport':
         JToolBarHelper::title(JText::_('COM_JOBS_JOBSFACTORY') . ': <small><small>[ ' . JText::_('COM_JOBS_IMPORT__EXPORT_JOBS') . ' ]</small></small>', 'categories.png');

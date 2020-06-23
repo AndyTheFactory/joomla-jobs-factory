@@ -1,6 +1,6 @@
 <?php
 
- ?>
+?>
 
 <form action="index.php" method="get" name="mod_jobsForm">
     <input type="hidden" name="task" value="showSearchResults"/>

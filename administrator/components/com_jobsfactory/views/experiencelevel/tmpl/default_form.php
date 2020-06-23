@@ -1,6 +1,6 @@
 <?php
 
- ?>
+?>
 
 <?php
 JHtml::_('bootstrap.tooltip');

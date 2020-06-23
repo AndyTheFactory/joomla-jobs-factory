@@ -1,6 +1,5 @@
 <?php
 
-
 /**
  * @license    http://opensource.org/licenses/bsd-license.php New BSD License
  * This is only meant for PHP 5 to get rid of certain strict warning

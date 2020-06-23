@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JJobsfactoryAdminControllerLocation extends JControllerLegacy
 {
 

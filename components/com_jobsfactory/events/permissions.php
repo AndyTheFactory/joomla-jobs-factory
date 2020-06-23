@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JTheFactoryEventPermissions extends JTheFactoryEvents
 {
     function onBeforeExecuteTask(&$stopexecution)

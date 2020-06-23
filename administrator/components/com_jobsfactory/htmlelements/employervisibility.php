@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 abstract class JHTMLEmployervisibility
 {
     static function selectlist($name = 'employer_visibility', $attributes = '', $defaultvalue = null)

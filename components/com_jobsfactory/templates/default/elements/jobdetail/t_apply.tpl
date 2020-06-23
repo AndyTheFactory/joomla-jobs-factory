@@ -29,7 +29,9 @@
                                         <input type="checkbox" class="inputbox" name="agreement"
                                                value="1" {$disable_apps} />
 
+
 {'COM_JOBS_AGREE'|translate}
+
 
                                         <a href="javascript: void(0);"
                                            onclick="window.open('{$links->getTermsAndConditionsRoute()}','messwindow','location=1,status=1,scrollbars=1,width=500,height=500')"

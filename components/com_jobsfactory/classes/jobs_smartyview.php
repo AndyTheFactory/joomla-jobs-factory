@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JobsSmartyView extends JTheFactorySmartyView
 {
     function __construct()

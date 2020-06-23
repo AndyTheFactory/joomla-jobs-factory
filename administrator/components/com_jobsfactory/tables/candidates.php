@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class TableCandidates extends JTable
 {
     var $id = null;

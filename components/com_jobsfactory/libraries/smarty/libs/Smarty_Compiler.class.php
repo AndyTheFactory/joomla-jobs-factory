@@ -1,6 +1,5 @@
 <?php
 
-
 /**
  * Project:     Smarty: the PHP compiling template engine
  * File:        Smarty_Compiler.class.php

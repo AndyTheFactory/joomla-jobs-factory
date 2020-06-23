@@ -1,6 +1,5 @@
 <?php
 
-
 jimport('joomla.form.formfield');
 
 /**

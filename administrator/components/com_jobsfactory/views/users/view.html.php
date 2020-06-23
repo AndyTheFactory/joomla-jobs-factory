@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JJobsfactoryAdminViewUsers extends JViewLegacy
 {
     function display($tpl = null)

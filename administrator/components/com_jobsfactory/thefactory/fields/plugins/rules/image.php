@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 /**
  * Class Form Validate Rule for Images
  */

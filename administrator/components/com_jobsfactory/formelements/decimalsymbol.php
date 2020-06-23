@@ -1,7 +1,5 @@
 <?php
 
-
-
 jimport('joomla.form.formfield');
 
 class JFormFieldDecimalSymbol extends JFormField

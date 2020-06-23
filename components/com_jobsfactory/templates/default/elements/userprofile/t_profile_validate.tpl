@@ -254,16 +254,16 @@
     var coord1 = el1.target ? $(el1.target).getCoordinates() : el1.getCoordinates();
     if (coord.right
     <coord1.right
-    )
-    coord=coord1;
-    }
-    });
-    }
+            )
+            coord=coord1;
+            }
+            });
+            }
 
-    }
-    if(!obj.element ) {
-    var pos = coord.right;
-    var options = {
+            }
+            if(!obj.element ) {
+            var pos=coord.right;
+            var options={
     'opacity':0,
     'position' : 'absolute',
     'float' : 'left',

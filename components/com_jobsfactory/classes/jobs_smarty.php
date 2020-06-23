@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JobsSmarty extends JTheFactorySmarty
 {
     function __construct()

@@ -1,7 +1,5 @@
 <?php
 
-
-
 abstract class JHTMLStudieslevel
 {
     static function selectlist($name = 'study_level', $attributes = '', $defaultvalue = null)

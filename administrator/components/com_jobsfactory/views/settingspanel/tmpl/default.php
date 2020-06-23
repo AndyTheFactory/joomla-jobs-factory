@@ -1,6 +1,6 @@
 <?php
 
- ?>
+?>
 <?php
 $doc = JFactory::getDocument();
 $doc->addStyleDeclaration("

@@ -1,7 +1,5 @@
 <?php
 
-
-
 class JTheFactoryUpgrade
 {
     function upgrade($oldversion)

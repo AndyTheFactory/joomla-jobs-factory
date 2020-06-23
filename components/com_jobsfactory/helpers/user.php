@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 //class JobsHelperUser {
 class JobsHelperUser
 {

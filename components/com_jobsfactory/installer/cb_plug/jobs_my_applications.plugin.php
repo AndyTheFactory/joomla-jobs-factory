@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 JLoader::register('jobsCbTabHandler', JPATH_SITE . '/components/com_jobsfactory/helpers/cb/plgtabhandler.php');
 
 if (!defined('DS')) {

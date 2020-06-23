@@ -1,6 +1,5 @@
 <?php
 
-
 // Access the file from Joomla environment
 
 // Include front price filter definition

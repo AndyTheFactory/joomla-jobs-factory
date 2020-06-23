@@ -1,6 +1,5 @@
 <?php
 
-
 ?>
 
 <div id="cpanel">

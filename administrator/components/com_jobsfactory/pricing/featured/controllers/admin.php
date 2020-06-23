@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JjobsfactoryAdminFeaturedController extends JControllerLegacy
 {
     var $name = 'AdminFeatured';

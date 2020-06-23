@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JTheFactoryEventPrice_Featured extends JTheFactoryEvents
 {
     function getContext()

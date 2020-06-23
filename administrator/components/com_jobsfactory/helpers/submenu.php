@@ -1,7 +1,5 @@
 <?php
 
-
-
 class JobsFactorySubmenu
 {
     static function subMenuEditJobtype($vName)

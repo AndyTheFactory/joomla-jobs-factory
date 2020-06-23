@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 if (file_exists(JPATH_COMPONENT_ADMINISTRATOR . DS . 'helpers' . DS . 'submenu.php'))
     require JPATH_COMPONENT_ADMINISTRATOR . DS . 'helpers' . DS . 'submenu.php';
 

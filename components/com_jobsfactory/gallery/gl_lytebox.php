@@ -1,7 +1,5 @@
 <?php
 
-
-
 require_once(dirname(__FILE__) . DS . "gallery.php");
 
 class gl_lytebox extends TheFactoryGalleryObject

@@ -1,8 +1,6 @@
 <?php
 
-
 // Access the file from Joomla environment
-
 
 /**
  * Class JTheFactoryEventAddHelpingButton

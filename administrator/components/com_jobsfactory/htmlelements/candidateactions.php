@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 abstract class JHTMLCandidateactions
 {
     static function selectlist($name = 'action', $attributes = '', $defaultvalue = null)

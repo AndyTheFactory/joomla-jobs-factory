@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class TableFieldsAssoc extends JTable
 {
     var $id;

@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 abstract class JHTMLCountry
 {
     static function selectlist($name = 'country', $attributes = '', $defaultvalue = null, $only_existing_users = false)

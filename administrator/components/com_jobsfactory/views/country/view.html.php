@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JJobsfactoryAdminViewCountry extends JViewLegacy
 {
     function display($tpl = null)

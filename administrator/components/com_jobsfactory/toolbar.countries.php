@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 JHtmlSidebar::addEntry(
     JText::_('COM_JOBS_SETTINGS'),
     'index.php?option=com_jobsfactory&task=settingsmanager',

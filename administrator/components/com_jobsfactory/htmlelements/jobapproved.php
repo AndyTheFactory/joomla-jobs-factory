@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 abstract class JHTMLJobApproved
 {
     static function selectlist($name = 'filter_approved', $attributes = '', $defaultvalue = null)

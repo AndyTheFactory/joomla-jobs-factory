@@ -1,7 +1,5 @@
 <?php
 
-
-
 class pkg_jobsfactoryInstallerScript
 {
 

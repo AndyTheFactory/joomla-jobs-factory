@@ -1,7 +1,5 @@
 <?php
 
-
-
 class TheFactoryJobsfactoryInstaller extends TheFactoryInstaller
 {
 

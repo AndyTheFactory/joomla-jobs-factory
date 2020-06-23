@@ -1,6 +1,5 @@
 <?php
 
-
 ?>
 
 <table cellspacing="8">

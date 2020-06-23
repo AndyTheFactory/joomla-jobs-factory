@@ -1,9 +1,5 @@
 <?php
 
-
-
-
-
 JLoader::register('BlogFactoryDataProviderInterface', JPATH_SITE . '/components/com_blogfactory/helpers/dataprovider.php');
 JLoader::register('BlogFactoryDataProvider', JPATH_SITE . '/components/com_blogfactory/helpers/dataprovider.php');
 

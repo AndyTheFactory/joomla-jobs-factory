@@ -1,6 +1,5 @@
 <?php
 
-
 ?>
 
 <h2><?php echo JText::_('FACTORY_INSTALLED_PLUGINS'); ?></h2>

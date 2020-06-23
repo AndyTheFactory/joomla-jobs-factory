@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JJobsfactoryControllerUser extends JControllerLegacy
 {
     var $_name = 'jobs';

@@ -1,6 +1,6 @@
 <?php
 
- ?>
+?>
 
 <div class="bidsCloudModule">
     <?php

@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JTheFactoryEventPrice_Listing extends JTheFactoryEvents
 {
     /**

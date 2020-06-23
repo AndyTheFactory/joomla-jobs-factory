@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class TableLog extends JTable
 {
     var $id;

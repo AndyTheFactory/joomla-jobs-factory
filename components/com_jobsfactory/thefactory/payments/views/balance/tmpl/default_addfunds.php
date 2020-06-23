@@ -1,6 +1,5 @@
 <?php
 
-
 ?>
 
 <h1><?php echo JText::_("FACTORY_ADD_FUNDS_TO_YOUR_ACCOUNT"); ?></h1>

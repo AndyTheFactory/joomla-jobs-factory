@@ -1,6 +1,5 @@
 <?php
 
-
 $doc = JFactory::getDocument();
 $doc->addStyleDeclaration("
 		.adminlist td:nth-child(odd){

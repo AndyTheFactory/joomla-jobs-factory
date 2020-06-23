@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 abstract class JHTMLJobsUser
 {
     static function selectlist($name = 'userid', $attributes = '', $defaultvalue = null)

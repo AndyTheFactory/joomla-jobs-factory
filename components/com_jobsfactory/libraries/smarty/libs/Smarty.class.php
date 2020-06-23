@@ -1,6 +1,5 @@
 <?php
 
-
 /**
  * Project:     Smarty: the PHP compiling template engine
  * File:        Smarty.class.php
@@ -1902,8 +1901,6 @@ class Smarty
 
         return $_ret;
     }
-
-
 
     function _smarty_include($params)
     {

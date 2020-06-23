@@ -1,6 +1,5 @@
 <?php
 
-
 ?>
 <form name="adminForm" id="adminForm" action="<?php echo JRoute::_('index.php?option=com_jobsfactory'); ?>"
       method="post">

@@ -1,7 +1,5 @@
 <?php
 
-
-
 require_once(realpath(dirname(__FILE__) . '/../../../classes/gateways.php'));
 
 use Joomla\Registry\Registry as JRegistry;

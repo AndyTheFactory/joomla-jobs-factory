@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class TableCountry extends JTable
 {
     var $id;

@@ -1,7 +1,5 @@
 <?php
 
-
-
 /**
  * defined constants
  *         APP_EXTENSION  - Extension name with com_

@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 jimport('joomla.application.component.view');
 
 class JJobsfactoryAdminViewDashboard extends JViewLegacy

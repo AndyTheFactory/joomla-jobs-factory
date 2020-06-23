@@ -1,7 +1,5 @@
 <?php
 
-
-
 abstract class TheFactoryGalleryObject extends JObject
 {
     var $imagelist = [];

@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 /**
  *
  * Table to extend for other tables that accept custom fields

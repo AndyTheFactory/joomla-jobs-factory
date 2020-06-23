@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 if (!defined('DS')) define('DS', DIRECTORY_SEPARATOR);
 if (!defined('APP_EXTENSION')) define('APP_EXTENSION', 'com_jobsfactory');
 

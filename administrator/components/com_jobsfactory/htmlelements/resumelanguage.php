@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 abstract class JHTMLResumelanguage
 {
     static function selectlist($name = 'resume_language', $attributes = '', $defaultvalue = null)

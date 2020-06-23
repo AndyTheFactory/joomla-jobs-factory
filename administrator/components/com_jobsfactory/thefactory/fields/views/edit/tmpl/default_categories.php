@@ -1,6 +1,5 @@
 <?php
 
-
 $doc = JFactory::getDocument();
 $doc->addScriptDeclaration("
     jQuery('#button_select_all').click(

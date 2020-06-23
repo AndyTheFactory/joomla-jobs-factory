@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class TableUserExperience extends JTable
 {
     var $id;

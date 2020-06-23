@@ -1,6 +1,6 @@
 <?php
 
- ?>
+?>
 
 <!--<form action="index.php" method="get" name="mod_jobsForm" >-->
 <form action="index.php?option=com_jobsfactory" method="post" name="mod_jobsForm" class="form-inline">

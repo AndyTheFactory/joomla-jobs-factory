@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JTheFactoryViewPaymentsOrders extends JTheFactoryView
 {
     public function display($tpl = NULL)

@@ -1,6 +1,5 @@
 <?php
 
-
 ?>
 
 <div class="box_balance_info">

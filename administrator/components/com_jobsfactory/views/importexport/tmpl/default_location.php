@@ -1,6 +1,6 @@
 <?php
 
- ?>
+?>
 
 <div id="cpanel" class='well well-small'>
     <div class='well well-small'>

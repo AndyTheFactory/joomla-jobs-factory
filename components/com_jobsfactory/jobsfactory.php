@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 jimport('joomla.application.component.controller');
 require_once('defines.php');
 

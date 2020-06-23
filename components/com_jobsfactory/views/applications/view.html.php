@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class jobsViewApplications extends JobsSmartyView
 {
     function display($tmpl = null)

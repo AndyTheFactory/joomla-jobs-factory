@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 jimport('joomla.html.parameter');
 
 /**

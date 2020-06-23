@@ -16,7 +16,9 @@
                     {if $company->picture}
                         <img src="{$COMPANY_PICTURES}/resize_{$company->picture}" width="100"/>
 
+
 {else}
+
 
                         <img src="{$IMAGE_ROOT}/user/logo.png" width="80"/>
                     {/if}

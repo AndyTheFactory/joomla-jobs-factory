@@ -1,6 +1,5 @@
 <?php
 
-
 JHtml::_('behavior.tooltip');
 
 $fields = $this->form->getFieldset((string)$this->currentfieldset->attributes()->name);

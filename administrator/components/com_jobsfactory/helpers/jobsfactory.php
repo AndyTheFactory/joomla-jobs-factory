@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JobsHelper
 {
     public static $extension = 'com_jobsfactory';

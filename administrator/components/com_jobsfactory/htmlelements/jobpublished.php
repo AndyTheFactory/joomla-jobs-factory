@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 abstract class JHTMLJobpublished
 {
     static function selectlist($name = 'published', $attributes = '', $defaultvalue = null)

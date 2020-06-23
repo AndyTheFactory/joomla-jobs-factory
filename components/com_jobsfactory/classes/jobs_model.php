@@ -1,7 +1,5 @@
 <?php
 
-
-
 jimport('joomla.application.component.model');
 
 abstract class jobsModelGeneric extends JTheFactoryListModel

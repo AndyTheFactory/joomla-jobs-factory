@@ -1,7 +1,5 @@
 <?php
 
-
-
 JTheFactoryAdminHelper::renderSidebar();
 ?>
 <form name="adminForm" id="adminForm" method="post" action="index.php">

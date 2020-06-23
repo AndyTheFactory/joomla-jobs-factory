@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JTableComission extends JTable
 {
     var $id = null;

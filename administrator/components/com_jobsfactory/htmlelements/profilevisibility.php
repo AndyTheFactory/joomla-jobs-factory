@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 abstract class JHTMLProfilevisibility
 {
     static function selectlist($name = 'isVisible', $attributes = '', $defaultvalue = null)

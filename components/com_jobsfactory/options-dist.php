@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JobsfactoryConfig
 {
     public $employervisibility_enable = '1';

@@ -1,7 +1,5 @@
 <?php
 
-
-
 class JTheFactoryExperiencelevelHelper
 {
     function addJSLanguageStrings()

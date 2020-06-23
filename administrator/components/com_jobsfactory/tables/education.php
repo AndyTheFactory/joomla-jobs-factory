@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class TableEducation extends JTable
 {
     var $id;

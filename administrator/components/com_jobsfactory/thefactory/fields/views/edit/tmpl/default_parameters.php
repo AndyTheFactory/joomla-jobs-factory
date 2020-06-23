@@ -1,6 +1,5 @@
 <?php
 
-
 ?>
 
 <div id="cfield_parameters">

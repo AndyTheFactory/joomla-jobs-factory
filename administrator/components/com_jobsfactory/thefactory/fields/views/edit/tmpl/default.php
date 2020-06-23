@@ -1,6 +1,5 @@
 <?php
 
-
 JHTML::_('behavior.framework');
 JHTML::_('behavior.tooltip');
 // Is not used anymore because break the js fields script

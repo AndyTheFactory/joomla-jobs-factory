@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 jimport('joomla.application.component.model');
 
 class JJobsfactoryAdminControllerCity extends JControllerLegacy

@@ -1,7 +1,5 @@
 <?php
 
-
-
 class JFormFieldFieldCategories extends JFormField
 {
     protected $type = 'FieldCategories';

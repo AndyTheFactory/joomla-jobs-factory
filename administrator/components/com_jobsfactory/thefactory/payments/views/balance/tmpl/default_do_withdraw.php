@@ -2,7 +2,6 @@
 
 // Access the file from Joomla environment
 
-
 JTheFactoryAdminHelper::renderSidebar();
 ?>
 

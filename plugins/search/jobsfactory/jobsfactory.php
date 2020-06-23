@@ -1,7 +1,5 @@
 <?php
 
-
-
 if (!defined('DS')) define('DS', DIRECTORY_SEPARATOR);
 
 class plgSearchJobsfactory extends JPlugin

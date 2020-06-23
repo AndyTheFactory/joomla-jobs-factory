@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class TableLocation extends JTable
 {
     var $id = null;

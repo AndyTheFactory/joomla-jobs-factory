@@ -1,7 +1,5 @@
 <?php
 
-
-
 class JTheFactoryLocationHelper
 {
     function getFirstSpaces($string)

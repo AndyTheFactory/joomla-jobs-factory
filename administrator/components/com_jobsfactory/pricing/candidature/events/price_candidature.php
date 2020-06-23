@@ -1,7 +1,5 @@
 <?php
 
-
-
 class JTheFactoryEventPrice_Candidature extends JTheFactoryEvents
 {
     function onBeforeDisplay($task, $smarty)

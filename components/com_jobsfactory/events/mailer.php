@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JTheFactoryEventMailer extends JTheFactoryEvents
 {
     function onAfterCancelJob($job)

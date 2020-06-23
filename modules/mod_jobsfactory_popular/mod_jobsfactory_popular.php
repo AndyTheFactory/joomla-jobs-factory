@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 if (!defined('DS')) define('DS', DIRECTORY_SEPARATOR);
 $module_type = $params->get("type_display");
 $nr_jobs = $params->get("nr_jobs_displayed", 5);

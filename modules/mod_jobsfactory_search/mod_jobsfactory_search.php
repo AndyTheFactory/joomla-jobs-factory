@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 if (!defined('DS')) define('DS', DIRECTORY_SEPARATOR);
 
 $search_in_description = $params->get("search_in_description", 0);

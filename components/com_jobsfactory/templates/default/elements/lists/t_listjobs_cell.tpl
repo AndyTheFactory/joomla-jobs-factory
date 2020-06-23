@@ -133,7 +133,9 @@
                             <span class="number">{$job->get('nr_applicants')}</span>
                         </a>
 
+
 {else}
+
 
                         <span class="number">{$job->get('nr_applicants')}</span>
                     {/if}

@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class TableReport_Jobs extends JTable
 {
     var $id;

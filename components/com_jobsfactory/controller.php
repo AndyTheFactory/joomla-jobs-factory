@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 // Check to ensure this file is included in Joomla!
 jimport('joomla.application.component.controller');
 

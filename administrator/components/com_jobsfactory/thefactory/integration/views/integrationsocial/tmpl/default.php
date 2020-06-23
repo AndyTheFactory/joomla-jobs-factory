@@ -1,7 +1,5 @@
 <?php
 
-
-
 JHtml::_('formbehavior.chosen', 'select');
 JTheFactoryAdminHelper::renderSidebar();
 ?>

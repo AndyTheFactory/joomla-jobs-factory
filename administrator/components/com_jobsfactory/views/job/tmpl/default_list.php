@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 JHtml::_('behavior.multiselect');
 if (!empty($this->sidebar)): ?>
     <div id="j-sidebar-container" class="span2">

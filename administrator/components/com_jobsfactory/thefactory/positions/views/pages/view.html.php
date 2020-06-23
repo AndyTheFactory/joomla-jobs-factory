@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JTheFactoryViewPositionsPages extends JTheFactoryView
 {
     function display($tpl = null)

@@ -1,7 +1,5 @@
 <?php
 
-
-
 $doc = JFactory::getDocument();
 JHtml::_('jquery.framework');
 

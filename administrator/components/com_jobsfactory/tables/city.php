@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class TableCity extends JTable
 {
     var $id = null;

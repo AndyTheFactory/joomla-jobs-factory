@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 /**
  * Class FieldType_inputBox
  */

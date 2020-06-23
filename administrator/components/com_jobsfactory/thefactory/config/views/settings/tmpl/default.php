@@ -1,6 +1,5 @@
 <?php
 
-
 JHtml::_("behavior.tooltip");
 JHtml::_("behavior.modal");
 JHtml::_('formbehavior.chosen', 'select');

@@ -1,7 +1,5 @@
 <?php
 
-
-
 $document = JFactory::getDocument();
 $js = '(function(d, s, id) {
           var js, fjs = d.getElementsByTagName(s)[0];

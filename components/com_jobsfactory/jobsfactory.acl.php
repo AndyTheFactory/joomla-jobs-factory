@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JobsACL
 {
     /* Unmapped tasks are considered Allowed for all */

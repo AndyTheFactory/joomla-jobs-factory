@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JTheFactoryEventPrice_Comission extends JTheFactoryEvents
 {
     function onBeforeDisplay($task, $smarty)

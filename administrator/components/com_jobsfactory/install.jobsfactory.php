@@ -1,7 +1,5 @@
 <?php
 
-
-
 defined('DS') || define('DS', DIRECTORY_SEPARATOR);
 
 class com_jobsfactoryInstallerScript

@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JobsHelperJob
 {
     static function getOrderItemsForJob($jobid, $itemname = null)

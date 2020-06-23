@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class TableMessages extends JTable
 {
     var $id;

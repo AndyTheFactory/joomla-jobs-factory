@@ -2,7 +2,6 @@
 
 // No direct access.
 
-
 jimport('joomla.application.component.model');
 
 //class JTheFactoryModelJobtype extends JModelLegacy

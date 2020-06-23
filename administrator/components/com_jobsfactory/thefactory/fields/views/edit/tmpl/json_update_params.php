@@ -1,7 +1,5 @@
 <?php
 
-
-
 $result = new stdClass();
 $result->result = 1;
 $result->params = JHtml::_('customfields.fieldtype_params', $this->field_type->get('_params'), $this->get('paramvalues'));

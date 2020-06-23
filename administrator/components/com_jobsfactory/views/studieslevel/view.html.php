@@ -1,6 +1,5 @@
 <?php
 
-
 jimport('joomla.application.component.view');
 
 class JJobsfactoryAdminViewStudieslevel extends JViewLegacy

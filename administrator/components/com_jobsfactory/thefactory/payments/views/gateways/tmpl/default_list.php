@@ -1,7 +1,5 @@
 <?php
 
-
-
 JHtml::_('behavior.tooltip');
 JTheFactoryAdminHelper::renderSidebar();
 ?>

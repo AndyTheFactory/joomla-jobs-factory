@@ -189,12 +189,16 @@
                             {if $cfg->main_picture_require}
                                 <input type="checkbox" name="replace_my_file_element" value="1" checked="checked"/>
 
+
 {"COM_JOBS_REPLACE"|translate}
+
 
                                 <br/>
                                 <input class="inputbox" id="my_file_element" type="file" name="picture_0"/>
 
+
 {else}
+
 
                                 <input type="checkbox" name="delete_main_picture" id="my_file_element" value="1"/>
                                 {"COM_JOBS_DELETE"|translate}

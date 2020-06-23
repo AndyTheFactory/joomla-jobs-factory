@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 if (strpos($task, '.')) {
     $c = substr($task, 0, strpos($task, '.'));
     if (in_array($c, ['themes', 'fields', 'positions', 'mailman', 'pricing', 'gateways', 'currencies', 'location', 'city', 'category', 'integration']))

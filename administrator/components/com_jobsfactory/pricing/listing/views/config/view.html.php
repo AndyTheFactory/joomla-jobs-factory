@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 jimport('joomla.application.component.view');
 
 class JobsfactoryPricingViewListingConfig extends JViewLegacy

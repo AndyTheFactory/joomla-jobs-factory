@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 //class JobsHelper
 class JobsfactoryHelper
 {

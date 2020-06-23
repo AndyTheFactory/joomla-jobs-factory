@@ -1,6 +1,5 @@
 <?php
 
-
 JTheFactoryAdminHelper::renderSidebar();
 JHtml::_('bootstrap.popover');
 JHTML::_('behavior.formvalidation');

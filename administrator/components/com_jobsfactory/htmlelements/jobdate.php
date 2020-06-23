@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 abstract class JHTMLJobDate
 {
     static function calendar($isodate, $name, $attr = [], $idname)

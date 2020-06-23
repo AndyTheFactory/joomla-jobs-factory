@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JJobsfactoryControllerCrontask extends JControllerLegacy
 {
     var $_name = 'cronTask';

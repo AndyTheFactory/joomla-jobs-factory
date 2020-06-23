@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class jobsModelCompanies extends jobsModelGeneric
 {
     var $_name = 'Companies';

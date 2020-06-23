@@ -1,6 +1,5 @@
 <?php
 
-
 jimport('joomla.html.parameter');
 
 class JTheFactoryExperiencelevelTable extends JTable

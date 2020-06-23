@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JobsFactoryAdminContactToolbar
 {
     public static function display($task = null)

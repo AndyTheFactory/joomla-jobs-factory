@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JobsPricingViewComissionConfig extends JViewLegacy
 {
     function display($tpl = null)

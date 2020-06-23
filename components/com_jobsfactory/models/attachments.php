@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class attachmentsModelAttachments extends jobsModelGeneric
 {
     var $_name = 'Attachments';

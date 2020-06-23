@@ -1,6 +1,6 @@
 <?php
 
- ?>
+?>
 
 <table class="table table-striped">
     <tr>

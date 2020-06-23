@@ -1,7 +1,5 @@
 <?php
 
-
-
 /**
  * JTheFactoryController - ancestor for framework controllers
  *

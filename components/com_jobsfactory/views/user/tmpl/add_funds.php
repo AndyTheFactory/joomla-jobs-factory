@@ -1,4 +1,4 @@
 <?php
 
 // no direct access
- ?>
+?>

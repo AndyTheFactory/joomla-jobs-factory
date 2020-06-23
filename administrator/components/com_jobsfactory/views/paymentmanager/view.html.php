@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JJobsfactoryAdminViewPaymentManager extends JViewLegacy
 {
     function display($tpl = null)

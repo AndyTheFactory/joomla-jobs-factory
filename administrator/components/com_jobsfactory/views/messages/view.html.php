@@ -1,8 +1,5 @@
 <?php
 
-
-
-
 class JJobsfactoryAdminViewMessages extends JViewLegacy
 {
     function display($tpl = null)

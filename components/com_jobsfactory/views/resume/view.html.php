@@ -1,7 +1,5 @@
 <?php
 
-
-
 jimport('joomla.application.component.view');
 
 class jobsViewResume extends JobsSmartyView
