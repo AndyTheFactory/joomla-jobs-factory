@@ -149,7 +149,7 @@
 
 			/* DEFINES set up in Application ini file */
 			$defines = $this->getSection('defines');
-			if (count($defines))
+			if (is_countable($defines) && count($defines))
 				foreach ($defines as $const => $val)
 					if (!defined($const)) define($const, $val);
 

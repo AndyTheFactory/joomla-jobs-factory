@@ -254,25 +254,25 @@
 			}
 
 			//WHERE
-			if (count($this->where)) {
+			if (is_countable($this->where) && count($this->where)) {
 				$sqlQuery .= ' WHERE ' . $br;
 				$sqlQuery .= ' (' . implode(') AND' . $br . ' (', $this->where) . ') ' . $br;
 			}
 
 			//GROUP BY
-			if (count($this->group)) {
+			if (is_countable($this->group) && count($this->group)) {
 				$sqlQuery .= ' GROUP BY ' . $br;
 				$sqlQuery .= implode(', ', $this->group) . $br;
 			}
 
 			//HAVING
-			if (count($this->having)) {
+			if (is_countable($this->having) && count($this->having)) {
 				$sqlQuery .= ' HAVING ' . $br;
 				$sqlQuery .= implode(' AND ', $this->having) . $br;
 			}
 
 			//ORDER BY
-			if (count($this->order)) {
+			if (is_countable($this->order) && count($this->order)) {
 				$sqlQuery .= ' ORDER BY ' . $br;
 				$sqlQuery .= implode(', ', $this->order) . $br;
 			}

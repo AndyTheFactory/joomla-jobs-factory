@@ -142,7 +142,7 @@
             </div>
         </div>
 
-        {if $custom_fields_html|@count > 0}
+        {if $custom_fields_html}
         <div class = "row-fluid">
             <fieldset class="jobs_search">
                 <legend>{jtext text="COM_JOBS_CUSTOM_FIELDS"}</legend>

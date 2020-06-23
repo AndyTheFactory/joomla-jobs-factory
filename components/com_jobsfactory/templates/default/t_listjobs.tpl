@@ -61,7 +61,7 @@
        <td class="v_spacer_15" colspan="4">&nbsp;</td>
     </tr>
 
-  {if $job_rows|count}
+  {if $job_rows}
 	{section name=jobsloop loop=$job_rows}
 		{include file='elements/lists/t_listjobs_cell.tpl' job=`$job_rows[jobsloop]` index=`$smarty.section.jobsloop.rownum`}
 	{/section}
