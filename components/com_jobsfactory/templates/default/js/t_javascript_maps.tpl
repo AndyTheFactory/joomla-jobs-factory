@@ -1,4 +1,4 @@
-{import_js_file url="http://maps.googleapis.com/maps/api/js?key=`$cfg->google_key`&sensor=false"}
+{import_js_file url="https://maps.googleapis.com/maps/api/js?key=`$cfg->google_key`&sensor=false"}
 
 {import_js_block}
     var zoom = {$cfg->googlemap_default_zoom|default:"12"};

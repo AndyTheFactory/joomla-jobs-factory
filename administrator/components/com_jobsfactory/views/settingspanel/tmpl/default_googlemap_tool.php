@@ -4,7 +4,7 @@
 
 <?php
 $doc = JFactory::getDocument();
-$doc->addScript("http://maps.googleapis.com/maps/api/js?key={$this->cfg->google_key}&sensor=false");
+$doc->addScript("https://maps.googleapis.com/maps/api/js?key={$this->cfg->google_key}&sensor=false");
 $doc->addScriptDeclaration("
         window.addEvent('domready', function(){load_gmaps(); } ); 
         var map; 

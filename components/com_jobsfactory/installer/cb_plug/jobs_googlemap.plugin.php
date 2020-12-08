@@ -75,7 +75,7 @@ class getjobsmymap extends jobsCbTabHandler
             $draggable = "false";
 
         $doc = JFactory::getDocument();
-        $doc->addScript("http://maps.googleapis.com/maps/api/js?key={$cfg->google_key}&sensor=false");
+        $doc->addScript("https://maps.googleapis.com/maps/api/js?key={$cfg->google_key}&sensor=false");
         $script = "
             window.addEvent('domready', function(){load_gmaps(); } ); 
             var map; 
