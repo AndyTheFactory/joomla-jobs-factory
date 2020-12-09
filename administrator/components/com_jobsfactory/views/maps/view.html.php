@@ -12,7 +12,7 @@ class JJobsfactoryAdminViewMaps extends JViewLegacy
         $cfg = JTheFactoryHelper::getConfig();
 
         if ($cfg->google_key != "") {
-            $doc->addScript("http://maps.googleapis.com/maps/api/js?key=" . $cfg->google_key . "&sensor=false");
+            $doc->addScript("https://maps.googleapis.com/maps/api/js?key=" . $cfg->google_key . "&sensor=false");
             $doc->addScriptDeclaration("
 
 				var zoom = " . $cfg->googlemap_default_zoom . ";

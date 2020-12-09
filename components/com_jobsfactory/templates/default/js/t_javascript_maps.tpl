@@ -72,9 +72,9 @@
     }
     var gmap_refreshjobs=function()
     {
-    $("wait_loader").setStyle('display','visible');
-    limit = $("ads_limitbox").value;
-    cat   = $("category").value;
+    document.id("wait_loader").setStyle('display','visible');
+    limit = document.id("ads_limitbox").value;
+    cat   = document.id("category").value;
     searchUrl = 'index.php?option=com_jobsfactory&controller=maps&task=showBookmarks&limit='+limit+'&cat='+cat;
     gmap_clearmarkers();
     new Request({
@@ -87,19 +87,19 @@
     }
     var gmap_refreshjobs_search=function()
     {
-    $("wait_loader").setStyle('display','visible');
-    address = $('addressInput').value;
+    document.id("wait_loader").setStyle('display','visible');
+    address = document.id('addressInput').value;
 
-    $('search_sidebar').set('html','');
+    document.id('search_sidebar').set('html','');
     gmap_clearmarkers();
 
     geocoder = new google.maps.Geocoder();
     geocoder.geocode({ 'address': address },function(results, status){
     if (! results) {
-    $('search_sidebar').set('html',language["job_noresults"]);
+    document.id('search_sidebar').set('html',language["job_noresults"]);
     }else
     if (status == google.maps.GeocoderStatus.OK) {
-    radius = $('radiusSelect').value;
+    radius = document.id('radiusSelect').value;
     for (var i = 0; i < results.length; i++) {
     center=results[i].geometry.location;
     if (i==0) map.panTo(center);
@@ -122,7 +122,7 @@
     }).send();
     }
     }else{
-    $('search_sidebar').set('html',language["job_noresults"]);
+    document.id('search_sidebar').set('html',language["job_noresults"]);
     }
     });
 
@@ -155,9 +155,7 @@
     var markers = xml.documentElement.getElementsByTagName("marker");
     for (var i = 0; i < markers.length; i++) {
     var div = new Element('div', {class: 'sidebar_element'});
-    div.set('html','
-    <b>' + (i+1)+ '.</b>
-    &nbsp;' +
+    div.set('html','<b>' + (i+1)+ '.</b>' +
     markers[i].getAttribute('info'));
     div.position=new google.maps.LatLng(parseFloat(markers[i].getAttribute('lat')), parseFloat(markers[i].getAttribute('lng')));
     div.addEvent('click',function(el){
@@ -165,7 +163,7 @@
     infoWindow.setPosition(this.position);
     infoWindow.open(map);
     })
-    div.inject($('search_sidebar'));
+    div.inject(document.id('search_sidebar'));
     }
     }
     function gmap_clearmarkers()
