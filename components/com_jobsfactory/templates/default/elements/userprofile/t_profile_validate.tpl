@@ -165,7 +165,7 @@
     if ($(el).hasClass('required')) {
     val=$(el).get('value');
     if ($(el).get('tag')=='input' && $(el).type=='file' )
-    val=$(el).value;
+    val = el.value;
     if ($(el).get('tag')=='input' && $(el).type=='checkbox' )
     {
     var regExp = /\[\]/;
@@ -182,7 +182,7 @@
     }
 
     //if (!(val)) {
-    if (!($(el).get('value'))) {
+    if (!el.value) {
     this.lastError=language["job_required"];
     this.handleResponse(false, el);
     return false;
